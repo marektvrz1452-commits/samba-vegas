@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<title>Samba Vegas</title>
+<title>GD game</title>
 <meta name="theme-color" content="#2a0646">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Samba Vegas">
+<meta name="apple-mobile-web-app-title" content="GD game">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
-<script src="config.js?v=8"></script>
-<script src="engine.js?v=8"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&family=VT323&family=Rye&display=swap">
+<script src="config.js?v=11"></script>
+<script src="engine.js?v=11"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -158,6 +158,74 @@ table.pay .mini .cell{height:40px;--cell:40px}
 .rules{font-size:13px;line-height:1.5;opacity:.9}
 .rules li{margin-bottom:4px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1);gap:10px}
+/* ---------- výběr hry ---------- */
+.back{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.14);font-size:24px;line-height:1;flex:none;border:2px solid rgba(255,211,77,.5)}
+.ltitle{font-family:var(--display);color:var(--gold);font-size:24px;margin:6px 0 0;text-shadow:0 0 12px rgba(255,211,77,.5)}
+.games{width:min(96vw,470px);display:grid;gap:12px;flex:1;align-content:center}
+.gcard{position:relative;border-radius:22px;padding:22px 16px 16px;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;overflow:hidden;min-height:150px}
+.gcard:active{transform:scale(.98)}
+.gcard.samba{background:linear-gradient(160deg,#7a1bb0,#3d0866);border:3px solid var(--gold);box-shadow:0 0 26px rgba(255,46,147,.5)}
+.gcard.retro{background:linear-gradient(170deg,#c4161c,#6e0a0a);border:4px solid #d8d8d8;box-shadow:0 0 0 2px #777,0 0 24px rgba(255,80,60,.45)}
+.gfeath{width:160px;height:30px;margin:-14px 0 -4px}
+.gname{font-family:var(--display);line-height:.95}
+.gname .v{font-size:34px;color:#fff;text-shadow:0 0 6px #fff,0 0 16px var(--pink)}
+.gname .s{display:block;font-size:18px;color:var(--gold)}
+.gname .r{font-family:'Rye','Bungee',serif;font-size:32px;color:#ffe9a8;text-shadow:0 3px 0 #5a0000,0 0 10px rgba(255,200,80,.6);letter-spacing:2px}
+.gname .r7{display:block;font-size:30px;color:#fff;text-shadow:0 0 8px #ff3b3b,0 3px 0 #5a0000}
+.gdesc{font-size:13px;opacity:.85}
+.gfs{background:var(--teal);color:#002b26;font-weight:700;font-size:12px;border-radius:8px;padding:4px 10px}
+.gpic{position:absolute;left:14px;top:14px;width:64px;height:64px;border-radius:50%;overflow:hidden;border:3px solid #ffe9a8;box-shadow:0 2px 8px rgba(0,0,0,.5)}
+.gpic img{width:100%;height:100%;object-fit:cover}
+.lobbyDot{width:min(96vw,470px);font-size:15px;padding:12px}
+.led{font-family:'VT323',ui-monospace,monospace;background:#120000;border:2px solid #444;border-radius:8px;color:#ff3b2f;text-shadow:0 0 6px #ff2a1a,0 0 14px rgba(255,40,20,.6);letter-spacing:1px}
+.led.small{font-size:20px;padding:2px 12px}
+.led b{font-weight:400}
+
+/* ---------- Gerard 777 ---------- */
+#gerard{gap:6px;justify-content:space-between;background:radial-gradient(120% 70% at 50% 0,#3b0a0a,#120303 70%)}
+.cab{position:relative;width:min(84vw,400px,calc((100dvh - 330px) * .95));margin-right:34px;border-radius:24px 24px 16px 16px;padding:10px 12px 12px;
+  background:linear-gradient(90deg,#7a0d0d,#c8181f 20%,#e0262c 50%,#c8181f 80%,#7a0d0d);border:5px solid #cfcfcf;
+  box-shadow:0 0 0 2px #6d6d6d,inset 0 0 18px rgba(0,0,0,.45),0 14px 30px rgba(0,0,0,.6)}
+.marquee{margin:-4px -4px 8px;border-radius:16px;padding:6px 0 4px;text-align:center;background:linear-gradient(#2a0000,#4a0606);border:3px dotted #ffe27a;
+  animation:bulbs 1.2s steps(2) infinite;line-height:.95}
+.marquee span{display:block;font-family:'Rye','Bungee',serif;font-size:30px;color:#ffe9a8;letter-spacing:3px;text-shadow:0 0 10px rgba(255,210,100,.8)}
+.marquee b{font-family:var(--display);font-size:22px;color:#fff;text-shadow:0 0 8px #ff3b3b}
+.led.jp{display:flex;align-items:baseline;justify-content:center;gap:8px;padding:2px 8px}
+.led.jp small{font-size:18px;opacity:.85}.led.jp b{font-size:36px}
+.led.jp.hit{animation:jpflash .25s steps(2) infinite}
+@keyframes jpflash{50%{color:#ffe27a;text-shadow:0 0 12px #ffd000}}
+.jplast{font-size:11px;text-align:center;opacity:.8;min-height:14px;margin:2px 0 6px}
+.gwin{display:flex;align-items:stretch;gap:4px;background:#1a1a1a;border-radius:10px;padding:6px 4px;box-shadow:inset 0 0 10px #000}
+.plines{display:flex;flex-direction:column;justify-content:space-around;width:14px}
+.plines i{font-style:normal;font-family:var(--display);font-size:11px;color:#777;text-align:center}
+.plines i.on{color:#ffe27a;text-shadow:0 0 8px #ffd000}
+.greels{flex:1;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;position:relative}
+.greel{height:calc(var(--gcell,90px) * 3);overflow:hidden;position:relative;border-radius:6px;
+  background:linear-gradient(#9a9a9a,#f4f1ea 22%,#fffdf6 50%,#f4f1ea 78%,#9a9a9a)}
+.greel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 18px 16px -10px rgba(0,0,0,.55),inset 0 -18px 16px -10px rgba(0,0,0,.55)}
+.greel .gc{height:var(--gcell,90px);display:grid;place-items:center;position:relative}
+.greel .gc svg{width:78%;height:78%}
+.greel .gc img{width:80%;height:80%;object-fit:cover;border-radius:50%;border:3px solid #c8181f;box-shadow:0 2px 5px rgba(0,0,0,.4)}
+.greel .gc .tag{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:calc(var(--gcell,90px) * .14);background:#111;color:#ffe27a;border:2px solid #ffe27a;border-radius:6px;padding:0 5px}
+.greel.spinning .gstrip{animation:gloop .12s linear infinite;filter:blur(1.5px)}
+@keyframes gloop{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.greels .payline{position:absolute;left:-2px;right:-2px;height:4px;background:#ff2a1a;box-shadow:0 0 10px #ff2a1a;border-radius:2px;pointer-events:none;opacity:0;transition:opacity .15s}
+.greels .payline.on{opacity:1}
+.greels.has-win .gc{opacity:.45}.greels.has-win .gc.win{opacity:1}
+.gc.win svg,.gc.win img{animation:pulse .45s ease-in-out infinite alternate}
+.gled{margin-top:8px;text-align:center;font-size:20px;padding:2px 6px;min-height:30px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lever{position:absolute;right:-40px;top:22%;width:34px;height:52%;cursor:pointer;touch-action:none}
+.lever .base{position:absolute;left:0;bottom:0;width:22px;height:46px;border-radius:6px;background:linear-gradient(90deg,#666,#ddd,#777);border:2px solid #444}
+.lever .stick{position:absolute;left:8px;bottom:30px;width:7px;height:calc(100% - 50px);border-radius:4px;background:linear-gradient(90deg,#888,#fff,#888);transform-origin:bottom center;transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.lever .knob{position:absolute;left:-4px;top:0;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8a80,#d50000 55%,#6a0000);box-shadow:0 3px 6px rgba(0,0,0,.5);transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
+.lever.pull .stick{transform:scaleY(-.55)}
+.lever.pull .knob{transform:translateY(calc(var(--lh,200px) * .78))}
+.gspin{background:radial-gradient(circle at 35% 30%,#ff8a80,#d50000 50%,#6a0000);border-color:#d8d8d8;box-shadow:0 6px 0 #4a0000,0 0 22px rgba(255,40,20,.6)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-bottom:10px}
+.chips button{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;border:1px solid rgba(255,211,77,.3)}
+.chips button.on{background:var(--gold);color:#3a1500;font-weight:700}
+.mini .gc{height:40px;display:grid;place-items:center;position:relative}.mini .gc svg{width:34px;height:34px}.mini .gc img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #c8181f}.mini .gc .tag{display:none}
+.lb .g{display:block;font-size:11px;font-weight:400;opacity:.7}
 .badge{position:absolute;top:2px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:glow 1s infinite alternate}
 .adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .win-a{aspect-ratio:1/1.1;border-radius:12px;position:relative;perspective:400px;font-family:var(--display)}
@@ -321,6 +389,56 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <ellipse cx="50" cy="63" rx="26" ry="32" fill="url(#gPine)" stroke="#8a5a00" stroke-width="2.5"/>
   <path d="M30 46 L70 86 M26 62 L60 94 M36 36 L74 74 M70 46 L30 86 M74 62 L40 94 M64 36 L26 74" stroke="#a86b00" stroke-width="2" opacity=".7"/>
  </symbol>
+
+ <!-- Gerard 777 -->
+ <linearGradient id="gBlue7" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ab8ff"/><stop offset=".5" stop-color="#1565e0"/><stop offset="1" stop-color="#0a2f80"/></linearGradient>
+ <linearGradient id="gBottle" x1="0" x2="1"><stop offset="0" stop-color="#0b3d1c"/><stop offset=".4" stop-color="#2f8f4e"/><stop offset="1" stop-color="#0b3d1c"/></linearGradient>
+ <linearGradient id="gWhisky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb347"/><stop offset="1" stop-color="#a0520a"/></linearGradient>
+ <linearGradient id="gCigar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a0683a"/><stop offset=".5" stop-color="#6b3c17"/><stop offset="1" stop-color="#3e2008"/></linearGradient>
+ <symbol id="gsym-T" viewBox="0 0 100 100">
+  <g font-family="Bungee,Impact,sans-serif" font-size="46" text-anchor="middle" fill="#e8132e" stroke="#2a0000" stroke-width="3" paint-order="stroke">
+   <text x="24" y="70">7</text><text x="50" y="70">7</text><text x="76" y="70">7</text></g>
+  <rect x="6" y="76" width="88" height="10" rx="3" fill="#111"/><text x="50" y="84.5" font-family="Bungee,sans-serif" font-size="8" fill="#ffd34d" text-anchor="middle">TRIPLE SEVEN</text>
+ </symbol>
+ <symbol id="gsym-S" viewBox="0 0 100 100">
+  <path d="M20 14 H82 V28 C64 46 54 66 50 90 H28 C32 66 44 46 58 32 H34 V40 H20Z" fill="url(#gBlue7)" stroke="#06184a" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M26 20 H76" stroke="#fff" stroke-width="3" opacity=".55" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="gsym-C" viewBox="0 0 100 100">
+  <g transform="rotate(-18 50 55)">
+   <path d="M42 30 h16 v10 c0 6 8 10 8 20 v30 c0 4 -3 6 -6 6 h-20 c-3 0 -6 -2 -6 -6 v-30 c0 -10 8 -14 8 -20z" fill="url(#gBottle)" stroke="#05200d" stroke-width="2"/>
+   <path d="M41 14 h18 v18 h-18z" fill="#ffd34d" stroke="#8a5a00" stroke-width="2"/>
+   <rect x="38" y="60" width="24" height="16" fill="#fff8e0" stroke="#8a5a00" stroke-width="1.5"/><text x="50" y="71" font-family="Bungee,sans-serif" font-size="6" fill="#8a5a00" text-anchor="middle">BRUT</text>
+  </g>
+  <g fill="#fff6c0"><circle cx="70" cy="14" r="3"/><circle cx="78" cy="22" r="2.2"/><circle cx="64" cy="8" r="2"/><circle cx="82" cy="10" r="1.6"/></g>
+ </symbol>
+ <symbol id="gsym-B" viewBox="0 0 100 100">
+  <rect x="8" y="30" width="84" height="40" rx="8" fill="#111" stroke="#ffd34d" stroke-width="4"/>
+  <text x="50" y="62" font-family="Bungee,Impact,sans-serif" font-size="30" fill="url(#gGold)" text-anchor="middle">BAR</text>
+ </symbol>
+ <symbol id="gsym-H" viewBox="0 0 100 100">
+  <path d="M22 22 H78 L72 88 H28Z" fill="#e8f4ff" fill-opacity=".35" stroke="#9cb4c8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M25 48 H75 L72 86 H28Z" fill="url(#gWhisky)"/>
+  <rect x="34" y="38" width="16" height="16" rx="3" fill="#fff" fill-opacity=".75" transform="rotate(-12 42 46)"/>
+  <rect x="50" y="42" width="15" height="15" rx="3" fill="#fff" fill-opacity=".65" transform="rotate(14 57 50)"/>
+  <path d="M30 26 L34 82" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="gsym-P" viewBox="0 0 100 100">
+  <path d="M22 86 L18 50 C16 22 34 10 50 10 C66 10 84 22 82 50 L78 86 H62 L64 52 C66 34 58 28 50 28 C42 28 34 34 36 52 L38 86Z" fill="url(#gGold)" stroke="#6b3d00" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#6b3d00"><circle cx="26" cy="74" r="2.6"/><circle cx="24" cy="58" r="2.6"/><circle cx="28" cy="40" r="2.6"/><circle cx="74" cy="74" r="2.6"/><circle cx="76" cy="58" r="2.6"/><circle cx="72" cy="40" r="2.6"/></g>
+ </symbol>
+ <symbol id="gsym-G" viewBox="0 0 100 100">
+  <g transform="rotate(-28 50 55)">
+   <rect x="10" y="48" width="76" height="16" rx="8" fill="url(#gCigar)" stroke="#2a1404" stroke-width="2"/>
+   <rect x="58" y="47" width="12" height="18" fill="#c8181f" stroke="#ffd34d" stroke-width="2"/>
+   <rect x="80" y="48" width="8" height="16" rx="3" fill="#ff7a00"/><rect x="86" y="49" width="4" height="14" rx="2" fill="#bbb"/>
+  </g>
+  <path d="M84 30 C76 22 90 16 82 6" stroke="#ccc" stroke-width="3" fill="none" stroke-linecap="round" opacity=".8"/>
+ </symbol>
+ <symbol id="gsym-W" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="40" fill="#111" stroke="#ffe27a" stroke-width="4"/>
+  <text x="50" y="60" font-family="Bungee,sans-serif" font-size="24" fill="#ffe27a" text-anchor="middle">WILD</text>
+ </symbol>
  <symbol id="sym-SCATTER" viewBox="0 0 100 100">
   <polygon points="50,4 59,30 86,22 70,44 94,58 66,62 70,90 50,72 30,90 34,62 6,58 30,44 14,22 41,30" fill="url(#gStar)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
   <circle cx="50" cy="48" r="14" fill="#fff07a" stroke="#ff2e93" stroke-width="3"/>
@@ -331,7 +449,7 @@ table.pay .mini .cell{height:40px;--cell:40px}
 
 <!-- ================= PŘIHLÁŠENÍ ================= -->
 <section id="auth" class="screen">
-  <div class="logo big"><span class="v">VEGAS</span><span class="s">~ Samba ~</span></div>
+  <div class="logo big"><span class="v">GD game</span><span class="s">~ casino ~</span></div>
   <div id="demoTag" class="demo" style="display:none">DEMO režim – nic se neukládá · kód: SAMBA2026</div>
   <div class="card">
     <div class="tabs"><button id="tabReg" class="on">Registrace</button><button id="tabLog">Přihlášení</button></div>
@@ -353,12 +471,75 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <div class="hint">Hraje se jen o Markovy franky (MF). Nejsou to skutečné peníze<br>a nedají se koupit ani vyměnit.</div>
 </section>
 
+<!-- ================= VÝBĚR HRY ================= -->
+<section id="lobby" class="screen">
+  <div class="topbar">
+    <div class="player"><div class="ic pIconL"></div><div class="nm pNickL"></div></div>
+    <div class="bal"><small>KREDIT</small><b class="balv">0</b> <span style="font-size:13px">MF</span></div>
+  </div>
+  <h1 class="ltitle">Vyber hru</h1>
+  <div class="games">
+    <button class="gcard samba" data-go="game">
+      <svg class="gfeath" viewBox="0 0 200 40"><path d="M60 40 C40 20 50 4 62 0 C60 16 66 28 74 40Z" fill="#ff2e93"/><path d="M84 40 C76 16 86 2 96 0 C90 14 92 28 96 40Z" fill="#00e0c6"/><path d="M104 40 C108 28 110 14 104 0 C114 2 124 16 116 40Z" fill="#ffd34d"/><path d="M126 40 C134 28 140 16 138 0 C150 4 160 20 140 40Z" fill="#ff7a00"/></svg>
+      <span class="gname"><span class="v">MARTA</span><span class="s">~ of Gold ~</span></span>
+      <span class="gdesc">4 válce · free spiny · Kostyuk ×20</span>
+      <span class="gfs" id="lobbyFs" style="display:none">Máš rozehrané free spiny!</span>
+    </button>
+    <button class="gcard retro" data-go="gerard">
+      <span class="gpic" id="lobbyPic"></span>
+      <span class="gname"><span class="r">GERARD</span><span class="r7">777</span></span>
+      <span class="gdesc">Klasická bedna 3×3 · 3 linie</span>
+      <span class="led small">JACKPOT <b class="jpv">–</b> MF</span>
+    </button>
+  </div>
+  <button class="dotace dotBtn lobbyDot">DOTACE<br>+1000 MF</button>
+  <div class="nav">
+    <button data-sheet="sAdvent" class="advBtn" style="position:relative"><span>🎄</span>Advent<i class="badge advBadge" style="display:none"></i></button>
+    <button data-sheet="sStats"><span>📊</span>Bilance</button>
+    <button data-sheet="sLb"><span>🏆</span>Top 10</button>
+    <button data-sheet="sPay"><span>💰</span>Výhry</button>
+    <button data-sheet="sSet"><span>⚙️</span>Nastavení</button>
+  </div>
+</section>
+
+<!-- ================= GERARD 777 ================= -->
+<section id="gerard" class="screen">
+  <div class="topbar">
+    <div class="player"><button class="back" data-back>‹</button><div class="ic pIconL"></div><div class="nm pNickL"></div></div>
+    <div class="bal"><small>KREDIT</small><b class="balv">0</b> <span style="font-size:13px">MF</span></div>
+  </div>
+  <div class="cab">
+    <div class="marquee"><span>GERARD</span><b>777</b></div>
+    <div class="led jp"><small>JACKPOT</small><b class="jpv">–</b><small>MF</small></div>
+    <div class="jplast" id="jpLast"></div>
+    <div class="gwin">
+      <div class="plines"><i data-l="0">1</i><i data-l="1">2</i><i data-l="2">3</i></div>
+      <div class="greels" id="greels"></div>
+      <div class="plines"><i data-l="0">1</i><i data-l="1">2</i><i data-l="2">3</i></div>
+    </div>
+    <div class="led gled" id="gled">VLOŽ SÁZKU A ZATÁHNI ZA PÁKU</div>
+    <div class="lever" id="lever"><div class="stick"></div><div class="knob"></div><div class="base"></div></div>
+  </div>
+  <div class="controls">
+    <div class="betbox"><small>SÁZKA</small><div class="bet"><button id="gBetDn">−</button><b id="gBetV">20</b><button id="gBetUp">+</button></div></div>
+    <button class="spin gspin" id="gSpinBtn">SPIN</button>
+    <button class="dotace dotBtn">DOTACE<br>+1000 MF</button>
+  </div>
+  <div class="nav">
+    <button data-sheet="sAdvent" class="advBtn" style="position:relative"><span>🎄</span>Advent<i class="badge advBadge" style="display:none"></i></button>
+    <button data-sheet="sStats"><span>📊</span>Bilance</button>
+    <button data-sheet="sLb"><span>🏆</span>Top 10</button>
+    <button data-sheet="sGPay"><span>💰</span>Výhry</button>
+    <button data-sheet="sSet"><span>⚙️</span>Nastavení</button>
+  </div>
+</section>
+
 <!-- ================= HRA ================= -->
 <section id="game" class="screen">
   <div class="topbar">
-    <div class="player"><div class="ic" id="pIcon"></div><div class="nm" id="pNick"></div></div>
-    <div class="logo" style="margin:0"><span class="v" style="font-size:22px">VEGAS</span><span class="s" style="font-size:13px">Samba</span></div>
-    <div class="bal"><small>KREDIT</small><b id="bal">0</b> <span style="font-size:13px">MF</span></div>
+    <div class="player"><button class="back" data-back>‹</button><div class="ic" id="pIcon"></div><div class="nm" id="pNick"></div></div>
+    <div class="logo" style="margin:0"><span class="v" style="font-size:20px">MARTA</span><span class="s" style="font-size:13px">of Gold</span></div>
+    <div class="bal"><small>KREDIT</small><b id="bal" class="balv">0</b> <span style="font-size:13px">MF</span></div>
   </div>
 
   <div class="machine" id="machine">
@@ -372,11 +553,11 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <div class="controls">
     <div class="betbox"><small>SÁZKA</small><div class="bet"><button id="betDn">−</button><b id="betV">50</b><button id="betUp">+</button></div></div>
     <button class="spin" id="spinBtn">SPIN</button>
-    <button class="dotace" id="dotBtn">DOTACE<br>+1000 MF</button>
+    <button class="dotace dotBtn">DOTACE<br>+1000 MF</button>
   </div>
 
   <div class="nav">
-    <button data-sheet="sAdvent" id="advBtn" style="position:relative"><span>🎄</span>Advent<i id="advBadge" class="badge" style="display:none"></i></button>
+    <button data-sheet="sAdvent" class="advBtn" style="position:relative"><span>🎄</span>Advent<i class="badge advBadge" style="display:none"></i></button>
     <button data-sheet="sStats"><span>📊</span>Bilance</button>
     <button data-sheet="sLb"><span>🏆</span>Top 10</button>
     <button data-sheet="sPay"><span>💰</span>Výhry</button>
@@ -386,7 +567,10 @@ table.pay .mini .cell{height:40px;--cell:40px}
 
 <!-- ================= PANELY ================= -->
 <div class="sheet" id="sStats"><div class="card"><button class="close">✕</button><h2>Bilance</h2><div id="statsBody"></div></div></div>
-<div class="sheet" id="sLb"><div class="card"><button class="close">✕</button><h2>Top 10 výher</h2><div id="lbBody"></div></div></div>
+<div class="sheet" id="sLb"><div class="card"><button class="close">✕</button><h2>Top 10 výher</h2>
+  <div class="chips" id="lbChips"><button data-g="" class="on">Všechny hry</button><button data-g="samba">Marta of Gold</button><button data-g="gerard">Gerard 777</button></div>
+  <div id="lbBody"></div></div></div>
+<div class="sheet" id="sGPay"><div class="card"><button class="close">✕</button><h2>Gerard 777 – výhry</h2><div id="gPayBody"></div></div></div>
 <div class="sheet" id="sPay"><div class="card"><button class="close">✕</button><h2>Výherní tabulka</h2><div id="payBody"></div></div></div>
 <div class="sheet" id="sSet"><div class="card"><button class="close">✕</button><h2>Nastavení</h2>
   <div class="row"><span>🎵 Karnevalová hudba</span><button class="sw" id="swMusic"></button></div>
@@ -445,7 +629,7 @@ async function rpc(fn, args) {
 
 // Demo backend – stejná pravidla jako server, jen v paměti
 const Demo = (() => {
-  let p = null;
+  let p = null; const demoJp = { amount: 4321, hits: 0, last_nick: null, last_amount: null, last_at: null };
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
   const state = () => ({ nickname: p.nickname, icon: p.icon, balance: p.balance, total_deposit: p.total_deposit, total_bonus: p.total_bonus, net: p.balance - p.total_deposit,
     biggest_win: p.biggest_win, spins: p.spins, dotace_available: p.last_dotace !== today(), fs_remaining: p.fs_remaining, fs_bet: p.fs_bet, fs_feature_win: p.fs_feature_win });
@@ -488,6 +672,18 @@ const Demo = (() => {
       return l.sort((a, b) => b.win - a.win).slice(0, 10);
     },
     mf_push_subscribe() { return null; },
+    mf_g_spin(a) { need(); const bet = a.p_bet; if (!BETS.includes(bet)) throw new Error('SPATNA_SAZKA'); if (p.balance < bet) throw new Error('MALO_KREDITU');
+      const G = E.G; const jp = Math.random() < bet / G.JP_DIV; const r = G.spin(Math.random, bet, jp); let jw = 0;
+      if (jp) { jw = Math.round(demoJp.amount + bet * G.JP_SHARE); Object.assign(demoJp, { amount: G.JP_SEED, hits: demoJp.hits + 1, last_nick: p.nickname, last_amount: jw, last_at: new Date().toISOString() }); }
+      else demoJp.amount += bet * G.JP_SHARE;
+      const win = r.win + jw; p.balance += win - bet; p.spins++; p.gbest = Math.max(p.gbest || 0, win);
+      return { grid: r.grid, lines: r.lines, win, jackpot_win: jw, bet, jackpot: Math.floor(demoJp.amount), state: state() }; },
+    mf_jackpot_get() { need(); return Object.assign({}, demoJp, { amount: Math.floor(demoJp.amount) }); },
+    mf_g_welcome() { need(); if (p.gw) return { bonus: 0, state: state() }; p.gw = true; p.balance += 1000; p.total_bonus += 1000; return { bonus: 1000, state: state() }; },
+    mf_top(a) { need(); const l = [{ nickname: 'Demo Pepa', icon: '🎺', win: 1840, game: 'samba' }, { nickname: 'Demo Jana', icon: '💃', win: 960, game: 'gerard' }];
+      if (p.biggest_win > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.biggest_win, game: 'samba' });
+      if (p.gbest > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.gbest, game: 'gerard' });
+      return l.filter(x => !a.p_game || x.game === a.p_game).sort((x, y) => y.win - x.win).slice(0, 10); },
     mf_advent_state() { need(); const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }).split('-');
       p.adv = p.adv || []; return { today: d[1] === '12' ? Math.min(24, +d[2]) : 0, opened: p.adv.map(x => ({ day: x, prize: ADVENT[x - 1] })) }; },
     mf_advent_open(a) { need(); const st = this.mf_advent_state(); const d = a.p_day;
@@ -504,7 +700,7 @@ const ADVENT = [[0,5],[100,0],[500,0],[0,10],[250,0],[1000,0],[0,10],[250,0],[0,
 /* ======================= ZVUK + HUDBA (Web Audio) ======================= */
 const Snd = (() => {
   let ctx = null, master, musicBus, sfxBus, noiseBuf, timer = null, nextT = 0, step = 0, loops = 0;
-  let musicOn = store.get('mf_music') !== '0', sfxOn = store.get('mf_sfx') !== '0';
+  let musicOn = store.get('mf_music') !== '0', sfxOn = store.get('mf_sfx') !== '0', paused = true;
   const BPM = 100, S16 = 60 / BPM / 4;
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
   // 8 taktů po 8 šestnáctinách (samba 2/4). Akordy: C A7 Dm G7 C A7 Dm7 G7
@@ -526,7 +722,7 @@ const Snd = (() => {
     sfxBus = ctx.createGain(); sfxBus.gain.value = sfxOn ? .7 : 0; sfxBus.connect(master);
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    if (musicOn) startMusic();
+    if (musicOn && !paused) startMusic();
     document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
   }
   function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
@@ -590,12 +786,19 @@ const Snd = (() => {
     coin() { if (!ctx) return; const t = ctx.currentTime; osc('square', 1975, t, .05, .06, sfxBus); osc('square', 2637, t + .05, .15, .06, sfxBus); },
     fanfare() { if (!ctx) return; const t = ctx.currentTime; [[60,0],[64,.12],[67,.24],[72,.36],[67,.6],[72,.72]].forEach(([m, d]) => {
       [0, 4, 7].forEach(x => osc('sawtooth', mtof(m + x), t + d, .3, .05, sfxBus)); }); whistle(t + 1.0); },
+    lever() { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < 7; i++) noise(t + i * .035, .025, .25, 'bandpass', 1800 + i * 120, sfxBus, 4); osc('sine', 90, t + .28, .15, .5, sfxBus); },
+    gtick() { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < 10; i++) noise(t + i * .05, .015, .12, 'highpass', 2500, sfxBus); },
+    thunk(i) { if (!ctx) return; const t = ctx.currentTime; osc('square', 70 - i * 6, t, .09, .35, sfxBus); noise(t, .06, .35, 'lowpass', 600, sfxBus); },
+    bell(n) { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < n; i++) { osc('sine', 2093, t + i * .16, .5, .18, sfxBus); osc('sine', 2637, t + i * .16, .4, .1, sfxBus); osc('triangle', 3136, t + i * .16, .25, .05, sfxBus); } },
+    coins(n) { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < n; i++) { osc('square', 1800 + Math.random() * 1400, t + i * .07, .06, .05, sfxBus); } },
+    alarm() { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < 28; i++) { osc('square', i % 2 ? 1300 : 1050, t + i * .09, .08, .07, sfxBus); } for (let i = 0; i < 12; i++) osc('sine', 2093, t + i * .22, .4, .12, sfxBus); },
     cash() { if (!ctx) return; const t = ctx.currentTime; [84,88,91,96].forEach((m, i) => osc('triangle', mtof(m), t + i * .06, .3, .2, sfxBus)); noise(t + .3, .2, .15, 'highpass', 5000, sfxBus); }
   };
   return {
     init, sfx,
     get music() { return musicOn; }, get sound() { return sfxOn; },
-    setMusic(v) { musicOn = v; store.set('mf_music', v ? '1' : '0'); init(); if (!ctx) return; musicBus.gain.value = v ? .32 : 0; v ? startMusic() : stopMusic(); },
+    setMusic(v) { musicOn = v; store.set('mf_music', v ? '1' : '0'); init(); if (!ctx) return; musicBus.gain.value = v ? .32 : 0; (v && !paused) ? startMusic() : stopMusic(); },
+    musicPause(p) { paused = p; if (!ctx || !musicOn) return; if (p) stopMusic(); else startMusic(); },
     setSfx(v) { sfxOn = v; store.set('mf_sfx', v ? '1' : '0'); if (sfxBus) sfxBus.gain.value = v ? .7 : 0; }
   };
 })();
@@ -705,12 +908,20 @@ let token = store.get('mf_token');
 let S = { state: null, bet: +(store.get('mf_bet') || 50), busy: false, shownBal: 0, auto: null };
 if (!BETS.includes(S.bet)) S.bet = 50;
 
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (id === 'game') requestAnimationFrame(Reels.size); }
+function show(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
+  if (id === 'game') requestAnimationFrame(Reels.size);
+  if (id === 'gerard') requestAnimationFrame(GReels.size);
+  if (id !== 'game') { clearTimeout(S.auto); S.auto = null; }
+  Snd.musicPause(id !== 'game');
+  if (id === 'lobby' || id === 'gerard') loadJackpot();
+}
 
 function setBal(v, anim) {
-  const b = $('bal');
-  if (anim && v > S.shownBal) { countUp(b, S.shownBal, v, 700); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up'); }
-  else b.textContent = fmt(v);
+  document.querySelectorAll('.balv').forEach(b => {
+    if (anim && v > S.shownBal) { countUp(b, S.shownBal, v, 700); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up'); }
+    else b.textContent = fmt(v);
+  });
   S.shownBal = v;
 }
 function pragueSecondsToMidnight() {
@@ -720,6 +931,8 @@ function pragueSecondsToMidnight() {
 function renderUI() {
   const st = S.state; if (!st) return;
   $('pIcon').textContent = st.icon; $('pNick').textContent = st.nickname;
+  document.querySelectorAll('.pIconL').forEach(x => x.textContent = st.icon); document.querySelectorAll('.pNickL').forEach(x => x.textContent = st.nickname);
+  $('lobbyFs').style.display = st.fs_remaining > 0 ? '' : 'none';
   const free = st.fs_remaining > 0;
   $('machine').classList.toggle('fs', free);
   $('fsbar').textContent = `FREE SPINS · zbývá ${st.fs_remaining} · výhra ${fmt(st.fs_feature_win)} MF`;
@@ -729,9 +942,11 @@ function renderUI() {
   renderDotace();
 }
 function renderDotace() {
-  const st = S.state; if (!st) return; const d = $('dotBtn');
-  if (st.dotace_available) { d.classList.remove('off'); d.innerHTML = 'DOTACE<br>+1000 MF'; }
-  else { const s = pragueSecondsToMidnight(); d.classList.add('off'); d.innerHTML = `Další dotace<br>za ${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`; }
+  const st = S.state; if (!st) return;
+  document.querySelectorAll('.dotBtn').forEach(d => {
+    if (st.dotace_available) { d.classList.remove('off'); d.innerHTML = 'DOTACE<br>+1000 MF'; }
+    else { const s = pragueSecondsToMidnight(); d.classList.add('off'); d.innerHTML = `Další dotace<br>za ${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`; }
+  });
 }
 setInterval(() => { if (S.state && !S.state.dotace_available && pragueSecondsToMidnight() > 86340) refreshState(); else renderDotace(); }, 30000);
 
@@ -830,13 +1045,14 @@ async function present(r) {
 }
 
 /* ======================= DOTACE ======================= */
-$('dotBtn').onclick = async () => {
+const dotaceClick = async () => {
   Snd.init();
-  if (!S.state || !S.state.dotace_available || S.busy) { if (S.state && !S.state.dotace_available) toast('Dnešní dotaci už máš. Další po půlnoci. 🌙'); return; }
+  if (!S.state || !S.state.dotace_available || S.busy || GS.busy) { if (S.state && !S.state.dotace_available) toast('Dnešní dotaci už máš. Další po půlnoci. 🌙'); return; }
   try { const old = S.state.balance; S.state = await rpc('mf_dotace', { p_token: token }); S.shownBal = old; setBal(S.state.balance, true);
     Snd.sfx.cash(); FX.coins(50); toast('+1000 MF připsáno! 💃'); renderUI(); }
   catch (e) { toast(errText(e)); refreshState(); }
 };
+document.querySelectorAll('.dotBtn').forEach(b => b.onclick = dotaceClick);
 
 /* ======================= SÁZKA ======================= */
 function changeBet(d) { if (S.busy) return; const i = Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(S.bet) + d)); S.bet = BETS[i]; store.set('mf_bet', S.bet); Snd.init(); Snd.sfx.click(); renderUI(); }
@@ -861,13 +1077,7 @@ async function openSheet(id) {
     ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('') +
       `<div class="hint">Čistá bilance = kredit − dobito celkem (bonusy se nepočítají jako vklad).<br>Plus = máš víc, než sis dobil. Mínus = tolik bys prohrál.</div>`;
   }
-  if (id === 'sLb') {
-    $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
-    try { const l = await rpc('mf_leaderboard', { p_token: token });
-      $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.nickname)}</span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
-        : '<div class="hint">Zatím nikdo nic nevyhrál. Buď první! 🎉</div>'; }
-    catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
-  }
+  if (id === 'sLb') loadTop();
   if (id === 'sSet') renderSettings();
   if (id === 'sAdvent') loadAdvent();
 }
@@ -928,7 +1138,7 @@ async function refreshAdvent() {
   try { ADV = await rpc('mf_advent_state', { p_token: token }); } catch (e) { ADV = null; }
   const opened = new Set((ADV && ADV.opened || []).map(x => x.day));
   const avail = ADV && ADV.today > 0 && Array.from({ length: ADV.today }, (_, i) => i + 1).some(d => !opened.has(d));
-  $('advBadge').style.display = avail ? '' : 'none';
+  document.querySelectorAll('.advBadge').forEach(b => b.style.display = avail ? '' : 'none');
 }
 async function loadAdvent() {
   $('advGrid').innerHTML = ''; $('advInfo').textContent = 'Načítám…';
@@ -959,9 +1169,182 @@ $('advGrid').onclick = async e => {
     await overlay(`🎁 ${d}. prosinec`, null, parts.join(' + ') + (r.prize.fs ? ' · točí se za 20 MF' : ''), 3200, true);
     refreshAdvent();
     S.busy = false;
-    if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, 800);
+    if (S.state.fs_remaining > 0) { show('game'); S.auto = setTimeout(doSpin, 800); }
   } catch (err) { S.busy = false; toast(errText(err)); loadAdvent(); }
 };
+
+/* ======================= ŽEBŘÍČEK ======================= */
+let lbGame = '';
+const GAME_NAMES = { samba: 'Marta of Gold', gerard: 'Gerard 777' };
+$('lbChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; lbGame = b.dataset.g; $('lbChips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadTop(); };
+async function loadTop() {
+  $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
+  try { const l = await rpc('mf_top', { p_token: token, p_game: lbGame || null });
+    $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.nickname)}<span class="g">${esc(GAME_NAMES[x.game] || x.game)}</span></span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
+      : '<div class="hint">Zatím nikdo nic nevyhrál. Buď první! 🎉</div>'; }
+  catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
+}
+
+/* ======================= VÝBĚR HRY ======================= */
+document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { Snd.init(); Snd.sfx.click(); openGame(b.dataset.go); });
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { if (S.busy || GS.busy) return toast('Počkej, až se dotočí. 🎰'); Snd.sfx.click(); show('lobby'); });
+async function openGame(id) {
+  show(id);
+  if (id === 'gerard' && store.get('mf_gw_' + (S.state && S.state.nickname)) !== '1') {
+    try { const r = await rpc('mf_g_welcome', { p_token: token });
+      store.set('mf_gw_' + S.state.nickname, '1');
+      if (r.bonus > 0) { const old = S.state.balance; S.state = r.state; S.shownBal = old; setBal(S.state.balance, true); renderUI();
+        Snd.sfx.bell(4); FX.coins(90); await overlay('VÍTEJ U GERARDA!', r.bonus, 'Uvítací bonus pro Gerard 777', 3500, true); }
+    } catch (e) {}
+  }
+  if (id === 'game' && S.state && S.state.fs_remaining > 0 && !S.busy) { toast('Pokračují tvoje free spiny! 🎉'); S.auto = setTimeout(doSpin, 1200); }
+}
+if (IMG.SCATTER) $('lobbyPic').innerHTML = `<img src="${IMG.SCATTER}" alt="">`; else $('lobbyPic').style.display = 'none';
+
+/* ======================= JACKPOT ======================= */
+let JP = null;
+async function loadJackpot() {
+  if (!token) return;
+  try { JP = await rpc('mf_jackpot_get', { p_token: token }); renderJackpot(); } catch (e) {}
+}
+function renderJackpot() {
+  if (!JP) return;
+  document.querySelectorAll('.jpv').forEach(x => x.textContent = fmt(JP.amount));
+  $('jpLast').textContent = JP.last_nick ? `Naposledy: ${JP.last_nick} vyhrál ${fmt(JP.last_amount)} MF (${new Date(JP.last_at).toLocaleDateString('cs-CZ')})` : 'Jackpot zatím nikdo nevyhrál. Budeš první?';
+}
+setInterval(() => { if (!document.hidden && ($('lobby').classList.contains('on') || $('gerard').classList.contains('on')) && !GS.busy) loadJackpot(); }, 8000);
+
+/* ======================= GERARD 777 ======================= */
+const GG = E.G;
+const GS = { bet: +(store.get('mf_gbet') || 20), busy: false };
+if (!BETS.includes(GS.bet)) GS.bet = 20;
+const GNAME = { W: 'Gerard (WILD)', T: '777', S: 'Sedmička', C: 'Šampaňské', B: 'BAR', H: 'Whiskey', P: 'Podkova', G: 'Doutník' };
+function gsymHTML(x) {
+  if (x === 'W' && IMG.SCATTER) return `<div class="gc" data-s="W"><img src="${IMG.SCATTER}" alt="" draggable="false"><span class="tag">WILD</span></div>`;
+  return `<div class="gc" data-s="${x}"><svg><use href="#gsym-${x}"/></svg></div>`;
+}
+const GReels = (() => {
+  const el = $('greels'); const reels = [];
+  for (let c = 0; c < 3; c++) {
+    const r = document.createElement('div'); r.className = 'greel';
+    const st = document.createElement('div'); st.className = 'gstrip'; r.appendChild(st); el.appendChild(r);
+    const k = Math.floor(Math.random() * 32); const cur = [-1, 0, 1].map(o => GG.STRIPS[c][(k + o + 32) % 32]);
+    st.innerHTML = cur.map(gsymHTML).join(''); reels.push({ r, st, cur });
+  }
+  const lines = [0, 1, 2].map(i => { const d = document.createElement('div'); d.className = 'payline'; el.appendChild(d); return d; });
+  function size() {
+    const w = reels[0].r.clientWidth; if (!w) return;
+    const h = Math.max(40, Math.min(w, (innerHeight - 380) / 3));
+    document.documentElement.style.setProperty('--gcell', h + 'px');
+    lines.forEach((d, i) => d.style.top = (6 + h * (i + .5) - 2) + 'px');
+    const lv = $('lever'); lv.style.setProperty('--lh', lv.clientHeight + 'px');
+  }
+  addEventListener('resize', size);
+  const rnd = c => GG.STRIPS[c][Math.floor(Math.random() * 32)];
+  function start() {
+    clear();
+    reels.forEach((o, c) => { const a = Array.from({ length: 8 }, () => rnd(c)); o.st.style.transition = 'none'; o.st.style.transform = '';
+      o.st.innerHTML = a.concat(a).map(gsymHTML).join(''); o.r.classList.add('spinning'); });
+  }
+  function abort() { reels.forEach(o => { o.r.classList.remove('spinning'); o.st.innerHTML = o.cur.map(gsymHTML).join(''); }); }
+  async function land(grid, t0) {
+    const cell = reels[0].r.clientHeight / 3;
+    const wait = 700 - (performance.now() - t0); if (wait > 0) await sleep(wait);
+    for (let c = 0; c < 3; c++) {
+      const o = reels[c]; if (c) await sleep(380);
+      const filler = Array.from({ length: 6 }, () => rnd(c));
+      o.st.innerHTML = grid[c].concat(filler, [rnd(c), rnd(c), rnd(c)]).map(gsymHTML).join('');
+      o.r.classList.remove('spinning');
+      o.st.style.transition = 'none'; o.st.style.transform = `translateY(${-9 * cell}px)`; void o.st.offsetHeight;
+      o.st.style.transition = 'transform .42s cubic-bezier(.3,.9,.4,1.18)'; o.st.style.transform = 'translateY(0)';
+      o.cur = grid[c].slice();
+      setTimeout(() => { o.st.innerHTML = o.cur.map(gsymHTML).join(''); o.st.style.transition = 'none'; Snd.sfx.thunk(c); }, 430);
+    }
+    await sleep(470);
+  }
+  function showLine(row) { clear(); el.classList.add('has-win'); lines[row].classList.add('on'); reels.forEach(o => o.st.children[row] && o.st.children[row].classList.add('win'));
+    document.querySelectorAll(`.plines i[data-l="${row}"]`).forEach(i => i.classList.add('on')); }
+  function showAll(rows) { clear(); if (!rows.length) return; el.classList.add('has-win');
+    rows.forEach(row => { lines[row].classList.add('on'); reels.forEach(o => o.st.children[row] && o.st.children[row].classList.add('win'));
+      document.querySelectorAll(`.plines i[data-l="${row}"]`).forEach(i => i.classList.add('on')); }); }
+  function clear() { el.classList.remove('has-win'); el.querySelectorAll('.gc.win').forEach(x => x.classList.remove('win')); lines.forEach(d => d.classList.remove('on'));
+    document.querySelectorAll('.plines i.on').forEach(i => i.classList.remove('on')); }
+  return { start, abort, land, showLine, showAll, clear, size };
+})();
+
+function renderGBet() { $('gBetV').textContent = GS.bet; }
+function gChangeBet(d) { if (GS.busy) return; const i = Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(GS.bet) + d)); GS.bet = BETS[i]; store.set('mf_gbet', GS.bet); Snd.init(); Snd.sfx.click(); renderGBet(); }
+$('gBetDn').onclick = () => gChangeBet(-1); $('gBetUp').onclick = () => gChangeBet(1);
+$('gSpinBtn').onclick = () => gSpin();
+$('lever').onpointerdown = e => { e.preventDefault(); gSpin(); };
+renderGBet();
+
+async function gSpin() {
+  if (GS.busy) { GS.skip = true; return; }
+  if (!S.state) return;
+  Snd.init();
+  const bet = GS.bet;
+  if (S.state.balance < bet) { toast(S.state.dotace_available ? 'Málo MF – vyzvedni si dnešní DOTACI! 💰' : 'Na tuhle sázku nemáš dost MF – sniž sázku.'); return; }
+  GS.busy = true; GS.skip = false;
+  const lv = $('lever'); lv.classList.add('pull'); Snd.sfx.lever(); setTimeout(() => lv.classList.remove('pull'), 380);
+  $('gled').textContent = 'TOČÍ SE…';
+  setBal(S.state.balance - bet);
+  await sleep(250);
+  GReels.start(); Snd.sfx.gtick(); const t0 = performance.now();
+  const tick = setInterval(() => Snd.sfx.gtick(), 500);
+  let r;
+  try { r = await rpc('mf_g_spin', { p_token: token, p_bet: bet }); }
+  catch (e) { clearInterval(tick); GReels.abort(); setBal(S.state.balance); GS.busy = false; $('gled').textContent = 'CHYBA – ZKUS TO ZNOVU';
+    if (e.message === 'NEPRIHLASEN') return logout(true); toast(errText(e)); return; }
+  await GReels.land(r.grid, t0); clearInterval(tick);
+  S.state = r.state; JP = Object.assign(JP || {}, { amount: r.jackpot }); renderJackpot();
+  await gPresent(r);
+  GS.busy = false; renderUI();
+  if (r.jackpot_win) loadJackpot();
+}
+
+async function gPresent(r) {
+  const bet = r.bet, led = $('gled');
+  if (r.jackpot_win) {
+    GReels.showLine(1); document.querySelector('.led.jp').classList.add('hit');
+    led.textContent = `JACKPOT!!! ${fmt(r.jackpot_win)} MF`;
+    Snd.sfx.alarm(); FX.coins(220);
+    await overlay('JACKPOT!', r.jackpot_win, '3× Gerard na prostřední lince', 6000, true);
+    document.querySelector('.led.jp').classList.remove('hit');
+  }
+  const lines = r.lines || [];
+  if (lines.length) {
+    let run = 0;
+    for (const l of lines) {
+      if (GS.skip) break;
+      run += l.amount; GReels.showLine(l.row);
+      led.textContent = `LINIE ${l.row + 1}: ${l.mult}× = ${fmt(l.amount)} MF`;
+      Snd.sfx.bell(Math.min(6, Math.max(1, Math.round(l.mult / 2)))); await sleep(1100);
+    }
+    GReels.showAll(lines.map(l => l.row));
+    const lineWin = lines.reduce((a, l) => a + l.amount, 0);
+    led.textContent = `VÝHRA ${fmt(lineWin)} MF`;
+    Snd.sfx.coins(Math.min(14, 3 + lineWin / bet));
+    if (lineWin / bet >= 10) { FX.coins(80); await overlay(lineWin / bet >= 20 ? 'MEGA WIN' : 'BIG WIN', lineWin, 'Gerard 777', 3500); }
+    setBal(r.state.balance, true);
+  } else if (!r.jackpot_win) {
+    led.textContent = 'BEZ VÝHRY – ZATÁHNI ZNOVU'; setBal(r.state.balance);
+  } else setBal(r.state.balance, true);
+}
+
+function renderGPaytable() {
+  const rows = ['T', 'S', 'C', 'B', 'H', 'P', 'G'].map(x => `<tr><td><div class="mini" style="background:#fffdf6;border-radius:8px">${gsymHTML(x)}</div>${esc(GNAME[x])}</td><td>×${GG.PAY[x]}</td></tr>`).join('');
+  $('gPayBody').innerHTML = `<table class="pay"><tr><th></th><th>3 stejné na linii</th></tr>${rows}
+    <tr><td><div class="mini" style="background:#fffdf6;border-radius:8px">${gsymHTML('W')}</div>${esc(GNAME.W)}</td><td style="font-size:12px">nahrazuje vše<br>1× Gerard = výhra ×2<br>2× Gerard = výhra ×4</td></tr></table>
+    <ul class="rules">
+      <li>3 válce × 3 řady, hraje se na <b>3 linie</b> (horní, prostřední, dolní). Sázka platí za všechny linie najednou.</li>
+      <li>Vyhrávají <b>3 stejné symboly na linii</b>. Výhra = násobek sázky, např. při sázce 20 MF: 3× šampaňské = 80 MF, 3× 777 = 200 MF.</li>
+      <li>Gerard (WILD) nahradí jakýkoli symbol a výhru zdvojnásobí, dva Gerardi ji zčtyřnásobí (šampaňské + Gerard + šampaňské = ×8).</li>
+      <li><b>3× Gerard na prostřední lince = JACKPOT.</b> Do banku jde 10 % z každé sázky všech hráčů. Čím vyšší sázka, tím větší šance na jackpot.</li>
+      <li>Po výhře začíná jackpot znovu od 1 000 MF. Celková návratnost včetně jackpotu je ≈ 94 %.</li><li>Při prvním otevření hry dostaneš uvítací bonus 1 000 MF.</li>
+    </ul>`;
+}
+renderGPaytable();
 
 /* ======================= STATISTIKY SPRÁVCE ======================= */
 $('adminBtn').onclick = () => { $('sSet').classList.remove('on'); $('sAdmin').classList.add('on'); loadAdmin(); };
@@ -982,19 +1365,27 @@ async function loadAdmin() {
     ['Otáček celkem', fmt(T.spins)], ['Návratnost (skutečná)', rtp + ' %'],
     ['Vsazeno celkem', fmt(T.bet) + ' MF'], ['Vyhráno celkem', fmt(T.won) + ' MF'],
     ['Zisk automatu', sgn(house) + ' MF'], ['Dobito (dotace)', fmt(T.deposit) + ' MF'], ['Bonusy (registrace + kalendář)', fmt(T.bonus || 0) + ' MF'],
+    ['Jackpot Gerard 777 teď', d.jackpot ? fmt(d.jackpot.amount) + ' MF' : '–'], ['Jackpotů padlo', d.jackpot ? fmt(d.jackpot.hits) + (d.jackpot.last_nick ? ' (naposledy ' + esc(d.jackpot.last_nick) + ')' : '') : '–'],
+    ['Marta of Gold: vsazeno / návrat.', `${fmt(T.bet - (T.g_bet || 0))} MF / ${(T.bet - (T.g_bet || 0)) ? Math.round((T.won - (T.g_won || 0)) / (T.bet - (T.g_bet || 0)) * 100) : '–'} %`],
+    ['Gerard 777: vsazeno / návrat.', `${fmt(T.g_bet || 0)} MF / ${T.g_bet ? Math.round(T.g_won / T.g_bet * 100) : '–'} %`],
     ['MF u hráčů celkem', fmt(T.balance) + ' MF'], ['Hráči celkem v plusu/minusu', sgn(T.balance - T.deposit) + ' MF']];
   const rows = d.players.map(p => `<tr><td>${esc(p.icon)} ${esc(p.nickname)}</td><td>${fmt(p.balance)}</td><td>${sgn(p.net)}</td><td>${fmt(p.bet)}</td><td>${fmt(p.won)}</td>
-    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${fmt(p.bonus || 0)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
+    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${gamesCell(p)}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${fmt(p.bonus || 0)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
   const days = d.days.map(x => `<tr><td>${new Date(x.day + 'T12:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' })}</td>
     <td>${fmt(x.players)}</td><td>${fmt(x.spins)}</td><td>${fmt(x.bet)}</td><td>${fmt(x.won)}</td><td>${sgn(x.won - x.bet)}</td><td>${fmt(x.deposit)}</td><td>${fmt(x.bonus || 0)}</td></tr>`).join('');
   $('admBody').innerHTML = `<div class="adm">
     <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
     <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − dobito (dotace). Bonusy se jako vklad nepočítají. Seřazeno od nejlepšího.</div>
-    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="11">Zatím žádní hráči</td></tr>'}</table></div>
+    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Marta · Gerard (podíl sázek, návrat.)</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="12">Zatím žádní hráči</td></tr>'}</table></div>
     <h3>Posledních 14 dní</h3>
     <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th><th>Bonusy</th></tr>${days || '<tr><td colspan="8">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
     <button class="btn" id="admOut" style="margin-top:16px">Zapomenout kód správce na tomto zařízení</button></div>`;
   $('admOut').onclick = () => { store.del('mf_admin'); loadAdmin(); };
+}
+function gamesCell(p) {
+  const gb = p.g_bet || 0, gw = p.g_won || 0, sb = p.bet - gb, sw = p.won - gw;
+  const pc = x => p.bet ? Math.round(x / p.bet * 100) + ' %' : '–', rt = (w, b) => b ? Math.round(w / b * 100) + ' %' : '–';
+  return `Marta ${pc(sb)} (${rt(sw, sb)}) · Gerard ${pc(gb)} (${rt(gw, gb)})`;
 }
 function demoAdmin() {
   const st = S.state || { nickname: 'Demo', icon: '🎲', balance: 500, total_deposit: 500, spins: 0, biggest_win: 0 };
@@ -1024,9 +1415,8 @@ $('fReg').onsubmit = e => { e.preventDefault(); enter('mf_register', { p_code: $
 $('fLog').onsubmit = e => { e.preventDefault(); enter('mf_login', { p_nickname: $('lNick').value, p_password: $('lPass').value }); };
 
 function enterGame(isNew) {
-  show('game'); setBal(S.state.balance); renderUI(); renderPaytable();
+  show('lobby'); setBal(S.state.balance); renderUI(); renderPaytable();
   if (isNew) { Snd.sfx.cash(); FX.coins(60); toast(`Vítej, ${S.state.nickname}! Máš 500 MF na start. 🎉`, 3500); }
-  if (S.state.fs_remaining > 0) { toast('Pokračují tvoje free spiny! 🎉'); S.auto = setTimeout(doSpin, 1500); }
   installHint(); refreshAdvent();
 }
 function installHint() {

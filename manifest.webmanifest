@@ -1,7 +1,7 @@
 {
-  "name": "Samba Vegas",
-  "short_name": "Samba Vegas",
-  "description": "Automat na Markovy franky – jen pro zábavu, bez skutečných peněz.",
+  "name": "GD game",
+  "short_name": "GD game",
+  "description": "Kasino na Markovy franky – jen pro zábavu, bez skutečných peněz.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

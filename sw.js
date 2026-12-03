@@ -1,5 +1,5 @@
 // Service worker: offline shell + push notifikace
-const CACHE = 'samba-vegas-v8';
+const CACHE = 'gd-game-v11';
 const SHELL = ['./', 'index.html', 'engine.js', 'config.js', 'manifest.webmanifest', 'icon-192.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
@@ -11,7 +11,7 @@ self.addEventListener('fetch', e => {
 });
 self.addEventListener('push', e => {
   let d = {}; try { d = e.data ? e.data.json() : {}; } catch (x) {}
-  e.waitUntil(self.registration.showNotification(d.title || 'Samba Vegas 💃', {
+  e.waitUntil(self.registration.showNotification(d.title || 'GD game 🎰', {
     body: d.body || 'Tvoje denní dotace 1000 MF čeká! 💰', icon: 'icon-192.png', badge: 'icon-192.png', tag: 'dotace'
   }));
 });

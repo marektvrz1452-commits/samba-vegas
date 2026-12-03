@@ -84,6 +84,27 @@
     return { grid, win: ev.total, wins: ev.wins, scatters: ev.scatters, scCells: ev.scCells, freeSpinsWon };
   }
 
-  const api = { SYMBOLS, REGULAR, PAYS, WEIGHTS, CFG, setWeights, makeGrid, evaluate, spin };
+
+  // ===== Gerard 777: 3 válce × 3 řady, 3 linie, WILD (W) jen na válcích 1–2; RTP: linie 83 % + jackpot 10 % + vklad banku ~1 % =====
+  const G = {
+    STRIPS: ['CHGBPBWPBCGHPHPWPGBWGTSBCBHGSCWH', 'BHSWHCPHBCPBHPGPTGCGPWGPSBHGBCBH', 'SPCBPHCPGHGTBCPHGPHBPGBGSHBHCBGB'],
+    PAY: { T: 10, S: 5, C: 4, B: 2, H: 2, P: 2, G: 2 },
+    JP_DIV: 100000, JP_SEED: 1000, JP_SHARE: 0.1,
+    line(a, b, c) {
+      let s = null, w = 0;
+      for (const x of [a, b, c]) { if (x === 'W') w++; else if (s === null) s = x; else if (s !== x) return 0; }
+      return s === null ? 0 : G.PAY[s] * Math.pow(2, w);
+    },
+    // grid[col][row]; jackpot = vynucené W W W v prostřední řadě
+    spin(rng, bet, jackpot) {
+      const grid = G.STRIPS.map(st => { const k = Math.floor(rng() * 32); return [-1, 0, 1].map(o => st[(k + o + 32) % 32]); });
+      if (jackpot) for (let c = 0; c < 3; c++) grid[c][1] = 'W';
+      const lines = []; let win = 0;
+      for (let r = 0; r < 3; r++) { const m = G.line(grid[0][r], grid[1][r], grid[2][r]); if (m) { win += m * bet; lines.push({ row: r, mult: m, amount: m * bet }); } }
+      return { grid, lines, win };
+    }
+  };
+
+  const api = { G, SYMBOLS, REGULAR, PAYS, WEIGHTS, CFG, setWeights, makeGrid, evaluate, spin };
   if (typeof module !== 'undefined') module.exports = api; else root.SlotEngine = api;
 })(this);
