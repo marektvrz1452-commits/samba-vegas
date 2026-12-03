@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
-<script src="config.js?v=5"></script>
-<script src="engine.js?v=5"></script>
+<script src="config.js?v=7"></script>
+<script src="engine.js?v=7"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -129,7 +129,7 @@ input:focus{outline:none;border-color:var(--gold)}
   background:linear-gradient(#ffe98a,var(--gold) 45%,var(--gold2));color:#4a2000;box-shadow:0 4px 0 var(--gold3),0 0 18px rgba(255,211,77,.6);animation:glow 1.2s infinite alternate}
 .dotace.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);box-shadow:none;animation:none;font-size:11px}
 @keyframes glow{to{box-shadow:0 4px 0 var(--gold3),0 0 30px rgba(255,211,77,1)}}
-.nav{width:min(96vw,470px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nav{width:min(96vw,470px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
 .nav button{background:rgba(255,255,255,.08);border-radius:12px;padding:7px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 .nav button span{font-size:20px}
 
@@ -141,7 +141,7 @@ input:focus{outline:none;border-color:var(--gold)}
 .sheet h2{font-family:var(--display);color:var(--gold);margin:0 0 12px;font-size:22px;text-align:center}
 .close{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);font-size:18px}
 .stat{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
-.stat b{font-family:var(--display)}
+.stat b{font-family:var(--display);white-space:nowrap;text-align:right}
 .pos{color:var(--green)}.neg{color:var(--red)}
 .lb{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px}
 .lb:nth-child(1){background:rgba(255,211,77,.2)}
@@ -158,6 +158,20 @@ table.pay .mini .cell{height:40px;--cell:40px}
 .rules{font-size:13px;line-height:1.5;opacity:.9}
 .rules li{margin-bottom:4px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1);gap:10px}
+.badge{position:absolute;top:2px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:glow 1s infinite alternate}
+.adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.win-a{aspect-ratio:1/1.1;border-radius:12px;position:relative;perspective:400px;font-family:var(--display)}
+.win-a .face{position:absolute;inset:0;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.1;padding:4px}
+.win-a .door{background:linear-gradient(150deg,#b3122e,#6e0018);border:2px solid var(--gold);box-shadow:inset 0 0 12px rgba(0,0,0,.4);transform-origin:left center;transition:transform .7s cubic-bezier(.3,.8,.3,1);z-index:2}
+.win-a .door b{font-size:26px;color:var(--gold);text-shadow:0 2px 0 var(--gold3)}
+.win-a .door small{font-family:var(--text);font-size:11px;opacity:.8}
+.win-a.lock .door{background:linear-gradient(150deg,#3a2350,#1d0d2e);border-color:rgba(255,211,77,.25)}
+.win-a.lock .door b{color:rgba(255,211,77,.35);text-shadow:none}
+.win-a.ready .door{animation:glow 1s infinite alternate;cursor:pointer}
+.win-a.big .door{background:linear-gradient(150deg,#1f8a3a,#0b4a1c)}
+.win-a .in{background:radial-gradient(circle,#fff7d6,#ffd34d);color:#5a2a00;border:2px solid var(--gold);font-size:13px}
+.win-a .in em{font-style:normal;font-size:22px}
+.win-a.open .door{transform:rotateY(-100deg);opacity:0;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .25s .45s;pointer-events:none}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .kpi{background:rgba(0,0,0,.3);border:1px solid rgba(255,211,77,.3);border-radius:12px;padding:10px}
 .kpi small{display:block;font-size:12px;opacity:.75}.kpi b{font-family:var(--display);font-size:20px;white-space:nowrap}
@@ -362,6 +376,7 @@ table.pay .mini .cell{height:40px;--cell:40px}
   </div>
 
   <div class="nav">
+    <button data-sheet="sAdvent" id="advBtn" style="position:relative"><span>🎄</span>Advent<i id="advBadge" class="badge" style="display:none"></i></button>
     <button data-sheet="sStats"><span>📊</span>Bilance</button>
     <button data-sheet="sLb"><span>🏆</span>Top 10</button>
     <button data-sheet="sPay"><span>💰</span>Výhry</button>
@@ -382,6 +397,9 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <button class="btn" id="logoutBtn" style="margin-top:12px">Odhlásit</button>
 </div></div>
 
+<div class="sheet" id="sAdvent"><div class="card"><button class="close">✕</button><h2>🎄 Adventní kalendář</h2>
+  <div class="hint" id="advInfo" style="margin:-6px 0 12px"></div><div class="adv" id="advGrid"></div>
+  <div class="hint">Každý den od půlnoci se odemkne nové okénko. Zmeškaná okénka můžeš otevřít i později. Free spiny z kalendáře se točí za 20 MF.</div></div></div>
 <div class="sheet" id="sAdmin"><div class="card" style="width:min(98vw,720px)"><button class="close">✕</button><h2>Statistiky správce</h2>
   <form id="admForm" style="display:none"><label>Kód správce</label><input id="admCode" autocomplete="off"><button class="btn gold" type="submit">Zobrazit</button></form>
   <div id="admBody"></div></div></div>
@@ -408,7 +426,7 @@ const ERR = {
   SPATNY_KOD:'Neplatný registrační kód.', JMENO_DELKA:'Herní jméno musí mít 3–16 znaků.', HESLO_KRATKE:'Heslo musí mít aspoň 4 znaky.',
   JMENO_OBSAZENO:'Tohle herní jméno už někdo má.', SPATNE_PRIHLASENI:'Špatné jméno nebo heslo.', NEPRIHLASEN:'Přihlášení vypršelo, přihlas se znovu.',
   DOTACE_UZ_DNES:'Dnešní dotaci už máš. Další po půlnoci.', MALO_KREDITU:'Na tuhle sázku nemáš dost MF.', SPATNA_SAZKA:'Neplatná sázka.',
-  IKONA:'Vyber si ikonku.', SPATNY_ADMIN_KOD:'Špatný kód správce.', SIT:'Server neodpovídá. Zkontroluj připojení a zkus to znovu.'
+  IKONA:'Vyber si ikonku.', SPATNY_ADMIN_KOD:'Špatný kód správce.', ADVENT_ZAMCENO:'Tohle okénko ještě nejde otevřít. 🔒', ADVENT_OTEVRENO:'Tohle okénko už máš otevřené.', ADVENT_DOKONCI_FS:'Nejdřív dotoč rozjeté free spiny, pak otevři okénko.', SIT:'Server neodpovídá. Zkontroluj připojení a zkus to znovu.'
 };
 const errText = e => ERR[e && e.message] || ('Chyba: ' + (e && e.message || e));
 
@@ -429,7 +447,7 @@ async function rpc(fn, args) {
 const Demo = (() => {
   let p = null;
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
-  const state = () => ({ nickname: p.nickname, icon: p.icon, balance: p.balance, total_deposit: p.total_deposit, net: p.balance - p.total_deposit,
+  const state = () => ({ nickname: p.nickname, icon: p.icon, balance: p.balance, total_deposit: p.total_deposit, total_bonus: p.total_bonus, net: p.balance - p.total_deposit,
     biggest_win: p.biggest_win, spins: p.spins, dotace_available: p.last_dotace !== today(), fs_remaining: p.fs_remaining, fs_bet: p.fs_bet, fs_feature_win: p.fs_feature_win });
   const need = () => { if (!p) throw new Error('NEPRIHLASEN'); };
   return {
@@ -438,7 +456,7 @@ const Demo = (() => {
       const n = String(a.p_nickname || '').trim();
       if (n.length < 3 || n.length > 16) throw new Error('JMENO_DELKA');
       if (String(a.p_password || '').length < 4) throw new Error('HESLO_KRATKE');
-      p = { nickname: n, icon: a.p_icon, pass: a.p_password, balance: 500, total_deposit: 500, biggest_win: 0, spins: 0, last_dotace: null, fs_remaining: 0, fs_bet: 0, fs_awarded: 0, fs_feature_win: 0 };
+      p = { nickname: n, icon: a.p_icon, pass: a.p_password, balance: 500, total_deposit: 0, total_bonus: 500, biggest_win: 0, spins: 0, last_dotace: null, fs_remaining: 0, fs_bet: 0, fs_awarded: 0, fs_feature_win: 0 };
       return { token: 'demo', state: state() };
     },
     mf_login(a) { if (!p || p.nickname.toLowerCase() !== String(a.p_nickname).trim().toLowerCase() || p.pass !== a.p_password) throw new Error('SPATNE_PRIHLASENI'); return { token: 'demo', state: state() }; },
@@ -469,9 +487,19 @@ const Demo = (() => {
       if (p.biggest_win > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.biggest_win });
       return l.sort((a, b) => b.win - a.win).slice(0, 10);
     },
-    mf_push_subscribe() { return null; }
+    mf_push_subscribe() { return null; },
+    mf_advent_state() { need(); const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }).split('-');
+      p.adv = p.adv || []; return { today: d[1] === '12' ? Math.min(24, +d[2]) : 0, opened: p.adv.map(x => ({ day: x, prize: ADVENT[x - 1] })) }; },
+    mf_advent_open(a) { need(); const st = this.mf_advent_state(); const d = a.p_day;
+      if (!(d >= 1 && d <= 24 && d <= st.today)) throw new Error('ADVENT_ZAMCENO'); if (p.adv.includes(d)) throw new Error('ADVENT_OTEVRENO');
+      const pr = ADVENT[d - 1]; if (pr.fs && p.fs_remaining > 0) throw new Error('ADVENT_DOKONCI_FS');
+      p.balance += pr.mf; p.total_bonus += pr.mf; if (pr.fs) { p.fs_remaining = pr.fs; p.fs_bet = 20; p.fs_awarded = pr.fs; p.fs_feature_win = 0; }
+      p.adv.push(d); return { day: d, prize: pr, state: state() }; }
   };
 })();
+
+// ceny v kalendáři (shodné se serverem) – použito jen v demu
+const ADVENT = [[0,5],[100,0],[500,0],[0,10],[250,0],[1000,0],[0,10],[250,0],[0,15],[1000,0],[0,5],[100,0],[500,0],[0,10],[250,0],[1000,0],[0,10],[250,0],[0,15],[1000,0],[0,10],[2000,0],[0,20],[2500,50]].map(([mf, fs]) => ({ mf, fs }));
 
 /* ======================= ZVUK + HUDBA (Web Audio) ======================= */
 const Snd = (() => {
@@ -823,12 +851,13 @@ async function openSheet(id) {
     await refreshState(); const st = S.state; if (!st) return;
     $('statsBody').innerHTML = [
       ['Aktuální kredit', fmt(st.balance) + ' MF'],
-      ['Dobito celkem (dotace + bonus)', fmt(st.total_deposit) + ' MF'],
+      ['Dobito celkem (denní dotace)', fmt(st.total_deposit) + ' MF'],
+      ['Bonusy celkem (registrace + kalendář)', fmt(st.total_bonus || 0) + ' MF'],
       ['Čistá bilance', `<span class="${st.net >= 0 ? 'pos' : 'neg'}">${st.net >= 0 ? '+' : ''}${fmt(st.net)} MF</span>`],
       ['Největší výhra', fmt(st.biggest_win) + ' MF'],
       ['Počet otáček', fmt(st.spins)]
     ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('') +
-      `<div class="hint">Čistá bilance = kredit − vše, co ti bylo dobito.<br>Plus = automat ti dal víc, než sis dobil.</div>`;
+      `<div class="hint">Čistá bilance = kredit − dobito celkem (bonusy se nepočítají jako vklad).<br>Plus = máš víc, než sis dobil. Mínus = tolik bys prohrál.</div>`;
   }
   if (id === 'sLb') {
     $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
@@ -838,6 +867,7 @@ async function openSheet(id) {
     catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
   }
   if (id === 'sSet') renderSettings();
+  if (id === 'sAdvent') loadAdvent();
 }
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
@@ -888,6 +918,49 @@ $('swPush').onclick = async () => {
 };
 $('logoutBtn').onclick = () => logout(false);
 
+/* ======================= ADVENTNÍ KALENDÁŘ ======================= */
+const ADV_ORDER = [7, 15, 2, 20, 11, 24, 4, 18, 1, 13, 22, 9, 16, 5, 19, 3, 10, 23, 6, 14, 21, 8, 17, 12];
+let ADV = null;
+const prizeHTML = pr => [pr.mf ? `<span><em>💰</em><br>${fmt(pr.mf)} MF</span>` : '', pr.fs ? `<span><em>🎰</em><br>${pr.fs} free spinů</span>` : ''].filter(Boolean).join('<br>');
+async function refreshAdvent() {
+  try { ADV = await rpc('mf_advent_state', { p_token: token }); } catch (e) { ADV = null; }
+  const opened = new Set((ADV && ADV.opened || []).map(x => x.day));
+  const avail = ADV && ADV.today > 0 && Array.from({ length: ADV.today }, (_, i) => i + 1).some(d => !opened.has(d));
+  $('advBadge').style.display = avail ? '' : 'none';
+}
+async function loadAdvent() {
+  $('advGrid').innerHTML = ''; $('advInfo').textContent = 'Načítám…';
+  await refreshAdvent();
+  if (!ADV) { $('advInfo').textContent = 'Kalendář se nepodařilo načíst.'; return; }
+  const op = {}; ADV.opened.forEach(x => op[x.day] = x.prize);
+  $('advInfo').textContent = ADV.today ? `Dnes je ${ADV.today}. prosince – otevři své okénko! 🎁` : 'Kalendář se otevírá 1.–24. prosince.';
+  $('advGrid').innerHTML = ADV_ORDER.map(d => {
+    const pr = op[d], cls = pr ? 'open' : (d <= ADV.today ? 'ready' : 'lock');
+    return `<div class="win-a ${cls} ${d === 24 ? 'big' : ''}" data-d="${d}">
+      <div class="face in">${pr ? prizeHTML(pr) : ''}</div>
+      <div class="face door"><b>${d}</b><small>${cls === 'lock' ? '🔒' : cls === 'ready' ? 'otevři' : ''}</small></div></div>`; }).join('');
+}
+$('advGrid').onclick = async e => {
+  const w = e.target.closest('.win-a'); if (!w || S.busy) return;
+  const d = +w.dataset.d;
+  if (w.classList.contains('lock')) return toast(`Okénko ${d} se otevře ${d}. prosince. 🔒`);
+  if (w.classList.contains('open')) return;
+  Snd.init(); S.busy = true;
+  try {
+    const r = await rpc('mf_advent_open', { p_token: token, p_day: d });
+    w.querySelector('.in').innerHTML = prizeHTML(r.prize); w.classList.remove('ready'); w.classList.add('open');
+    Snd.sfx.cash(); await sleep(800);
+    S.state = r.state; S.shownBal = S.shownBal || 0; setBal(S.state.balance, true); renderUI();
+    $('sAdvent').classList.remove('on');
+    FX.coins(d === 24 ? 140 : 60); Snd.sfx.fanfare();
+    const parts = [r.prize.mf ? `${fmt(r.prize.mf)} MF` : '', r.prize.fs ? `${r.prize.fs} FREE SPINŮ` : ''].filter(Boolean);
+    await overlay(`🎁 ${d}. prosinec`, null, parts.join(' + ') + (r.prize.fs ? ' · točí se za 20 MF' : ''), 3200, true);
+    refreshAdvent();
+    S.busy = false;
+    if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, 400);
+  } catch (err) { S.busy = false; toast(errText(err)); loadAdvent(); }
+};
+
 /* ======================= STATISTIKY SPRÁVCE ======================= */
 $('adminBtn').onclick = () => { $('sSet').classList.remove('on'); $('sAdmin').classList.add('on'); loadAdmin(); };
 $('admForm').onsubmit = e => { e.preventDefault(); store.set('mf_admin', $('admCode').value.trim()); loadAdmin(); };
@@ -906,25 +979,25 @@ async function loadAdmin() {
   const kp = [['Hráčů celkem', fmt(T.players)], ['Hrálo dnes / za 7 dní', `${fmt(T.active_today)} / ${fmt(T.active_7d)}`],
     ['Otáček celkem', fmt(T.spins)], ['Návratnost (skutečná)', rtp + ' %'],
     ['Vsazeno celkem', fmt(T.bet) + ' MF'], ['Vyhráno celkem', fmt(T.won) + ' MF'],
-    ['Zisk automatu', sgn(house) + ' MF'], ['Rozdáno (bonusy + dotace)', fmt(T.deposit) + ' MF'],
+    ['Zisk automatu', sgn(house) + ' MF'], ['Dobito (dotace)', fmt(T.deposit) + ' MF'], ['Bonusy (registrace + kalendář)', fmt(T.bonus || 0) + ' MF'],
     ['MF u hráčů celkem', fmt(T.balance) + ' MF'], ['Hráči celkem v plusu/minusu', sgn(T.balance - T.deposit) + ' MF']];
   const rows = d.players.map(p => `<tr><td>${esc(p.icon)} ${esc(p.nickname)}</td><td>${fmt(p.balance)}</td><td>${sgn(p.net)}</td><td>${fmt(p.bet)}</td><td>${fmt(p.won)}</td>
-    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
+    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${fmt(p.bonus || 0)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
   const days = d.days.map(x => `<tr><td>${new Date(x.day + 'T12:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' })}</td>
-    <td>${fmt(x.players)}</td><td>${fmt(x.spins)}</td><td>${fmt(x.bet)}</td><td>${fmt(x.won)}</td><td>${sgn(x.won - x.bet)}</td><td>${fmt(x.deposit)}</td></tr>`).join('');
+    <td>${fmt(x.players)}</td><td>${fmt(x.spins)}</td><td>${fmt(x.bet)}</td><td>${fmt(x.won)}</td><td>${sgn(x.won - x.bet)}</td><td>${fmt(x.deposit)}</td><td>${fmt(x.bonus || 0)}</td></tr>`).join('');
   $('admBody').innerHTML = `<div class="adm">
     <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − vše dobité (plus = vydělal na automatu). Seřazeno od nejlepšího.</div>
-    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="10">Zatím žádní hráči</td></tr>'}</table></div>
+    <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − dobito (dotace). Bonusy se jako vklad nepočítají. Seřazeno od nejlepšího.</div>
+    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="11">Zatím žádní hráči</td></tr>'}</table></div>
     <h3>Posledních 14 dní</h3>
-    <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th></tr>${days || '<tr><td colspan="7">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
+    <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th><th>Bonusy</th></tr>${days || '<tr><td colspan="8">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
     <button class="btn" id="admOut" style="margin-top:16px">Zapomenout kód správce na tomto zařízení</button></div>`;
   $('admOut').onclick = () => { store.del('mf_admin'); loadAdmin(); };
 }
 function demoAdmin() {
   const st = S.state || { nickname: 'Demo', icon: '🎲', balance: 500, total_deposit: 500, spins: 0, biggest_win: 0 };
-  return { totals: { players: 1, active_today: 1, active_7d: 1, spins: st.spins, bet: 0, won: 0, deposit: st.total_deposit, balance: st.balance },
-    days: [], players: [{ nickname: st.nickname, icon: st.icon, balance: st.balance, net: st.balance - st.total_deposit, bet: 0, won: 0, spins: st.spins, biggest: st.biggest_win, deposit: st.total_deposit, last_seen: new Date().toISOString() }] };
+  return { totals: { players: 1, active_today: 1, active_7d: 1, spins: st.spins, bet: 0, won: 0, deposit: st.total_deposit, bonus: st.total_bonus || 0, balance: st.balance },
+    days: [], players: [{ nickname: st.nickname, icon: st.icon, balance: st.balance, net: st.balance - st.total_deposit, bet: 0, won: 0, spins: st.spins, biggest: st.biggest_win, deposit: st.total_deposit, bonus: st.total_bonus || 0, last_seen: new Date().toISOString() }] };
 }
 async function logout(expired) {
   clearTimeout(S.auto);
@@ -952,7 +1025,7 @@ function enterGame(isNew) {
   show('game'); setBal(S.state.balance); renderUI(); renderPaytable();
   if (isNew) { Snd.sfx.cash(); FX.coins(60); toast(`Vítej, ${S.state.nickname}! Máš 500 MF na start. 🎉`, 3500); }
   if (S.state.fs_remaining > 0) { toast('Pokračují tvoje free spiny! 🎉'); S.auto = setTimeout(doSpin, 1500); }
-  installHint();
+  installHint(); refreshAdvent();
 }
 function installHint() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;

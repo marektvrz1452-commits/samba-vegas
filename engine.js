@@ -5,7 +5,7 @@
   // výplata = násobek celé sázky za každou kombinaci; [3 sloupce, 4 sloupce]
   const PAYS = { CHERRY: [2, 3], ORANGE: [2, 3], LEMON: [2, 3], GRAPE: [2, 3], MELON: [2, 3], BANANA: [2, 3], STRAWBERRY: [2, 3], PLUM: [2, 3], PINEAPPLE: [2, 3], BELL: [3, 6], COLA: [3, 6], SEVEN: [4, 8], KNIGHT: [5, 10], DIAMOND: [10, 20], WILD: [10, 20] };
   const WEIGHTS = { CHERRY: 70, ORANGE: 70, LEMON: 70, GRAPE: 70, MELON: 70, BANANA: 70, STRAWBERRY: 70, PLUM: 70, PINEAPPLE: 70, BELL: 60, COLA: 60, SEVEN: 50, KNIGHT: 40, DIAMOND: 25, WILD: 22, SCATTER: 19 }; // RTP ≈ 94 %
-  const CFG = { cols: 4, rows: 3, BET_DIVISOR: 1, BETS: [10, 20, 30, 40, 50, 60, 80, 100, 200, 500, 1000], FS3: 10, FS4: 15, FS_PER_SCATTER: 3, FS_MAX: 100 };
+  const CFG = { cols: 4, rows: 3, BET_DIVISOR: 1, BETS: [2, 10, 20, 30, 40, 50, 60, 80, 100, 200, 500, 1000], FS3: 10, FS4: 15, FS_PER_SCATTER: 3, FS_MAX: 100 };
 
   function setWeights(w) { Object.assign(WEIGHTS, w); }
 
