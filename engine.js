@@ -105,6 +105,53 @@
     }
   };
 
-  const api = { G, SYMBOLS, REGULAR, PAYS, WEIGHTS, CFG, setWeights, makeGrid, evaluate, spin };
+  // ===== Fruit 246: 5 válců × 4 řady, výhra za symbol jednou, sticky WILD respiny s násobičem =====
+  const F = {
+    SYMS: ['7','Z','M','G','P','O','L','C','W','X'],
+    REG: ['7','Z','M','G','P','O','L','C'],
+    PAY: { '7': [1, 5, 25], Z: [0.8, 2.5, 12], M: [0.5, 2, 8], G: [0.5, 1.5, 5], P: [0.25, 1, 3], O: [0.25, 1, 3], L: [0.2, 0.8, 2.5], C: [0.2, 0.8, 2.5] },
+    W: { '7': 350, Z: 500, M: 700, G: 900, P: 1200, O: 1200, L: 1300, C: 1300, W: 12, X: 140 },  // RTP ≈ 94 % FS: { 3: 20, 4: 30, 5: 50 },
+    draw(rng, noX) { let t = 0; for (const s of F.SYMS) if (!(noX && s === 'X')) t += F.W[s]; let r = rng() * t;
+      for (const s of F.SYMS) { if (noX && s === 'X') continue; r -= F.W[s]; if (r < 0) return s; } return 'C'; },
+    // grid[col][row], 5×4; sticky: buňky 'W' z předchozího roztočení zůstanou
+    roll(rng, prev) {
+      const g = [];
+      for (let c = 0; c < 5; c++) { const col = []; let hasX = false;
+        for (let r = 0; r < 4; r++) {
+          if (prev && prev[c][r] === 'W') { col.push('W'); continue; }
+          const s = F.draw(rng, hasX); if (s === 'X') hasX = true; col.push(s);
+        } g.push(col); }
+      return g;
+    },
+    evaluate(g, bet) {
+      const wins = []; let total = 0;
+      for (const s of F.REG) {
+        let L = 0, real = false;
+        for (let c = 0; c < 5; c++) { const has = g[c].some(x => x === s || x === 'W'); if (!has) break; if (g[c].includes(s)) real = true; L++; }
+        if (L < 3 || !real) continue;
+        const amount = Math.max(1, Math.round(F.PAY[s][L - 3] * bet));
+        const cells = []; for (let c = 0; c < L; c++) for (let r = 0; r < 4; r++) if (g[c][r] === s || g[c][r] === 'W') cells.push([c, r]);
+        total += amount; wins.push({ symbol: s, length: L, amount, cells });
+      }
+      let sc = 0; for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) if (g[c][r] === 'X') sc++;
+      return { total, wins, scatters: sc };
+    },
+    // celá otáčka včetně řetězce respinů
+    spin(rng, bet) {
+      const rolls = []; let prev = null, mult = 1, total = 0, maxSc = 0, wilds = 0;
+      while (true) {
+        const g = F.roll(rng, prev);
+        const ev = F.evaluate(g, bet);
+        const nw = g.flat().filter(x => x === 'W').length;
+        const win = ev.total * mult; total += win; maxSc = Math.max(maxSc, ev.scatters);
+        rolls.push({ grid: g, mult, wins: ev.wins, win, scatters: ev.scatters });
+        if (nw > wilds && nw < 20) { wilds = nw; prev = g; mult++; } else break;
+      }
+      const fs = maxSc >= 5 ? 50 : maxSc === 4 ? 30 : maxSc === 3 ? 20 : 0;
+      return { rolls, win: total, freeSpinsWon: fs };
+    }
+  };
+
+  const api = { G, F, SYMBOLS, REGULAR, PAYS, WEIGHTS, CFG, setWeights, makeGrid, evaluate, spin };
   if (typeof module !== 'undefined') module.exports = api; else root.SlotEngine = api;
 })(this);

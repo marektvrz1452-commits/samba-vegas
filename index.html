@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&family=VT323&family=Rye&display=swap">
-<script src="config.js?v=11"></script>
-<script src="engine.js?v=11"></script>
+<script src="config.js?v=12"></script>
+<script src="engine.js?v=12"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -225,7 +225,38 @@ table.pay .mini .cell{height:40px;--cell:40px}
 .chips button{padding:7px 12px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;border:1px solid rgba(255,211,77,.3)}
 .chips button.on{background:var(--gold);color:#3a1500;font-weight:700}
 .mini .gc{height:40px;display:grid;place-items:center;position:relative}.mini .gc svg{width:34px;height:34px}.mini .gc img{width:36px;height:36px;border-radius:50%;object-fit:cover;border:2px solid #c8181f}.mini .gc .tag{display:none}
+.mini .fc{height:40px}.mini .fc svg{width:34px;height:34px}.mini .fc img{width:36px;height:36px}.mini .fc .tag{display:none}
 .lb .g{display:block;font-size:11px;font-weight:400;opacity:.7}
+/* ---------- WILD GAEL ---------- */
+.gcard.fruit{background:linear-gradient(160deg,#0f9d58,#065a32);border:3px solid #ffe000;box-shadow:0 0 24px rgba(255,224,0,.45)}
+.fw{font-family:var(--display);color:#ffe000;text-shadow:0 3px 0 #b34700,0 0 12px rgba(255,224,0,.7)}
+.fg{font-family:var(--display);color:#fff;text-shadow:0 3px 0 #065a32,0 0 12px rgba(255,255,255,.5)}
+.gcard .gname .fw,.gcard .gname .fg{font-size:32px;display:block}
+.gcard.fruit,.gcard.retro{padding-left:92px}
+#fruit{gap:6px;justify-content:space-between;background:radial-gradient(120% 70% at 50% 0,#13804a,#062b18 75%)}
+.fbox{position:relative;width:min(96vw,480px,calc((100dvh - 290px) * 1.2));border-radius:20px;padding:10px;
+  background:linear-gradient(160deg,#ffe000,#ff9f00);box-shadow:0 0 0 3px #b34700,0 0 30px rgba(255,224,0,.4)}
+.fbar{display:none;text-align:center;font-family:var(--display);color:#062b18;font-size:16px;margin:-2px 0 6px}
+.fbox.fs .fbar,.fbox.resp .fbar{display:block}
+.fbox.resp{animation:respglow .4s infinite alternate}
+@keyframes respglow{to{box-shadow:0 0 0 3px #b34700,0 0 40px #ffe000,0 0 70px #ff6a00}}
+.freels{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;background:#0b3d22;border-radius:12px;padding:4px}
+.freel{height:calc(var(--fcell,64px) * 4);overflow:hidden;position:relative;border-radius:8px;background:linear-gradient(90deg,#e9f5e9,#ffffff 30%,#ffffff 70%,#e9f5e9)}
+.freel::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 12px 12px -8px rgba(0,0,0,.35),inset 0 -12px 12px -8px rgba(0,0,0,.35)}
+.fc{height:var(--fcell,64px);display:grid;place-items:center;position:relative}
+.fc svg{width:80%;height:80%}
+.fc img{width:90%;height:90%;object-fit:cover;border-radius:10px;border:2px solid #ffe000}
+.fc .tag{position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:calc(var(--fcell,64px) * .14);padding:0 4px;border-radius:5px;white-space:nowrap}
+.fc .tag.W{background:#0f9d58;color:#ffe000;border:1px solid #ffe000}
+.fc .tag.X{background:#ff2e93;color:#fff;border:1px solid #fff;font-size:calc(var(--fcell,64px) * .11)}
+.freel.spinning .fstrip{animation:spinloop .15s linear infinite;filter:blur(2px)}
+.fsticky{position:absolute;left:0;right:0;height:var(--fcell,64px);display:grid;place-items:center;z-index:2;background:#fff;pointer-events:none}
+.fsticky img{width:90%;height:90%;object-fit:cover;border-radius:10px;border:3px solid #ffe000;box-shadow:0 0 12px #ffe000}
+.freels.has-win .fc{opacity:.35}.freels.has-win .fc.win{opacity:1}
+.fc.win svg,.fc.win img{animation:pulse .45s ease-in-out infinite alternate}
+.fc.win::before{content:"";position:absolute;inset:3px;border-radius:10px;border:3px solid #ffe000;box-shadow:0 0 10px #ffe000}
+.fspin{background:radial-gradient(circle at 35% 30%,#7dffb5,#0f9d58 50%,#065a32);border-color:#ffe000;box-shadow:0 6px 0 #033a1f,0 0 22px rgba(15,157,88,.7)}
+.fspin.free{background:radial-gradient(circle at 35% 30%,#fff7a0,#ffe000 45%,#b38f00);color:#3a2a00}
 .badge{position:absolute;top:2px;right:6px;width:12px;height:12px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:glow 1s infinite alternate}
 .adv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .win-a{aspect-ratio:1/1.1;border-radius:12px;position:relative;perspective:400px;font-family:var(--display)}
@@ -485,6 +516,12 @@ table.pay .mini .cell{height:40px;--cell:40px}
       <span class="gdesc">4 válce · free spiny · Kostyuk ×20</span>
       <span class="gfs" id="lobbyFs" style="display:none">Máš rozehrané free spiny!</span>
     </button>
+    <button class="gcard fruit" data-go="fruit">
+      <span class="gpic" id="lobbyFPic"></span>
+      <span class="gname"><span class="fw">WILD</span><span class="fg">GAEL</span></span>
+      <span class="gdesc">5 válců · WILD respiny s násobičem · free spiny</span>
+      <span class="gfs" id="lobbyFFs" style="display:none">Máš rozehrané free spiny!</span>
+    </button>
     <button class="gcard retro" data-go="gerard">
       <span class="gpic" id="lobbyPic"></span>
       <span class="gname"><span class="r">GERARD</span><span class="r7">777</span></span>
@@ -534,6 +571,32 @@ table.pay .mini .cell{height:40px;--cell:40px}
   </div>
 </section>
 
+<!-- ================= WILD GAEL ================= -->
+<section id="fruit" class="screen">
+  <div class="topbar">
+    <div class="player"><button class="back" data-back>‹</button><div class="ic pIconL"></div><div class="nm pNickL"></div></div>
+    <div class="logo" style="margin:0"><span class="fw" style="font-size:17px;display:block">WILD</span><span class="fg" style="font-size:17px;display:block">GAEL</span></div>
+    <div class="bal"><small>KREDIT</small><b class="balv">0</b> <span style="font-size:13px">MF</span></div>
+  </div>
+  <div class="fbox" id="fbox">
+    <div class="fbar" id="fbar"></div>
+    <div class="freels" id="freels"></div>
+  </div>
+  <div class="winbar" id="fwinbar"><div class="info">Každý WILD = respin zdarma s vyšším násobičem! 🍒</div></div>
+  <div class="controls">
+    <div class="betbox"><small>SÁZKA</small><div class="bet"><button id="fBetDn">−</button><b id="fBetV">20</b><button id="fBetUp">+</button></div></div>
+    <button class="spin fspin" id="fSpinBtn">SPIN</button>
+    <button class="dotace dotBtn">DOTACE<br>+1000 MF</button>
+  </div>
+  <div class="nav">
+    <button data-sheet="sAdvent" class="advBtn" style="position:relative"><span>🎄</span>Advent<i class="badge advBadge" style="display:none"></i></button>
+    <button data-sheet="sStats"><span>📊</span>Bilance</button>
+    <button data-sheet="sLb"><span>🏆</span>Top 10</button>
+    <button data-sheet="sFPay"><span>💰</span>Výhry</button>
+    <button data-sheet="sSet"><span>⚙️</span>Nastavení</button>
+  </div>
+</section>
+
 <!-- ================= HRA ================= -->
 <section id="game" class="screen">
   <div class="topbar">
@@ -568,8 +631,9 @@ table.pay .mini .cell{height:40px;--cell:40px}
 <!-- ================= PANELY ================= -->
 <div class="sheet" id="sStats"><div class="card"><button class="close">✕</button><h2>Bilance</h2><div id="statsBody"></div></div></div>
 <div class="sheet" id="sLb"><div class="card"><button class="close">✕</button><h2>Top 10 výher</h2>
-  <div class="chips" id="lbChips"><button data-g="" class="on">Všechny hry</button><button data-g="samba">Marta of Gold</button><button data-g="gerard">Gerard 777</button></div>
+  <div class="chips" id="lbChips"><button data-g="" class="on">Všechny hry</button><button data-g="samba">Marta of Gold</button><button data-g="gerard">Gerard 777</button><button data-g="fruit">WILD GAEL</button></div>
   <div id="lbBody"></div></div></div>
+<div class="sheet" id="sFPay"><div class="card"><button class="close">✕</button><h2>WILD GAEL – výhry</h2><div id="fPayBody"></div></div></div>
 <div class="sheet" id="sGPay"><div class="card"><button class="close">✕</button><h2>Gerard 777 – výhry</h2><div id="gPayBody"></div></div></div>
 <div class="sheet" id="sPay"><div class="card"><button class="close">✕</button><h2>Výherní tabulka</h2><div id="payBody"></div></div></div>
 <div class="sheet" id="sSet"><div class="card"><button class="close">✕</button><h2>Nastavení</h2>
@@ -629,6 +693,7 @@ async function rpc(fn, args) {
 
 // Demo backend – stejná pravidla jako server, jen v paměti
 const Demo = (() => {
+  const demoWins = [{ nickname: 'Demo Pepa', icon: '🎺', win: 1840, game: 'samba' }, { nickname: 'Demo Jana', icon: '💃', win: 960, game: 'gerard' }];
   let p = null; const demoJp = { amount: 4321, hits: 0, last_nick: null, last_amount: null, last_at: null };
   const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
   const state = () => ({ nickname: p.nickname, icon: p.icon, balance: p.balance, total_deposit: p.total_deposit, total_bonus: p.total_bonus, net: p.balance - p.total_deposit,
@@ -679,10 +744,17 @@ const Demo = (() => {
       const win = r.win + jw; p.balance += win - bet; p.spins++; p.gbest = Math.max(p.gbest || 0, win);
       return { grid: r.grid, lines: r.lines, win, jackpot_win: jw, bet, jackpot: Math.floor(demoJp.amount), state: state() }; },
     mf_jackpot_get() { need(); return Object.assign({}, demoJp, { amount: Math.floor(demoJp.amount) }); },
+    mf_welcome(a) { need(); p.wl = p.wl || {}; if (p.wl[a.p_game]) return { bonus: 0, state: state() }; p.wl[a.p_game] = 1; p.balance += 1000; p.total_bonus += 1000; return { bonus: 1000, state: state() }; },
+    mf_f_state() { need(); return { fs_remaining: p.ffs || 0, fs_bet: p.ffb || 0, fs_win: p.ffw || 0 }; },
+    mf_f_spin(a) { need(); const free = (p.ffs || 0) > 0, bet = free ? p.ffb : a.p_bet;
+      if (!free) { if (!BETS.includes(bet)) throw new Error('SPATNA_SAZKA'); if (p.balance < bet) throw new Error('MALO_KREDITU'); }
+      const r = E.F.spin(Math.random, bet); let fsw = 0;
+      if (free) { p.ffs--; p.ffw += r.win; p.balance += r.win; if (!p.ffs) { demoWins.push({ nickname: p.nickname, icon: p.icon, win: p.ffw, game: 'fruit' }); p.ffb = 0; } }
+      else { fsw = r.freeSpinsWon; p.balance += r.win - bet; p.ffs = fsw; p.ffb = fsw ? bet : 0; p.ffw = fsw ? r.win : 0; if (!fsw && r.win) demoWins.push({ nickname: p.nickname, icon: p.icon, win: r.win, game: 'fruit' }); }
+      p.spins++;
+      return { rolls: r.rolls, win: r.win, bet, free, free_spins_won: fsw, fs_remaining: p.ffs, fs_win: p.ffw, state: state() }; },
     mf_g_welcome() { need(); if (p.gw) return { bonus: 0, state: state() }; p.gw = true; p.balance += 1000; p.total_bonus += 1000; return { bonus: 1000, state: state() }; },
-    mf_top(a) { need(); const l = [{ nickname: 'Demo Pepa', icon: '🎺', win: 1840, game: 'samba' }, { nickname: 'Demo Jana', icon: '💃', win: 960, game: 'gerard' }];
-      if (p.biggest_win > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.biggest_win, game: 'samba' });
-      if (p.gbest > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.gbest, game: 'gerard' });
+    mf_top(a) { need(); const l = demoWins.slice();
       return l.filter(x => !a.p_game || x.game === a.p_game).sort((x, y) => y.win - x.win).slice(0, 10); },
     mf_advent_state() { need(); const d = new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' }).split('-');
       p.adv = p.adv || []; return { today: d[1] === '12' ? Math.min(24, +d[2]) : 0, opened: p.adv.map(x => ({ day: x, prize: ADVENT[x - 1] })) }; },
@@ -912,6 +984,8 @@ function show(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id));
   if (id === 'game') requestAnimationFrame(Reels.size);
   if (id === 'gerard') requestAnimationFrame(GReels.size);
+  if (id === 'fruit') requestAnimationFrame(FReels.size);
+  if (id !== 'fruit' && typeof FS_ !== 'undefined') { clearTimeout(FS_.auto); FS_.auto = null; }
   if (id !== 'game') { clearTimeout(S.auto); S.auto = null; }
   Snd.musicPause(id !== 'game');
   if (id === 'lobby' || id === 'gerard') loadJackpot();
@@ -1047,7 +1121,7 @@ async function present(r) {
 /* ======================= DOTACE ======================= */
 const dotaceClick = async () => {
   Snd.init();
-  if (!S.state || !S.state.dotace_available || S.busy || GS.busy) { if (S.state && !S.state.dotace_available) toast('Dnešní dotaci už máš. Další po půlnoci. 🌙'); return; }
+  if (!S.state || !S.state.dotace_available || S.busy || GS.busy || FS_.busy) { if (S.state && !S.state.dotace_available) toast('Dnešní dotaci už máš. Další po půlnoci. 🌙'); return; }
   try { const old = S.state.balance; S.state = await rpc('mf_dotace', { p_token: token }); S.shownBal = old; setBal(S.state.balance, true);
     Snd.sfx.cash(); FX.coins(50); toast('+1000 MF připsáno! 💃'); renderUI(); }
   catch (e) { toast(errText(e)); refreshState(); }
@@ -1175,26 +1249,27 @@ $('advGrid').onclick = async e => {
 
 /* ======================= ŽEBŘÍČEK ======================= */
 let lbGame = '';
-const GAME_NAMES = { samba: 'Marta of Gold', gerard: 'Gerard 777' };
+const GAME_NAMES = { samba: 'Marta of Gold', gerard: 'Gerard 777', fruit: 'WILD GAEL' };
 $('lbChips').onclick = e => { const b = e.target.closest('button'); if (!b) return; lbGame = b.dataset.g; $('lbChips').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); loadTop(); };
 async function loadTop() {
   $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
   try { const l = await rpc('mf_top', { p_token: token, p_game: lbGame || null });
-    $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.nickname)}<span class="g">${esc(GAME_NAMES[x.game] || x.game)}</span></span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
+    $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.nickname)}<span class="g">${esc(GAME_NAMES[x.game] || x.game)}${x.at ? ' · ' + new Date(x.at).toLocaleDateString('cs-CZ') : ''}</span></span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
       : '<div class="hint">Zatím nikdo nic nevyhrál. Buď první! 🎉</div>'; }
   catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
 }
 
 /* ======================= VÝBĚR HRY ======================= */
 document.querySelectorAll('[data-go]').forEach(b => b.onclick = () => { Snd.init(); Snd.sfx.click(); openGame(b.dataset.go); });
-document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { if (S.busy || GS.busy) return toast('Počkej, až se dotočí. 🎰'); Snd.sfx.click(); show('lobby'); });
+document.querySelectorAll('[data-back]').forEach(b => b.onclick = () => { if (S.busy || GS.busy || FS_.busy) return toast('Počkej, až se dotočí. 🎰'); Snd.sfx.click(); show('lobby'); });
 async function openGame(id) {
   show(id);
-  if (id === 'gerard' && store.get('mf_gw_' + (S.state && S.state.nickname)) !== '1') {
-    try { const r = await rpc('mf_g_welcome', { p_token: token });
-      store.set('mf_gw_' + S.state.nickname, '1');
+  if (id === 'fruit') { await loadFruitState(); if (FS_.st.fs_remaining > 0 && !FS_.busy) { toast('Pokračují tvoje free spiny! 🎉'); FS_.auto = setTimeout(fSpin, 1200); } }
+  if ((id === 'gerard' || id === 'fruit') && store.get('mf_w_' + id + '_' + (S.state && S.state.nickname)) !== '1') {
+    try { const r = await rpc('mf_welcome', { p_token: token, p_game: id });
+      store.set('mf_w_' + id + '_' + S.state.nickname, '1');
       if (r.bonus > 0) { const old = S.state.balance; S.state = r.state; S.shownBal = old; setBal(S.state.balance, true); renderUI();
-        Snd.sfx.bell(4); FX.coins(90); await overlay('VÍTEJ U GERARDA!', r.bonus, 'Uvítací bonus pro Gerard 777', 3500, true); }
+        Snd.sfx.bell(4); FX.coins(90); await overlay(id === 'gerard' ? 'VÍTEJ U GERARDA!' : 'VÍTEJ VE WILD GAEL!', r.bonus, 'Uvítací bonus za první spuštění hry', 3500, true); }
     } catch (e) {}
   }
   if (id === 'game' && S.state && S.state.fs_remaining > 0 && !S.busy) { toast('Pokračují tvoje free spiny! 🎉'); S.auto = setTimeout(doSpin, 1200); }
@@ -1346,6 +1421,142 @@ function renderGPaytable() {
 }
 renderGPaytable();
 
+/* ======================= WILD GAEL ======================= */
+const FF = E.F;
+const FS_ = { bet: +(store.get('mf_fbet') || 20), busy: false, skip: false, auto: null, st: { fs_remaining: 0, fs_bet: 0, fs_win: 0 } };
+if (!BETS.includes(FS_.bet)) FS_.bet = 20;
+const FIMG = { W: IMG.FWILD || 'fwild.jpg', X: IMG.FSCATTER || 'fscatter.jpg' };
+const FSYM = { '7': 'SEVEN', Z: 'BELL', M: 'MELON', G: 'GRAPE', P: 'PLUM', O: 'ORANGE', L: 'LEMON', C: 'CHERRY' };
+const FNAME = { '7': 'Sedmička', Z: 'Zvonek', M: 'Meloun', G: 'Hrozny', P: 'Švestka', O: 'Pomeranč', L: 'Citron', C: 'Třešně', W: 'WILD', X: 'SCATTER' };
+function fsymHTML(x) {
+  if (x === 'W' || x === 'X') return `<div class="fc" data-s="${x}"><img src="${FIMG[x]}" alt="" draggable="false"><span class="tag ${x}">${x === 'W' ? 'WILD' : 'SCATTER'}</span></div>`;
+  return `<div class="fc" data-s="${x}"><svg><use href="#sym-${FSYM[x]}"/></svg></div>`;
+}
+const FReels = (() => {
+  const el = $('freels'); const reels = [];
+  const rnd = () => FF.draw(Math.random, true);
+  for (let c = 0; c < 5; c++) {
+    const r = document.createElement('div'); r.className = 'freel';
+    const st = document.createElement('div'); st.className = 'fstrip'; r.appendChild(st); el.appendChild(r);
+    const cur = [rnd(), rnd(), rnd(), rnd()]; st.innerHTML = cur.map(fsymHTML).join(''); reels.push({ r, st, cur, sticky: [] });
+  }
+  function size() { const w = reels[0].r.clientWidth; if (!w) return; document.documentElement.style.setProperty('--fcell', Math.max(36, Math.min(w * 1.05, (innerHeight - 310) / 4)) + 'px'); }
+  addEventListener('resize', size);
+  function setSticky(grid) {
+    const h = reels[0].r.clientHeight / 4;
+    reels.forEach((o, c) => { o.sticky.forEach(d => d.remove()); o.sticky = [];
+      grid[c].forEach((x, r) => { if (x !== 'W') return; const d = document.createElement('div'); d.className = 'fsticky'; d.style.top = (r * h) + 'px';
+        d.innerHTML = `<img src="${FIMG.W}" alt=""><span class="tag W" style="position:absolute;bottom:6%;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:calc(var(--fcell,64px) * .14);padding:0 4px;border-radius:5px;background:#0f9d58;color:#ffe000;border:1px solid #ffe000">WILD</span>`; o.r.appendChild(d); o.sticky.push(d); }); });
+  }
+  function clearSticky() { reels.forEach(o => { o.sticky.forEach(d => d.remove()); o.sticky = []; }); }
+  function start() {
+    clear();
+    reels.forEach(o => { const a = Array.from({ length: 8 }, rnd); o.st.style.transition = 'none'; o.st.style.transform = '';
+      o.st.innerHTML = a.concat(a).map(fsymHTML).join(''); o.r.classList.add('spinning'); });
+  }
+  function abort() { clearSticky(); reels.forEach(o => { o.r.classList.remove('spinning'); o.st.innerHTML = o.cur.map(fsymHTML).join(''); }); }
+  async function land(grid, t0, fast) {
+    const cell = reels[0].r.clientHeight / 4;
+    const wait = (fast ? 350 : 450) - (performance.now() - t0); if (wait > 0) await sleep(wait);
+    const scBefore = c => grid.slice(0, c).reduce((n, col) => n + col.filter(x => x === 'X').length, 0);
+    for (let c = 0; c < 5; c++) {
+      const o = reels[c];
+      if (c >= 3 && scBefore(c) >= 2) { o.r.style.boxShadow = '0 0 0 3px #ff2e93,0 0 18px #ff2e93'; Snd.sfx.antic(); await sleep(800); }
+      else if (c) await sleep(fast ? 110 : 150);
+      const filler = Array.from({ length: 6 }, rnd);
+      o.st.innerHTML = grid[c].concat(filler, [rnd(), rnd(), rnd(), rnd()]).map(fsymHTML).join('');
+      o.r.classList.remove('spinning');
+      o.st.style.transition = 'none'; o.st.style.transform = `translateY(${-10 * cell}px)`; void o.st.offsetHeight;
+      o.st.style.transition = 'transform .36s cubic-bezier(.25,.9,.35,1.12)'; o.st.style.transform = 'translateY(0)';
+      o.cur = grid[c].slice();
+      setTimeout(() => { o.st.innerHTML = o.cur.map(fsymHTML).join(''); o.st.style.transition = 'none'; o.r.style.boxShadow = ''; Snd.sfx.stop(c); }, 370);
+    }
+    await sleep(400);
+  }
+  function highlight(cells) { el.classList.add('has-win'); cells.forEach(([c, r]) => { const x = reels[c].st.children[r]; if (x) x.classList.add('win'); }); }
+  function clear() { el.classList.remove('has-win'); el.querySelectorAll('.fc.win').forEach(x => x.classList.remove('win')); }
+  return { start, abort, land, highlight, clear, size, setSticky, clearSticky };
+})();
+
+function renderFruit() {
+  const st = FS_.st, free = st.fs_remaining > 0;
+  $('fbox').classList.toggle('fs', free);
+  if (free) $('fbar').textContent = `FREE SPINS · zbývá ${st.fs_remaining} · výhra ${fmt(st.fs_win)} MF`;
+  const b = $('fSpinBtn'); b.classList.toggle('free', free); b.textContent = free ? 'FREE' : 'SPIN';
+  $('fBetV').textContent = free ? st.fs_bet : FS_.bet;
+  $('fBetDn').disabled = $('fBetUp').disabled = free;
+  $('lobbyFFs').style.display = free ? '' : 'none';
+}
+async function loadFruitState() { try { FS_.st = await rpc('mf_f_state', { p_token: token }); } catch (e) {} renderFruit(); }
+function fChangeBet(d) { if (FS_.busy || FS_.st.fs_remaining > 0) return; const i = Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(FS_.bet) + d)); FS_.bet = BETS[i]; store.set('mf_fbet', FS_.bet); Snd.init(); Snd.sfx.click(); renderFruit(); }
+$('fBetDn').onclick = () => fChangeBet(-1); $('fBetUp').onclick = () => fChangeBet(1);
+$('fSpinBtn').onclick = () => fSpin();
+
+async function fSpin() {
+  if (FS_.busy) { FS_.skip = true; return; }
+  if (!S.state) return;
+  clearTimeout(FS_.auto); FS_.auto = null; Snd.init();
+  const free = FS_.st.fs_remaining > 0, bet = free ? FS_.st.fs_bet : FS_.bet;
+  if (!free && S.state.balance < bet) { toast(S.state.dotace_available ? 'Málo MF – vyzvedni si dnešní DOTACI! 💰' : 'Na tuhle sázku nemáš dost MF – sniž sázku.'); return; }
+  FS_.busy = true; FS_.skip = false;
+  $('fwinbar').innerHTML = `<div class="info">${free ? '🎉 Free spin…' : 'Točí se…'}</div>`;
+  if (!free) setBal(S.state.balance - bet);
+  Snd.sfx.spin(); FReels.start(); const t0 = performance.now();
+  let r;
+  try { r = await rpc('mf_f_spin', { p_token: token, p_bet: bet }); }
+  catch (e) { FReels.abort(); setBal(S.state.balance); FS_.busy = false; $('fwinbar').innerHTML = '';
+    if (e.message === 'NEPRIHLASEN') return logout(true); toast(errText(e)); return; }
+  let total = 0;
+  for (let i = 0; i < r.rolls.length; i++) {
+    const roll = r.rolls[i];
+    if (i > 0) {
+      $('fbox').classList.add('resp'); $('fbar').textContent = `WILD RESPIN ×${roll.mult}!`;
+      Snd.sfx.win(true); FReels.setSticky(r.rolls[i - 1].grid); await sleep(FS_.skip ? 150 : 700);
+      FReels.start();
+    }
+    await FReels.land(roll.grid, i ? performance.now() - 200 : t0, i > 0);
+    if (roll.win > 0) {
+      for (const w of roll.wins) {
+        if (FS_.skip) break;
+        FReels.clear(); FReels.highlight(w.cells);
+        const amt = w.amount * roll.mult;
+        $('fwinbar').innerHTML = `<div class="amt">+${fmt(amt)} MF</div><div class="info">${w.length}× ${esc(FNAME[w.symbol])}${roll.mult > 1 ? ' · násobič ×' + roll.mult : ''} · celkem ${fmt(total + amt)} MF</div>`;
+        total += amt; Snd.sfx.coin(); await sleep(r.free ? 650 : 800);
+      }
+      total = r.rolls.slice(0, i + 1).reduce((a, x) => a + x.win, 0);
+      FReels.clear(); roll.wins.forEach(w => FReels.highlight(w.cells));
+    }
+    if (roll.scatters > 0) { const cells = []; roll.grid.forEach((col, c) => col.forEach((x, rr) => { if (x === 'X') cells.push([c, rr]); })); if (roll.scatters >= 3) FReels.highlight(cells); }
+  }
+  FReels.clearSticky(); $('fbox').classList.remove('resp');
+  S.state = r.state; FS_.st = { fs_remaining: r.fs_remaining, fs_bet: r.free || r.free_spins_won ? r.bet : 0, fs_win: r.fs_win };
+  if (r.win > 0) {
+    $('fwinbar').innerHTML = `<div class="amt">+${fmt(r.win)} MF</div><div class="info">${r.rolls.length > 1 ? (r.rolls.length - 1) + '× WILD respin · ' : ''}${r.free ? 'free spin' : 'výhra'}</div>`;
+    const x = r.win / r.bet;
+    if (x >= 10) { Snd.sfx.fanfare(); FX.coins(x >= 50 ? 160 : 90); await overlay(x >= 50 ? 'MEGA WIN' : 'BIG WIN', r.win, 'WILD GAEL', 3500); }
+    else Snd.sfx.win(x >= 2);
+    setBal(r.state.balance, true);
+  } else { $('fwinbar').innerHTML = `<div class="info">${r.free ? 'Free spin bez výhry' : 'Zkus to znovu! 🍒'}</div>`; setBal(r.state.balance); }
+  if (r.free_spins_won > 0) { Snd.sfx.fanfare(); FX.coins(70); await overlay('FREE SPINS!', null, `${r.free_spins_won} otáček zdarma za ${fmt(r.bet)} MF · celé kolo = jedna výhra`, 3200, true); }
+  if (r.free && r.fs_remaining === 0) { await sleep(500); Snd.sfx.fanfare(); if (r.fs_win > 0) FX.coins(90); await overlay('KONEC FREE SPINŮ', r.fs_win, 'Celková výhra kola (počítá se jako jedna výhra)', 3500, true); }
+  FS_.busy = false; renderFruit(); renderUI();
+  if (FS_.st.fs_remaining > 0 && $('fruit').classList.contains('on')) FS_.auto = setTimeout(fSpin, r.win > 0 ? 1300 : 900);
+}
+
+function renderFPaytable() {
+  const rows = ['7', 'Z', 'M', 'G', 'P', 'O', 'L', 'C'].map(x => `<tr><td><div class="mini" style="background:#fff;border-radius:8px">${fsymHTML(x)}</div>${esc(FNAME[x])}</td><td>×${String(FF.PAY[x][0]).replace('.', ',')}</td><td>×${String(FF.PAY[x][1]).replace('.', ',')}</td><td>×${String(FF.PAY[x][2]).replace('.', ',')}</td></tr>`).join('');
+  $('fPayBody').innerHTML = `<table class="pay"><tr><th></th><th>3</th><th>4</th><th>5 sloupců</th></tr>${rows}</table>
+    <ul class="rules">
+      <li>5 válců × 4 řady. Vyhrává symbol, který je v každém sloupci <b>zleva</b> (kdekoli ve sloupci), aspoň ve 3 sloupcích po sobě. Za každý symbol se platí jednou.</li>
+      <li>Výhra = násobek sázky, např. při sázce 20 MF: 5× sedmička = 500 MF.</li>
+      <li><b>WILD</b> (Gaël) nahrazuje všechny symboly kromě scatteru. Když padne, <b>zůstane na místě</b> a ostatní se zdarma roztočí znovu. Druhé roztočení ×2, třetí ×3… dokud padají nové WILDy. Výhry se sčítají.</li>
+      <li><b>SCATTER</b> kdekoli: 3× = 20 free spinů, 4× = 30, 5× = 50. Točí se samy za původní sázku, nedobíjí se a celé kolo se počítá jako jedna výhra.</li>
+      <li>Návratnost ≈ 94 %. Při prvním otevření hry dostaneš uvítací bonus 1 000 MF.</li>
+    </ul>`;
+}
+renderFPaytable();
+if (FIMG.W) $('lobbyFPic').innerHTML = `<img src="${FIMG.W}" alt="">`;
+
 /* ======================= STATISTIKY SPRÁVCE ======================= */
 $('adminBtn').onclick = () => { $('sSet').classList.remove('on'); $('sAdmin').classList.add('on'); loadAdmin(); };
 $('admForm').onsubmit = e => { e.preventDefault(); store.set('mf_admin', $('admCode').value.trim()); loadAdmin(); };
@@ -1366,7 +1577,8 @@ async function loadAdmin() {
     ['Vsazeno celkem', fmt(T.bet) + ' MF'], ['Vyhráno celkem', fmt(T.won) + ' MF'],
     ['Zisk automatu', sgn(house) + ' MF'], ['Dobito (dotace)', fmt(T.deposit) + ' MF'], ['Bonusy (registrace + kalendář)', fmt(T.bonus || 0) + ' MF'],
     ['Jackpot Gerard 777 teď', d.jackpot ? fmt(d.jackpot.amount) + ' MF' : '–'], ['Jackpotů padlo', d.jackpot ? fmt(d.jackpot.hits) + (d.jackpot.last_nick ? ' (naposledy ' + esc(d.jackpot.last_nick) + ')' : '') : '–'],
-    ['Marta of Gold: vsazeno / návrat.', `${fmt(T.bet - (T.g_bet || 0))} MF / ${(T.bet - (T.g_bet || 0)) ? Math.round((T.won - (T.g_won || 0)) / (T.bet - (T.g_bet || 0)) * 100) : '–'} %`],
+    ['Marta of Gold: vsazeno / návrat.', (() => { const b = T.bet - (T.g_bet || 0) - (T.f_bet || 0), w = T.won - (T.g_won || 0) - (T.f_won || 0); return `${fmt(b)} MF / ${b ? Math.round(w / b * 100) : '–'} %`; })()],
+    ['WILD GAEL: vsazeno / návrat.', `${fmt(T.f_bet || 0)} MF / ${T.f_bet ? Math.round(T.f_won / T.f_bet * 100) : '–'} %`],
     ['Gerard 777: vsazeno / návrat.', `${fmt(T.g_bet || 0)} MF / ${T.g_bet ? Math.round(T.g_won / T.g_bet * 100) : '–'} %`],
     ['MF u hráčů celkem', fmt(T.balance) + ' MF'], ['Hráči celkem v plusu/minusu', sgn(T.balance - T.deposit) + ' MF']];
   const rows = d.players.map(p => `<tr><td>${esc(p.icon)} ${esc(p.nickname)}</td><td>${fmt(p.balance)}</td><td>${sgn(p.net)}</td><td>${fmt(p.bet)}</td><td>${fmt(p.won)}</td>
@@ -1376,16 +1588,16 @@ async function loadAdmin() {
   $('admBody').innerHTML = `<div class="adm">
     <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
     <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − dobito (dotace). Bonusy se jako vklad nepočítají. Seřazeno od nejlepšího.</div>
-    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Marta · Gerard (podíl sázek, návrat.)</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="12">Zatím žádní hráči</td></tr>'}</table></div>
+    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Marta · Gerard · Gael (podíl sázek, návrat.)</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="12">Zatím žádní hráči</td></tr>'}</table></div>
     <h3>Posledních 14 dní</h3>
     <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th><th>Bonusy</th></tr>${days || '<tr><td colspan="8">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
     <button class="btn" id="admOut" style="margin-top:16px">Zapomenout kód správce na tomto zařízení</button></div>`;
   $('admOut').onclick = () => { store.del('mf_admin'); loadAdmin(); };
 }
 function gamesCell(p) {
-  const gb = p.g_bet || 0, gw = p.g_won || 0, sb = p.bet - gb, sw = p.won - gw;
+  const gb = p.g_bet || 0, gw = p.g_won || 0, fb = p.f_bet || 0, fw = p.f_won || 0, sb = p.bet - gb - fb, sw = p.won - gw - fw;
   const pc = x => p.bet ? Math.round(x / p.bet * 100) + ' %' : '–', rt = (w, b) => b ? Math.round(w / b * 100) + ' %' : '–';
-  return `Marta ${pc(sb)} (${rt(sw, sb)}) · Gerard ${pc(gb)} (${rt(gw, gb)})`;
+  return `Marta ${pc(sb)} (${rt(sw, sb)}) · Gerard ${pc(gb)} (${rt(gw, gb)}) · Gael ${pc(fb)} (${rt(fw, fb)})`;
 }
 function demoAdmin() {
   const st = S.state || { nickname: 'Demo', icon: '🎲', balance: 500, total_deposit: 500, spins: 0, biggest_win: 0 };
@@ -1417,7 +1629,7 @@ $('fLog').onsubmit = e => { e.preventDefault(); enter('mf_login', { p_nickname: 
 function enterGame(isNew) {
   show('lobby'); setBal(S.state.balance); renderUI(); renderPaytable();
   if (isNew) { Snd.sfx.cash(); FX.coins(60); toast(`Vítej, ${S.state.nickname}! Máš 500 MF na start. 🎉`, 3500); }
-  installHint(); refreshAdvent();
+  installHint(); refreshAdvent(); loadFruitState();
 }
 function installHint() {
   const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
