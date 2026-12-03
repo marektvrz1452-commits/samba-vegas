@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
-<script src="config.js?v=4"></script>
-<script src="engine.js?v=4"></script>
+<script src="config.js?v=5"></script>
+<script src="engine.js?v=5"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -205,6 +205,9 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <radialGradient id="gGrape" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0a6ff"/><stop offset=".5" stop-color="#8e2bd6"/><stop offset="1" stop-color="#3a0a5e"/></radialGradient>
   <linearGradient id="gMelon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b7d"/><stop offset="1" stop-color="#e01e3c"/></linearGradient>
   <linearGradient id="gSeven" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a95"/><stop offset=".5" stop-color="#e8132e"/><stop offset="1" stop-color="#8a0018"/></linearGradient>
+  <linearGradient id="gBanana" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff59a"/><stop offset=".6" stop-color="#ffd82a"/><stop offset="1" stop-color="#d9a400"/></linearGradient>
+  <radialGradient id="gPlum" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#9a6bff"/><stop offset=".55" stop-color="#4b1f9e"/><stop offset="1" stop-color="#1e0846"/></radialGradient>
+  <radialGradient id="gPine" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffe38a"/><stop offset=".6" stop-color="#f0a818"/><stop offset="1" stop-color="#a86b00"/></radialGradient>
   <radialGradient id="gStar" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff07a"/><stop offset=".45" stop-color="#ff7a00"/><stop offset="1" stop-color="#ff2e93"/></radialGradient>
  </defs>
  <symbol id="sym-CHERRY" viewBox="0 0 100 100">
@@ -281,6 +284,28 @@ table.pay .mini .cell{height:40px;--cell:40px}
  <symbol id="sym-SEVEN" viewBox="0 0 100 100">
   <path d="M18 14 H84 V28 C66 46 56 66 52 90 H30 C34 66 46 46 60 32 H32 V40 H18Z" fill="url(#gSeven)" stroke="#5a000c" stroke-width="3" stroke-linejoin="round"/>
   <path d="M24 20 H76" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="sym-BANANA" viewBox="0 0 100 100">
+  <path d="M18 30 C14 62 40 88 80 80 C86 79 88 74 84 72 C50 74 32 54 30 28 C30 22 20 22 18 30Z" fill="url(#gBanana)" stroke="#8a6a00" stroke-width="2.5" stroke-linejoin="round"/>
+  <path d="M24 32 C26 56 44 72 74 76" stroke="#fff8c0" stroke-width="3" fill="none" opacity=".7" stroke-linecap="round"/>
+  <path d="M18 30 L16 18 L26 20 L26 28Z" fill="#6b4a10"/><circle cx="84" cy="74" r="3" fill="#5a3a10"/>
+ </symbol>
+ <symbol id="sym-STRAWBERRY" viewBox="0 0 100 100">
+  <path d="M50 92 C26 78 14 58 18 40 C22 28 36 26 50 32 C64 26 78 28 82 40 C86 58 74 78 50 92Z" fill="url(#gRed)" stroke="#7d0012" stroke-width="2.5"/>
+  <g fill="#ffe680"><ellipse cx="34" cy="46" rx="2" ry="3"/><ellipse cx="50" cy="44" rx="2" ry="3"/><ellipse cx="66" cy="46" rx="2" ry="3"/><ellipse cx="40" cy="60" rx="2" ry="3"/><ellipse cx="58" cy="60" rx="2" ry="3"/><ellipse cx="50" cy="74" rx="2" ry="3"/><ellipse cx="30" cy="58" rx="2" ry="3"/><ellipse cx="70" cy="58" rx="2" ry="3"/></g>
+  <path d="M50 32 L36 20 L46 26 L50 12 L54 26 L64 20Z M50 32 L30 30 L42 26 M50 32 L70 30 L58 26" fill="#46b81f" stroke="#2f7a12" stroke-width="2" stroke-linejoin="round"/>
+ </symbol>
+ <symbol id="sym-PLUM" viewBox="0 0 100 100">
+  <ellipse cx="50" cy="58" rx="32" ry="34" fill="url(#gPlum)" stroke="#2a0646" stroke-width="2.5"/>
+  <path d="M50 26 C46 40 46 70 50 90" stroke="#3a0a5e" stroke-width="2" fill="none" opacity=".6"/>
+  <path d="M50 26 C52 16 54 10 58 6" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M56 12 C66 4 80 8 84 14 C74 20 62 18 56 12Z" fill="#46b81f" stroke="#2f7a12" stroke-width="2"/>
+  <ellipse cx="36" cy="44" rx="7" ry="10" fill="#fff" opacity=".35"/>
+ </symbol>
+ <symbol id="sym-PINEAPPLE" viewBox="0 0 100 100">
+  <path d="M50 30 L38 4 L48 18 L50 0 L52 18 L62 4Z M50 30 L28 12 L44 24 M50 30 L72 12 L56 24" fill="#46b81f" stroke="#2f7a12" stroke-width="2" stroke-linejoin="round"/>
+  <ellipse cx="50" cy="63" rx="26" ry="32" fill="url(#gPine)" stroke="#8a5a00" stroke-width="2.5"/>
+  <path d="M30 46 L70 86 M26 62 L60 94 M36 36 L74 74 M70 46 L30 86 M74 62 L40 94 M64 36 L26 74" stroke="#a86b00" stroke-width="2" opacity=".7"/>
  </symbol>
  <symbol id="sym-SCATTER" viewBox="0 0 100 100">
   <polygon points="50,4 59,30 86,22 70,44 94,58 66,62 70,90 50,72 30,90 34,62 6,58 30,44 14,22 41,30" fill="url(#gStar)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
@@ -373,7 +398,7 @@ const E = window.SlotEngine;
 const BETS = E.CFG.BETS;
 const ICONS = ['💃','🕺','🦜','🎭','🥁','🎺','🌴','🍹','🦩','🐯','👑','🎲','🃏','🌞','🔥','🍀'];
 const IMG = CFG.SYMBOL_IMAGES || {};
-const NAMES = Object.assign({SCATTER:'SCATTER',WILD:'WILD',DIAMOND:'Diamant',KNIGHT:'Sabalenka',COLA:'Cola',CHERRY:'Třešně',ORANGE:'Pomeranč',LEMON:'Citron',GRAPE:'Hrozny',MELON:'Meloun',BELL:'Zvonek',SEVEN:'Sedmička'}, CFG.SYMBOL_NAMES || {});
+const NAMES = Object.assign({SCATTER:'SCATTER',WILD:'WILD',DIAMOND:'Diamant',KNIGHT:'Sabalenka',COLA:'Cola',CHERRY:'Třešně',ORANGE:'Pomeranč',LEMON:'Citron',GRAPE:'Hrozny',MELON:'Meloun',BELL:'Zvonek',SEVEN:'Sedmička',BANANA:'Banán',STRAWBERRY:'Jahoda',PLUM:'Švestka',PINEAPPLE:'Ananas'}, CFG.SYMBOL_NAMES || {});
 const $ = id => document.getElementById(id);
 const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
 const fmt = n => Math.round(n).toLocaleString('cs-CZ');
@@ -817,16 +842,16 @@ async function openSheet(id) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function renderPaytable() {
-  const rows = ['DIAMOND','KNIGHT','SEVEN','BELL','COLA','CHERRY','ORANGE','LEMON','GRAPE','MELON'].map(s =>
+  const rows = ['DIAMOND','KNIGHT','SEVEN','BELL','COLA','CHERRY','ORANGE','LEMON','GRAPE','MELON','BANANA','STRAWBERRY','PLUM','PINEAPPLE'].map(s =>
     `<tr><td><div class="mini">${symHTML(s)}</div>${esc(NAMES[s])}</td><td>×${E.PAYS[s][0]}</td><td>×${E.PAYS[s][1]}</td></tr>`).join('');
   $('payBody').innerHTML = `
     <table class="pay"><tr><th></th><th>3 sloupce</th><th>4 sloupce</th></tr><tr><td colspan="3" style="font-size:12px;opacity:.8;text-align:center;display:table-cell">násobek tvé sázky za každou kombinaci</td></tr>${rows}
-    <tr><td><div class="mini">${symHTML('WILD')}</div>${esc(NAMES.WILD)}</td><td colspan="2" style="font-size:12px">nahrazuje vše kromě scatteru<br>3+ WILDy samy = ×5 / ×10</td></tr>
+    <tr><td><div class="mini">${symHTML('WILD')}</div>${esc(NAMES.WILD)}</td><td colspan="2" style="font-size:12px">nahrazuje vše kromě scatteru<br>3+ WILDy samy = ×10 / ×20</td></tr>
     <tr><td><div class="mini">${symHTML('SCATTER')}</div>${esc(NAMES.SCATTER)}</td><td colspan="2" style="font-size:12px">3× = 10 free spinů<br>4× = 15 free spinů</td></tr></table>
     <ul class="rules">
       <li>4 válce × 3 řady. Vyhrává stejný symbol ve sloupcích <b>zleva</b>, aspoň ve 3 po sobě (1. a 2. sloupec vždy).</li>
       <li>Každá kombinace se počítá zvlášť – např. 1 + 2 + 1 stejné symboly = 2 výherní kombinace.</li>
-      <li>Výhra = <b>násobek tvé sázky</b>. Při sázce 20 MF: 3 pomeranče = 20 MF, 4 pomeranče = 40 MF, 3× Kostyuk = 100 MF.</li><li>Výherní kombinace se ukazují postupně. Klepnutím na SPIN je přeskočíš.</li>
+      <li>Výhra = <b>násobek tvé sázky</b>. Při sázce 20 MF: 3 pomeranče = 40 MF, 4 pomeranče = 60 MF, 3× Kostyuk = 200 MF, 4× Kostyuk = 400 MF.</li><li>Výherní kombinace se ukazují postupně. Klepnutím na SPIN je přeskočíš.</li>
       <li>SCATTER platí kdekoli. Ve free spinech každý SCATTER přidá <b>+3 otáčky</b> (max. 100 na jedno kolo). Free spiny se točí samy za původní sázku. <b>Celé kolo free spinů se počítá jako jedna výhra</b> (i do žebříčku).</li>
       <li>Návratnost automatu je ≈ 94 % (jako ve skutečném kasinu).</li>
       <li>Registrace: 500 MF. Každý den po půlnoci si můžeš vyzvednout DOTACI 1000 MF.</li>
