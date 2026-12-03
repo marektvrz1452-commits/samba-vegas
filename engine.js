@@ -105,11 +105,11 @@
     }
   };
 
-  // ===== Fruit 246: 5 válců × 4 řady, výhra za symbol jednou, sticky WILD respiny s násobičem =====
+  // ===== Fruit 246: 5 válců × 4 řady, každá kombinace zvlášť, sticky WILD respiny s násobičem, RTP ≈ 97 % =====
   const F = {
     SYMS: ['7','Z','M','G','P','O','L','C','W','X'],
     REG: ['7','Z','M','G','P','O','L','C'],
-    PAY: { '7': [1, 5, 25], Z: [0.8, 2.5, 12], M: [0.5, 2, 8], G: [0.5, 1.5, 5], P: [0.25, 1, 3], O: [0.25, 1, 3], L: [0.2, 0.8, 2.5], C: [0.2, 0.8, 2.5] },
+    PAY: { '7': [0.4, 2, 8], Z: [0.3, 1, 4], M: [0.2, 0.7, 3], G: [0.2, 0.5, 2], P: [0.1, 0.4, 1], O: [0.1, 0.4, 1], L: [0.08, 0.3, 0.8], C: [0.08, 0.3, 0.8] },
     W: { '7': 350, Z: 500, M: 700, G: 900, P: 1200, O: 1200, L: 1300, C: 1300, W: 12, X: 140 },  // RTP ≈ 94 % FS: { 3: 20, 4: 30, 5: 50 },
     draw(rng, noX) { let t = 0; for (const s of F.SYMS) if (!(noX && s === 'X')) t += F.W[s]; let r = rng() * t;
       for (const s of F.SYMS) { if (noX && s === 'X') continue; r -= F.W[s]; if (r < 0) return s; } return 'C'; },
@@ -126,12 +126,14 @@
     evaluate(g, bet) {
       const wins = []; let total = 0;
       for (const s of F.REG) {
-        let L = 0, real = false;
-        for (let c = 0; c < 5; c++) { const has = g[c].some(x => x === s || x === 'W'); if (!has) break; if (g[c].includes(s)) real = true; L++; }
-        if (L < 3 || !real) continue;
-        const amount = Math.max(1, Math.round(F.PAY[s][L - 3] * bet));
+        const cnt = [], wc = [];
+        for (let c = 0; c < 5; c++) { const n = g[c].filter(x => x === s || x === 'W').length; if (!n) break; cnt.push(n); wc.push(g[c].filter(x => x === 'W').length); }
+        const L = cnt.length; if (L < 3) continue;
+        const ways = cnt.reduce((a, b) => a * b, 1) - wc.reduce((a, b) => a * b, 1);
+        if (ways <= 0) continue;
+        const amount = Math.max(1, Math.round(ways * F.PAY[s][L - 3] * bet));
         const cells = []; for (let c = 0; c < L; c++) for (let r = 0; r < 4; r++) if (g[c][r] === s || g[c][r] === 'W') cells.push([c, r]);
-        total += amount; wins.push({ symbol: s, length: L, amount, cells });
+        total += amount; wins.push({ symbol: s, length: L, ways, amount, cells });
       }
       let sc = 0; for (let c = 0; c < 5; c++) for (let r = 0; r < 4; r++) if (g[c][r] === 'X') sc++;
       return { total, wins, scatters: sc };

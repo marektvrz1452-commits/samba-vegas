@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&family=VT323&family=Rye&display=swap">
-<script src="config.js?v=12"></script>
-<script src="engine.js?v=12"></script>
+<script src="config.js?v=13"></script>
+<script src="engine.js?v=13"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -519,7 +519,7 @@ table.pay .mini .cell{height:40px;--cell:40px}
     <button class="gcard fruit" data-go="fruit">
       <span class="gpic" id="lobbyFPic"></span>
       <span class="gname"><span class="fw">WILD</span><span class="fg">GAEL</span></span>
-      <span class="gdesc">5 válců · WILD respiny s násobičem · free spiny</span>
+      <span class="gdesc">5 válců · WILD respiny s násobičem · 97 %</span>
       <span class="gfs" id="lobbyFFs" style="display:none">Máš rozehrané free spiny!</span>
     </button>
     <button class="gcard retro" data-go="gerard">
@@ -1520,7 +1520,7 @@ async function fSpin() {
         if (FS_.skip) break;
         FReels.clear(); FReels.highlight(w.cells);
         const amt = w.amount * roll.mult;
-        $('fwinbar').innerHTML = `<div class="amt">+${fmt(amt)} MF</div><div class="info">${w.length}× ${esc(FNAME[w.symbol])}${roll.mult > 1 ? ' · násobič ×' + roll.mult : ''} · celkem ${fmt(total + amt)} MF</div>`;
+        $('fwinbar').innerHTML = `<div class="amt">+${fmt(amt)} MF</div><div class="info">${w.length}× ${esc(FNAME[w.symbol])}${w.ways > 1 ? ' · ' + w.ways + ' kombinací' : ''}${roll.mult > 1 ? ' · násobič ×' + roll.mult : ''} · celkem ${fmt(total + amt)} MF</div>`;
         total += amt; Snd.sfx.coin(); await sleep(r.free ? 650 : 800);
       }
       total = r.rolls.slice(0, i + 1).reduce((a, x) => a + x.win, 0);
@@ -1545,13 +1545,13 @@ async function fSpin() {
 
 function renderFPaytable() {
   const rows = ['7', 'Z', 'M', 'G', 'P', 'O', 'L', 'C'].map(x => `<tr><td><div class="mini" style="background:#fff;border-radius:8px">${fsymHTML(x)}</div>${esc(FNAME[x])}</td><td>×${String(FF.PAY[x][0]).replace('.', ',')}</td><td>×${String(FF.PAY[x][1]).replace('.', ',')}</td><td>×${String(FF.PAY[x][2]).replace('.', ',')}</td></tr>`).join('');
-  $('fPayBody').innerHTML = `<table class="pay"><tr><th></th><th>3</th><th>4</th><th>5 sloupců</th></tr>${rows}</table>
+  $('fPayBody').innerHTML = `<table class="pay"><tr><th></th><th>3</th><th>4</th><th>5 sloupců</th></tr><tr><td colspan="4" style="font-size:12px;opacity:.8;text-align:center;display:table-cell">násobek sázky za každou kombinaci</td></tr>${rows}</table>
     <ul class="rules">
-      <li>5 válců × 4 řady. Vyhrává symbol, který je v každém sloupci <b>zleva</b> (kdekoli ve sloupci), aspoň ve 3 sloupcích po sobě. Za každý symbol se platí jednou.</li>
-      <li>Výhra = násobek sázky, např. při sázce 20 MF: 5× sedmička = 500 MF.</li>
+      <li>5 válců × 4 řady. Vyhrává symbol, který je v každém sloupci <b>zleva</b> (kdekoli ve sloupci), aspoň ve 3 sloupcích po sobě.</li><li><b>Každá kombinace se platí zvlášť</b>: např. 2 + 2 + 1 třešně = 4 kombinace. Čím víc stejných symbolů ve sloupcích, tím víc kombinací.</li>
+      <li>Tabulka ukazuje výhru za jednu kombinaci jako násobek sázky. Při sázce 100 MF: 3× sedmička = 40 MF, 5× sedmička = 800 MF za každou kombinaci.</li>
       <li><b>WILD</b> (Gaël) nahrazuje všechny symboly kromě scatteru. Když padne, <b>zůstane na místě</b> a ostatní se zdarma roztočí znovu. Druhé roztočení ×2, třetí ×3… dokud padají nové WILDy. Výhry se sčítají.</li>
       <li><b>SCATTER</b> kdekoli: 3× = 20 free spinů, 4× = 30, 5× = 50. Točí se samy za původní sázku, nedobíjí se a celé kolo se počítá jako jedna výhra.</li>
-      <li>Návratnost ≈ 94 %. Při prvním otevření hry dostaneš uvítací bonus 1 000 MF.</li>
+      <li>Návratnost ≈ 97 % – nejštědřejší hra kasina. Při prvním otevření hry dostaneš uvítací bonus 1 000 MF.</li>
     </ul>`;
 }
 renderFPaytable();
