@@ -1,0 +1,17 @@
+{
+  "name": "Samba Vegas",
+  "short_name": "Samba Vegas",
+  "description": "Automat na Markovy franky – jen pro zábavu, bez skutečných peněz.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#14021f",
+  "theme_color": "#2a0646",
+  "lang": "cs",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

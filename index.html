@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>Samba Vegas</title>
+<meta name="theme-color" content="#2a0646">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Samba Vegas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
+<script src="config.js"></script>
+<script src="engine.js"></script>
+<style>
+:root{
+  --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
+  --violet:#5b0f86; --teal:#00e0c6; --orange:#ff7a00; --green:#38e07b; --red:#ff4d5e;
+  --cell:80px; --display:'Bungee','Impact','Arial Black',sans-serif; --text:'Rubik',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#14021f;color:#fff;font-family:var(--text);-webkit-user-select:none;user-select:none;touch-action:manipulation}
+body{
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(255,46,147,.45), transparent 60%),
+    radial-gradient(80% 50% at 0% 100%, rgba(0,224,198,.25), transparent 60%),
+    radial-gradient(80% 50% at 100% 100%, rgba(255,122,0,.3), transparent 60%),
+    linear-gradient(#2a0646,#14021f);
+}
+#confettiBg{position:fixed;inset:0;pointer-events:none;opacity:.55}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit}
+.screen{position:fixed;inset:0;display:none;flex-direction:column;align-items:center;
+  padding:calc(env(safe-area-inset-top) + 8px) 10px calc(env(safe-area-inset-bottom) + 8px)}
+.screen.on{display:flex}
+
+/* ---------- logo ---------- */
+.logo{font-family:var(--display);text-align:center;line-height:.9;margin:4px 0 6px;letter-spacing:1px}
+.logo .v{font-size:34px;color:#fff;text-shadow:0 0 6px #fff,0 0 14px var(--pink),0 0 28px var(--pink),0 0 42px var(--pink)}
+.logo .s{display:block;font-size:20px;color:var(--gold);transform:rotate(-4deg);text-shadow:0 2px 0 var(--gold3),0 0 14px rgba(255,211,77,.7)}
+.logo.big .v{font-size:54px}.logo.big .s{font-size:30px}
+
+/* ---------- auth ---------- */
+#auth{justify-content:center;gap:12px;overflow:auto}
+.card{width:min(94vw,400px);background:linear-gradient(160deg,rgba(91,15,134,.92),rgba(42,6,70,.95));border:2px solid var(--gold);
+  border-radius:20px;padding:18px;box-shadow:0 0 30px rgba(255,46,147,.35),inset 0 0 30px rgba(0,0,0,.35)}
+.tabs{display:flex;gap:6px;margin-bottom:14px}
+.tabs button{flex:1;padding:10px;border-radius:12px;background:rgba(255,255,255,.08);font-weight:700}
+.tabs button.on{background:linear-gradient(var(--gold),var(--gold2));color:#3a1500}
+label{display:block;font-size:13px;opacity:.85;margin:10px 0 4px}
+input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid rgba(255,211,77,.4);background:rgba(0,0,0,.35);color:#fff;font-size:16px;font-family:inherit;-webkit-user-select:text;user-select:text}
+input:focus{outline:none;border-color:var(--gold)}
+.icons{display:grid;grid-template-columns:repeat(8,1fr);gap:6px}
+.icons button{font-size:24px;padding:6px 0;border-radius:10px;background:rgba(255,255,255,.07);border:2px solid transparent}
+.icons button.on{border-color:var(--gold);background:rgba(255,211,77,.2)}
+.btn{display:block;width:100%;margin-top:16px;padding:14px;border-radius:14px;font-family:var(--display);font-size:18px;letter-spacing:1px;
+  background:linear-gradient(#ff6bb8,var(--pink) 50%,#c4006a);box-shadow:0 4px 0 #7a0042,0 0 20px rgba(255,46,147,.5);color:#fff}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a0042}
+.btn.gold{background:linear-gradient(#ffe98a,var(--gold) 45%,var(--gold2));color:#4a2000;box-shadow:0 4px 0 var(--gold3),0 0 20px rgba(255,211,77,.5)}
+.err{color:#ffb3c0;min-height:18px;font-size:14px;margin-top:8px;text-align:center}
+.hint{font-size:12px;opacity:.7;text-align:center;margin-top:10px;line-height:1.4}
+.demo{background:var(--teal);color:#002b26;font-weight:700;font-size:12px;border-radius:8px;padding:5px 10px;text-align:center}
+
+/* ---------- game ---------- */
+#game{gap:6px;justify-content:space-between}
+.topbar{width:min(96vw,480px);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.player{display:flex;align-items:center;gap:8px;min-width:0}
+.player .ic{font-size:26px;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(255,211,77,.18);border:2px solid var(--gold)}
+.player .nm{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:110px}
+.bal{text-align:right;font-family:var(--display);line-height:1}
+.bal small{display:block;font-family:var(--text);font-size:11px;opacity:.75;letter-spacing:1px}
+.bal b{font-size:24px;color:var(--gold);text-shadow:0 0 10px rgba(255,211,77,.6)}
+.bal b.up{animation:bump .4s}
+@keyframes bump{50%{transform:scale(1.18)}}
+
+.machine{position:relative;width:min(96vw,470px,calc((100dvh - 290px) * 1.22));border-radius:26px;padding:14px 12px 12px;
+  background:linear-gradient(170deg,#7a1bb0,#3d0866 55%,#25043f);border:4px solid var(--gold);
+  box-shadow:0 0 0 3px #6a3c00,0 0 40px rgba(255,46,147,.55),inset 0 0 22px rgba(0,0,0,.5)}
+.machine::before{content:"";position:absolute;inset:-12px;border-radius:34px;border:5px dotted #fff3a8;pointer-events:none;
+  filter:drop-shadow(0 0 4px var(--gold));animation:bulbs 1s steps(2) infinite}
+@keyframes bulbs{50%{border-color:var(--hot);filter:drop-shadow(0 0 5px var(--pink))}}
+.machine.fs::before{animation-duration:.35s}
+.feathers{position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:200px;height:40px;pointer-events:none}
+.fsbar{display:none;text-align:center;font-family:var(--display);color:#fff;margin:-4px 0 8px;font-size:17px;
+  text-shadow:0 0 10px var(--teal);background:linear-gradient(90deg,transparent,rgba(0,224,198,.35),transparent);border-radius:8px;padding:3px}
+.machine.fs .fsbar{display:block}
+.reels{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;position:relative}
+.reel{height:calc(var(--cell) * 3);overflow:hidden;border-radius:10px;position:relative;
+  background:linear-gradient(90deg,#d8c7a8,#fffaf0 30%,#fffaf0 70%,#d8c7a8)}
+.reel::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:10px;
+  box-shadow:inset 0 14px 14px -8px rgba(0,0,0,.45),inset 0 -14px 14px -8px rgba(0,0,0,.45)}
+.reel.antic{box-shadow:0 0 0 3px var(--teal),0 0 20px var(--teal)}
+.strip{will-change:transform}
+.cell{height:var(--cell);display:grid;place-items:center;position:relative}
+.cell .sym{width:84%;height:84%;display:block}
+.cell .pic{width:86%;height:86%;border-radius:12px;object-fit:cover;border:3px solid var(--gold);box-shadow:0 2px 6px rgba(0,0,0,.4);display:block}
+.cell .tag{position:absolute;bottom:7%;left:50%;transform:translateX(-50%);font-family:var(--display);font-size:calc(var(--cell) * .15);
+  padding:1px 6px;border-radius:6px;white-space:nowrap;color:#fff;letter-spacing:.5px}
+.cell .tag.WILD{background:linear-gradient(#b03cff,#5b0f86);border:2px solid var(--gold)}
+.cell .tag.SCATTER{background:linear-gradient(#ff5ab4,#c4006a);border:2px solid #fff;font-size:calc(var(--cell) * .12)}
+.reel.spinning .strip{animation:spinloop .16s linear infinite;filter:blur(2.5px)}
+@keyframes spinloop{from{transform:translateY(-50%)}to{transform:translateY(0)}}
+.reels.has-win .cell{opacity:.35;transition:opacity .2s}
+.reels.has-win .cell.win{opacity:1}
+.cell.win .sym,.cell.win .pic{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.1);filter:drop-shadow(0 0 8px var(--gold)) brightness(1.15)}}
+.cell.win::before{content:"";position:absolute;inset:4px;border-radius:12px;border:3px solid var(--gold);box-shadow:0 0 14px var(--gold),inset 0 0 10px rgba(255,211,77,.6)}
+
+.winbar{height:46px;width:min(96vw,470px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.winbar .amt{font-family:var(--display);font-size:26px;color:var(--gold);text-shadow:0 0 12px rgba(255,211,77,.8)}
+.winbar .info{font-size:12px;opacity:.85}
+
+.controls{width:min(96vw,470px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.betbox{display:flex;flex-direction:column;align-items:center;gap:4px}
+.betbox small{font-size:11px;opacity:.75;letter-spacing:1px}
+.bet{display:flex;align-items:center;gap:6px}
+.bet button{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);border:2px solid var(--gold);font-size:20px;font-weight:700;line-height:1}
+.bet b{font-family:var(--display);font-size:18px;min-width:48px;text-align:center}
+.spin{width:96px;height:96px;border-radius:50%;font-family:var(--display);font-size:20px;color:#fff;
+  background:radial-gradient(circle at 35% 30%,#ff9ad0,var(--pink) 45%,#a0005a);border:4px solid var(--gold);
+  box-shadow:0 6px 0 #6a0038,0 0 26px rgba(255,46,147,.7),inset 0 -6px 12px rgba(0,0,0,.3)}
+.spin:active{transform:translateY(4px);box-shadow:0 2px 0 #6a0038}
+.spin.free{background:radial-gradient(circle at 35% 30%,#9ffff0,var(--teal) 45%,#007a6b);color:#00302a;font-size:16px;box-shadow:0 6px 0 #004d43,0 0 26px var(--teal)}
+.spin:disabled{filter:grayscale(.5) brightness(.8)}
+.dotace{padding:10px 6px;border-radius:14px;font-family:var(--display);font-size:13px;line-height:1.15;
+  background:linear-gradient(#ffe98a,var(--gold) 45%,var(--gold2));color:#4a2000;box-shadow:0 4px 0 var(--gold3),0 0 18px rgba(255,211,77,.6);animation:glow 1.2s infinite alternate}
+.dotace.off{background:rgba(255,255,255,.1);color:rgba(255,255,255,.6);box-shadow:none;animation:none;font-size:11px}
+@keyframes glow{to{box-shadow:0 4px 0 var(--gold3),0 0 30px rgba(255,211,77,1)}}
+.nav{width:min(96vw,470px);display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.nav button{background:rgba(255,255,255,.08);border-radius:12px;padding:7px 2px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nav button span{font-size:20px}
+
+/* ---------- sheets / overlays ---------- */
+.sheet{position:fixed;inset:0;background:rgba(10,0,20,.7);display:none;align-items:flex-end;justify-content:center;z-index:20;backdrop-filter:blur(3px)}
+.sheet.on{display:flex}
+.sheet .card{max-height:85dvh;overflow:auto;margin-bottom:calc(env(safe-area-inset-bottom) + 10px);animation:up .25s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+.sheet h2{font-family:var(--display);color:var(--gold);margin:0 0 12px;font-size:22px;text-align:center}
+.close{position:sticky;top:0;float:right;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.15);font-size:18px}
+.stat{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.stat b{font-family:var(--display)}
+.pos{color:var(--green)}.neg{color:var(--red)}
+.lb{display:flex;align-items:center;gap:10px;padding:8px 6px;border-radius:10px}
+.lb:nth-child(1){background:rgba(255,211,77,.2)}
+.lb .r{font-family:var(--display);width:26px;color:var(--gold)}
+.lb .n{flex:1;font-weight:700}
+.lb .w{font-family:var(--display);color:var(--gold)}
+.lb.me{outline:2px solid var(--teal)}
+table.pay{width:100%;border-collapse:collapse}
+table.pay td,table.pay th{padding:6px 4px;text-align:center;border-bottom:1px solid rgba(255,255,255,.1)}
+table.pay th{font-size:12px;opacity:.75;font-weight:400}
+table.pay td:first-child{text-align:left;display:flex;align-items:center;gap:8px}
+table.pay .mini{width:40px;height:40px;flex:none;position:relative}
+table.pay .mini .cell{height:40px;--cell:40px}
+.rules{font-size:13px;line-height:1.5;opacity:.9}
+.rules li{margin-bottom:4px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1);gap:10px}
+.sw{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex:none}
+.sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--green)}.sw.on::after{left:25px}
+
+.overlay{position:fixed;inset:0;z-index:30;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;
+  background:radial-gradient(circle,rgba(91,15,134,.85),rgba(10,0,20,.92));padding:20px}
+.overlay.on{display:flex}
+.overlay .t{font-family:var(--display);font-size:46px;line-height:1;color:var(--gold);text-shadow:0 4px 0 var(--gold3),0 0 30px var(--gold);animation:zoom .6s cubic-bezier(.2,1.6,.4,1)}
+.overlay .t.pink{color:#fff;text-shadow:0 0 10px #fff,0 0 30px var(--pink),0 0 50px var(--pink)}
+.overlay .a{font-family:var(--display);font-size:40px;margin-top:16px}
+.overlay .s{margin-top:10px;opacity:.85}
+@keyframes zoom{from{transform:scale(.2) rotate(-8deg);opacity:0}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:31}
+.toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 70px);transform:translateX(-50%);z-index:40;background:rgba(20,0,35,.95);
+  border:2px solid var(--gold);padding:10px 16px;border-radius:14px;max-width:90vw;text-align:center;display:none;font-size:14px}
+.toast.on{display:block;animation:up .25s}
+.install{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 10px);z-index:15;background:rgba(20,0,35,.96);border:2px solid var(--teal);
+  border-radius:14px;padding:12px 40px 12px 12px;font-size:13px;display:none;line-height:1.4}
+.install.on{display:block}
+.install button{position:absolute;top:6px;right:6px;width:28px;height:28px;border-radius:50%;background:rgba(255,255,255,.15)}
+@media (max-height:640px){.logo .v{font-size:26px}.logo .s{font-size:15px}.spin{width:80px;height:80px;font-size:17px}.nav button{padding:4px 2px}.winbar{height:38px}}
+</style>
+</head>
+<body>
+<canvas id="confettiBg"></canvas>
+
+<!-- ======== SVG symboly (zástupné, dají se nahradit obrázky v config.js) ======== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <defs>
+  <radialGradient id="gRed" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ff8a95"/><stop offset=".45" stop-color="#e8132e"/><stop offset="1" stop-color="#7d0012"/></radialGradient>
+  <radialGradient id="gOrange" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffd79a"/><stop offset=".5" stop-color="#ff8c00"/><stop offset="1" stop-color="#b84a00"/></radialGradient>
+  <radialGradient id="gLemon" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffe23b"/><stop offset="1" stop-color="#c9a100"/></radialGradient>
+  <linearGradient id="gCola" x1="0" x2="1"><stop offset="0" stop-color="#1a0800"/><stop offset=".35" stop-color="#6b2a0a"/><stop offset=".6" stop-color="#3a1200"/><stop offset="1" stop-color="#120500"/></linearGradient>
+  <radialGradient id="gBall" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#fbffb0"/><stop offset=".55" stop-color="#d4f028"/><stop offset="1" stop-color="#7f9a00"/></radialGradient>
+  <linearGradient id="gGemA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ffff"/><stop offset="1" stop-color="#3fd3ff"/></linearGradient>
+  <linearGradient id="gGemB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ae6ff"/><stop offset="1" stop-color="#0a6fd1"/></linearGradient>
+  <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffc81e"/><stop offset="1" stop-color="#a86b00"/></linearGradient>
+  <radialGradient id="gStar" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff07a"/><stop offset=".45" stop-color="#ff7a00"/><stop offset="1" stop-color="#ff2e93"/></radialGradient>
+ </defs>
+ <symbol id="sym-CHERRY" viewBox="0 0 100 100">
+  <path d="M52 14 C48 32 38 44 32 58" stroke="#2f7a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M52 14 C56 32 64 44 70 56" stroke="#2f7a12" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M52 14 C62 4 80 6 86 16 C74 24 60 22 52 14Z" fill="#46b81f" stroke="#2f7a12" stroke-width="2"/>
+  <circle cx="31" cy="69" r="19" fill="url(#gRed)" stroke="#5a000c" stroke-width="2"/>
+  <circle cx="69" cy="67" r="19" fill="url(#gRed)" stroke="#5a000c" stroke-width="2"/>
+  <ellipse cx="25" cy="62" rx="5" ry="3.5" fill="#fff" opacity=".8"/><ellipse cx="63" cy="60" rx="5" ry="3.5" fill="#fff" opacity=".8"/>
+ </symbol>
+ <symbol id="sym-ORANGE" viewBox="0 0 100 100">
+  <circle cx="50" cy="55" r="36" fill="url(#gOrange)" stroke="#8a3500" stroke-width="2.5"/>
+  <g fill="#c25a00" opacity=".5"><circle cx="38" cy="66" r="1.6"/><circle cx="58" cy="72" r="1.6"/><circle cx="66" cy="56" r="1.6"/><circle cx="44" cy="48" r="1.6"/><circle cx="72" cy="70" r="1.6"/><circle cx="30" cy="54" r="1.6"/><circle cx="52" cy="62" r="1.6"/></g>
+  <path d="M50 20 C56 8 72 6 80 12 C72 22 58 24 50 20Z" fill="#46b81f" stroke="#2f7a12" stroke-width="2"/>
+  <ellipse cx="37" cy="40" rx="8" ry="5" fill="#fff" opacity=".55"/>
+ </symbol>
+ <symbol id="sym-LEMON" viewBox="0 0 100 100">
+  <path d="M8 52 C14 30 36 20 54 22 C72 22 88 34 92 48 C88 70 66 82 46 80 C28 80 12 70 8 52Z" fill="url(#gLemon)" stroke="#9a7a00" stroke-width="2.5"/>
+  <path d="M92 48 l6 -2 l-4 6z" fill="#c9a100"/>
+  <ellipse cx="36" cy="38" rx="10" ry="5" fill="#fff" opacity=".6" transform="rotate(-15 36 38)"/>
+  <path d="M30 18 C38 8 50 8 56 14 C48 20 38 22 30 18Z" fill="#46b81f" stroke="#2f7a12" stroke-width="2"/>
+ </symbol>
+ <symbol id="sym-COLA" viewBox="0 0 100 100">
+  <rect x="41" y="4" width="18" height="8" rx="2" fill="#1d4fd8" stroke="#0b2a80" stroke-width="1.5"/>
+  <path d="M43 12 h14 v14 c0 6 12 10 12 24 v34 c0 7 -5 12 -12 12 h-14 c-7 0 -12 -5 -12 -12 v-34 c0 -14 12 -18 12 -24z" fill="url(#gCola)" stroke="#000" stroke-width="2"/>
+  <rect x="31" y="50" width="38" height="22" fill="#1d4fd8"/>
+  <path d="M31 58 C42 52 56 66 69 58 v6 C56 72 42 58 31 64z" fill="#fff"/>
+  <path d="M31 64 C42 58 56 72 69 64 v2 C56 74 42 60 31 66z" fill="#e8132e"/>
+  <text x="50" y="57" font-family="Bungee,Impact,sans-serif" font-size="8" fill="#fff" text-anchor="middle">COLA</text>
+  <rect x="38" y="22" width="4" height="60" rx="2" fill="#fff" opacity=".25"/>
+ </symbol>
+ <symbol id="sym-KNIGHT" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="38" fill="url(#gBall)" stroke="#5c7000" stroke-width="2.5"/>
+  <path d="M18 30 C38 40 38 62 18 72" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M82 28 C62 40 62 62 82 72" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <ellipse cx="38" cy="30" rx="8" ry="5" fill="#fff" opacity=".55"/>
+ </symbol>
+ <symbol id="sym-DIAMOND" viewBox="0 0 100 100">
+  <polygon points="14,38 30,16 70,16 86,38 50,90" fill="url(#gGemB)" stroke="#05427d" stroke-width="2.5" stroke-linejoin="round"/>
+  <polygon points="14,38 30,16 40,38" fill="url(#gGemA)"/><polygon points="40,38 50,16 60,38" fill="url(#gGemA)"/><polygon points="60,38 70,16 86,38" fill="#bff3ff"/>
+  <polygon points="14,38 40,38 50,90" fill="#38c3f5"/><polygon points="40,38 60,38 50,90" fill="#a6efff"/>
+  <path d="M14 38 H86 M30 16 L40 38 L50 16 L60 38 L70 16" stroke="#05427d" stroke-width="1.5" fill="none"/>
+  <path d="M74 8 l2 6 6 2 -6 2 -2 6 -2 -6 -6 -2 6 -2z" fill="#fff"/>
+ </symbol>
+ <symbol id="sym-WILD" viewBox="0 0 100 100">
+  <path d="M30 34 C20 10 30 2 36 2 C34 14 38 24 42 34Z" fill="#ff2e93"/><path d="M50 32 C46 8 54 0 60 0 C56 12 56 22 56 32Z" fill="#00e0c6"/>
+  <path d="M70 34 C80 10 70 2 64 2 C66 14 62 24 58 34Z" fill="#ff7a00"/>
+  <path d="M10 46 C10 32 30 28 50 38 C70 28 90 32 90 46 C90 60 74 66 62 60 C56 57 53 56 50 56 C47 56 44 57 38 60 C26 66 10 60 10 46Z" fill="url(#gGold)" stroke="#6b3d00" stroke-width="2.5"/>
+  <ellipse cx="32" cy="47" rx="9" ry="6" fill="#2a0646"/><ellipse cx="68" cy="47" rx="9" ry="6" fill="#2a0646"/>
+  <text x="50" y="91" font-family="Bungee,Impact,sans-serif" font-size="22" fill="url(#gGold)" stroke="#5b0f86" stroke-width="2" paint-order="stroke" text-anchor="middle">WILD</text>
+ </symbol>
+ <symbol id="sym-SCATTER" viewBox="0 0 100 100">
+  <polygon points="50,4 59,30 86,22 70,44 94,58 66,62 70,90 50,72 30,90 34,62 6,58 30,44 14,22 41,30" fill="url(#gStar)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+  <circle cx="50" cy="48" r="14" fill="#fff07a" stroke="#ff2e93" stroke-width="3"/>
+  <text x="50" y="54" font-family="Bungee,Impact,sans-serif" font-size="15" fill="#c4006a" text-anchor="middle">FS</text>
+  <text x="50" y="98" font-family="Bungee,Impact,sans-serif" font-size="13" fill="#fff" stroke="#c4006a" stroke-width="3" paint-order="stroke" text-anchor="middle">SCATTER</text>
+ </symbol>
+</svg>
+
+<!-- ================= PŘIHLÁŠENÍ ================= -->
+<section id="auth" class="screen">
+  <div class="logo big"><span class="v">VEGAS</span><span class="s">~ Samba ~</span></div>
+  <div id="demoTag" class="demo" style="display:none">DEMO režim – nic se neukládá · kód: SAMBA2026</div>
+  <div class="card">
+    <div class="tabs"><button id="tabReg" class="on">Registrace</button><button id="tabLog">Přihlášení</button></div>
+    <form id="fReg" autocomplete="off">
+      <label>Registrační kód</label><input id="rCode" autocapitalize="characters" required>
+      <label>Herní jméno (nejde později změnit)</label><input id="rNick" maxlength="16" required>
+      <label>Heslo</label><input id="rPass" type="password" required>
+      <label>Ikonka</label><div class="icons" id="iconPick"></div>
+      <button class="btn gold" type="submit">Vstoupit do kasina</button>
+      <div class="hint">Při registraci dostaneš 500 MF. Každý den si vyzvedni dotaci 1000 MF.</div>
+    </form>
+    <form id="fLog" style="display:none">
+      <label>Herní jméno</label><input id="lNick" autocomplete="username" required>
+      <label>Heslo</label><input id="lPass" type="password" autocomplete="current-password" required>
+      <button class="btn" type="submit">Přihlásit</button>
+    </form>
+    <div class="err" id="authErr"></div>
+  </div>
+  <div class="hint">Hraje se jen o Markovy franky (MF). Nejsou to skutečné peníze<br>a nedají se koupit ani vyměnit.</div>
+</section>
+
+<!-- ================= HRA ================= -->
+<section id="game" class="screen">
+  <div class="topbar">
+    <div class="player"><div class="ic" id="pIcon"></div><div class="nm" id="pNick"></div></div>
+    <div class="logo" style="margin:0"><span class="v" style="font-size:22px">VEGAS</span><span class="s" style="font-size:13px">Samba</span></div>
+    <div class="bal"><small>KREDIT</small><b id="bal">0</b> <span style="font-size:13px">MF</span></div>
+  </div>
+
+  <div class="machine" id="machine">
+    <svg class="feathers" viewBox="0 0 200 40"><path d="M60 40 C40 20 50 4 62 0 C60 16 66 28 74 40Z" fill="#ff2e93"/><path d="M84 40 C76 16 86 2 96 0 C90 14 92 28 96 40Z" fill="#00e0c6"/><path d="M104 40 C108 28 110 14 104 0 C114 2 124 16 116 40Z" fill="#ffd34d"/><path d="M126 40 C134 28 140 16 138 0 C150 4 160 20 140 40Z" fill="#ff7a00"/></svg>
+    <div class="fsbar" id="fsbar">FREE SPINS</div>
+    <div class="reels" id="reels"></div>
+  </div>
+
+  <div class="winbar" id="winbar"><div class="info">Hodně štěstí! 🎉</div></div>
+
+  <div class="controls">
+    <div class="betbox"><small>SÁZKA</small><div class="bet"><button id="betDn">−</button><b id="betV">50</b><button id="betUp">+</button></div></div>
+    <button class="spin" id="spinBtn">SPIN</button>
+    <button class="dotace" id="dotBtn">DOTACE<br>+1000 MF</button>
+  </div>
+
+  <div class="nav">
+    <button data-sheet="sStats"><span>📊</span>Bilance</button>
+    <button data-sheet="sLb"><span>🏆</span>Top 10</button>
+    <button data-sheet="sPay"><span>💰</span>Výhry</button>
+    <button data-sheet="sSet"><span>⚙️</span>Nastavení</button>
+  </div>
+</section>
+
+<!-- ================= PANELY ================= -->
+<div class="sheet" id="sStats"><div class="card"><button class="close">✕</button><h2>Bilance</h2><div id="statsBody"></div></div></div>
+<div class="sheet" id="sLb"><div class="card"><button class="close">✕</button><h2>Top 10 výher</h2><div id="lbBody"></div></div></div>
+<div class="sheet" id="sPay"><div class="card"><button class="close">✕</button><h2>Výherní tabulka</h2><div id="payBody"></div></div></div>
+<div class="sheet" id="sSet"><div class="card"><button class="close">✕</button><h2>Nastavení</h2>
+  <div class="row"><span>🎵 Karnevalová hudba</span><button class="sw" id="swMusic"></button></div>
+  <div class="row"><span>🔊 Zvuky</span><button class="sw" id="swSfx"></button></div>
+  <div class="row"><span>🔔 Upozornění na denní dotaci</span><button class="sw" id="swPush"></button></div>
+  <div class="hint" id="pushHint"></div>
+  <button class="btn" id="logoutBtn" style="margin-top:20px">Odhlásit</button>
+</div></div>
+
+<div class="overlay" id="overlay"><div class="t" id="ovT"></div><div class="a" id="ovA"></div><div class="s" id="ovS"></div></div>
+<canvas id="fx"></canvas>
+<div class="toast" id="toast"></div>
+<div class="install" id="install"><button id="instClose">✕</button><b>📲 Přidej si automat na plochu</b><br><span id="instText"></span></div>
+
+<script>
+'use strict';
+const CFG = window.VEGAS_CONFIG || {};
+const DEMO = !CFG.SUPABASE_URL || !CFG.SUPABASE_KEY;
+const E = window.SlotEngine;
+const BETS = E.CFG.BETS;
+const ICONS = ['💃','🕺','🦜','🎭','🥁','🎺','🌴','🍹','🦩','🐯','👑','🎲','🃏','🌞','🔥','🍀'];
+const IMG = CFG.SYMBOL_IMAGES || {};
+const NAMES = Object.assign({SCATTER:'SCATTER',WILD:'WILD',DIAMOND:'Diamant',KNIGHT:'Sabalenka',COLA:'Cola',CHERRY:'Třešně',ORANGE:'Pomeranč',LEMON:'Citron'}, CFG.SYMBOL_NAMES || {});
+const $ = id => document.getElementById(id);
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
+const fmt = n => Math.round(n).toLocaleString('cs-CZ');
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const ERR = {
+  SPATNY_KOD:'Neplatný registrační kód.', JMENO_DELKA:'Herní jméno musí mít 3–16 znaků.', HESLO_KRATKE:'Heslo musí mít aspoň 4 znaky.',
+  JMENO_OBSAZENO:'Tohle herní jméno už někdo má.', SPATNE_PRIHLASENI:'Špatné jméno nebo heslo.', NEPRIHLASEN:'Přihlášení vypršelo, přihlas se znovu.',
+  DOTACE_UZ_DNES:'Dnešní dotaci už máš. Další po půlnoci.', MALO_KREDITU:'Na tuhle sázku nemáš dost MF.', SPATNA_SAZKA:'Neplatná sázka.',
+  IKONA:'Vyber si ikonku.', SIT:'Server neodpovídá. Zkontroluj připojení a zkus to znovu.'
+};
+const errText = e => ERR[e && e.message] || ('Chyba: ' + (e && e.message || e));
+
+/* ======================= SERVER ======================= */
+async function rpc(fn, args) {
+  if (DEMO) { await sleep(120); return Demo[fn](args || {}); }
+  const h = { 'Content-Type': 'application/json', apikey: CFG.SUPABASE_KEY };
+  if (!CFG.SUPABASE_KEY.startsWith('sb_')) h.Authorization = 'Bearer ' + CFG.SUPABASE_KEY;
+  let res;
+  try { res = await fetch(CFG.SUPABASE_URL.replace(/\/$/, '') + '/rest/v1/rpc/' + fn, { method: 'POST', headers: h, body: JSON.stringify(args || {}) }); }
+  catch (e) { throw new Error('SIT'); }
+  const txt = await res.text(); let data = null; try { data = txt ? JSON.parse(txt) : null; } catch (e) {}
+  if (!res.ok) throw new Error((data && data.message) || ('HTTP ' + res.status));
+  return data;
+}
+
+// Demo backend – stejná pravidla jako server, jen v paměti
+const Demo = (() => {
+  let p = null;
+  const today = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Prague' });
+  const state = () => ({ nickname: p.nickname, icon: p.icon, balance: p.balance, total_deposit: p.total_deposit, net: p.balance - p.total_deposit,
+    biggest_win: p.biggest_win, spins: p.spins, dotace_available: p.last_dotace !== today(), fs_remaining: p.fs_remaining, fs_bet: p.fs_bet, fs_feature_win: p.fs_feature_win });
+  const need = () => { if (!p) throw new Error('NEPRIHLASEN'); };
+  return {
+    mf_register(a) {
+      if (String(a.p_code || '').trim().toUpperCase() !== 'SAMBA2026') throw new Error('SPATNY_KOD');
+      const n = String(a.p_nickname || '').trim();
+      if (n.length < 3 || n.length > 16) throw new Error('JMENO_DELKA');
+      if (String(a.p_password || '').length < 4) throw new Error('HESLO_KRATKE');
+      p = { nickname: n, icon: a.p_icon, pass: a.p_password, balance: 500, total_deposit: 500, biggest_win: 0, spins: 0, last_dotace: null, fs_remaining: 0, fs_bet: 0, fs_awarded: 0, fs_feature_win: 0 };
+      return { token: 'demo', state: state() };
+    },
+    mf_login(a) { if (!p || p.nickname.toLowerCase() !== String(a.p_nickname).trim().toLowerCase() || p.pass !== a.p_password) throw new Error('SPATNE_PRIHLASENI'); return { token: 'demo', state: state() }; },
+    mf_logout() { return null; },
+    mf_state() { need(); return state(); },
+    mf_dotace() { need(); if (p.last_dotace === today()) throw new Error('DOTACE_UZ_DNES'); p.balance += 1000; p.total_deposit += 1000; p.last_dotace = today(); return state(); },
+    mf_spin(a) {
+      need();
+      const free = p.fs_remaining > 0; const bet = free ? p.fs_bet : a.p_bet;
+      if (!free) { if (!BETS.includes(bet)) throw new Error('SPATNA_SAZKA'); if (p.balance < bet) throw new Error('MALO_KREDITU'); }
+      const r = E.spin(Math.random, bet, free);
+      let fsWon;
+      if (free) {
+        fsWon = Math.min(r.scatters * 3, Math.max(0, 100 - p.fs_awarded));
+        p.fs_remaining += fsWon - 1; p.fs_awarded += fsWon; p.fs_feature_win += r.win; p.balance += r.win;
+        if (p.fs_remaining === 0) { p.fs_bet = 0; p.fs_awarded = 0; }
+      } else {
+        fsWon = r.scatters >= 4 ? 15 : r.scatters === 3 ? 10 : 0;
+        p.balance += r.win - bet; p.fs_remaining = fsWon; p.fs_bet = fsWon ? bet : 0; p.fs_awarded = fsWon; p.fs_feature_win = 0;
+      }
+      p.spins++; p.biggest_win = Math.max(p.biggest_win, r.win);
+      return { grid: r.grid, win: r.win, wins: r.wins, scatters: r.scatters, bet, free, free_spins_won: fsWon, state: state() };
+    },
+    mf_leaderboard() {
+      need();
+      const l = [{ nickname: 'Demo Pepa', icon: '🎺', win: 1840 }, { nickname: 'Demo Jana', icon: '💃', win: 960 }, { nickname: 'Demo Ota', icon: '🥁', win: 420 }];
+      if (p.biggest_win > 0) l.push({ nickname: p.nickname, icon: p.icon, win: p.biggest_win });
+      return l.sort((a, b) => b.win - a.win).slice(0, 10);
+    },
+    mf_push_subscribe() { return null; }
+  };
+})();
+
+/* ======================= ZVUK + HUDBA (Web Audio) ======================= */
+const Snd = (() => {
+  let ctx = null, master, musicBus, sfxBus, noiseBuf, timer = null, nextT = 0, step = 0, loops = 0;
+  let musicOn = store.get('mf_music') !== '0', sfxOn = store.get('mf_sfx') !== '0';
+  const BPM = 100, S16 = 60 / BPM / 4;
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  // 8 taktů po 8 šestnáctinách (samba 2/4). Akordy: C A7 Dm G7 C A7 Dm7 G7
+  const CH = [[60,64,67],[57,61,64,67],[62,65,69],[55,59,62,65],[60,64,67],[57,61,64,67],[62,65,69,72],[55,59,62,65]];
+  const BASS = [48,45,50,43,48,45,50,43];
+  const MEL = [[0,67,1],[1,72,1],[3,76,2],[5,74,1],[6,72,2],[8,73,1],[9,76,2],[11,79,1],[12,76,1],[14,73,2],[16,74,1],[17,77,2],[19,81,2],[21,79,1],[22,77,2],
+    [24,79,1],[25,77,1],[26,74,1],[27,71,2],[29,74,1],[30,77,2],[32,76,1],[33,79,2],[35,84,2],[37,83,1],[38,79,2],[40,81,1],[41,79,1],[42,76,1],[43,73,2],[45,76,1],[46,79,2],
+    [48,77,1],[49,81,2],[51,77,1],[52,74,2],[54,72,1],[55,74,1],[56,71,1],[57,74,1],[58,77,1],[59,76,2],[61,72,3]];
+  const TAMB = [1,0,1,0,0,1,0,1, 0,1,0,0,1,0,1,0];
+  const AGO  = [2,0,0,1,0,0,2,0, 1,0,2,0,1,0,0,0];
+
+  function init() {
+    if (ctx) { if (ctx.state === 'suspended') ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    ctx = new AC();
+    master = ctx.createGain(); master.gain.value = .9;
+    const comp = ctx.createDynamicsCompressor(); master.connect(comp); comp.connect(ctx.destination);
+    musicBus = ctx.createGain(); musicBus.gain.value = musicOn ? .32 : 0; musicBus.connect(master);
+    sfxBus = ctx.createGain(); sfxBus.gain.value = sfxOn ? .7 : 0; sfxBus.connect(master);
+    noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    if (musicOn) startMusic();
+    document.addEventListener('visibilitychange', () => { if (!ctx) return; document.hidden ? ctx.suspend() : ctx.resume(); });
+  }
+  function env(g, t, a, peak, dec) { g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + dec); }
+  function osc(type, freq, t, dur, peak, bus, a = .005) {
+    const o = ctx.createOscillator(), g = ctx.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t);
+    env(g, t, a, peak, dur); o.connect(g); g.connect(bus); o.start(t); o.stop(t + a + dur + .05); return o;
+  }
+  function noise(t, dur, peak, ftype, ffreq, bus, q = 1) {
+    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
+    s.buffer = noiseBuf; f.type = ftype; f.frequency.value = ffreq; f.Q.value = q; env(g, t, .002, peak, dur);
+    s.connect(f); f.connect(g); g.connect(bus); s.start(t, Math.random() * .5); s.stop(t + dur + .05);
+  }
+  function surdo(t, v) { const o = osc('sine', 90, t, .45, v, musicBus); o.frequency.exponentialRampToValueAtTime(48, t + .25); }
+  function brass(m, t, dur, v) {
+    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.setValueAtTime(900, t); f.frequency.linearRampToValueAtTime(2600, t + .06); f.connect(musicBus);
+    const g = ctx.createGain(); env(g, t, .02, v, dur); g.connect(f);
+    [0, 7].forEach(det => { const o = ctx.createOscillator(); o.type = 'sawtooth'; o.frequency.value = mtof(m); o.detune.value = det;
+      const lfo = ctx.createOscillator(), lg = ctx.createGain(); lfo.frequency.value = 5.5; lg.gain.value = 6; lfo.connect(lg); lg.connect(o.detune);
+      o.connect(g); o.start(t); o.stop(t + dur + .1); lfo.start(t); lfo.stop(t + dur + .1); });
+  }
+  function whistle(t) {
+    for (let k = 0; k < 3; k++) { const tt = t + k * S16 * 2; const o = ctx.createOscillator(), g = ctx.createGain(), l = ctx.createOscillator(), lg = ctx.createGain();
+      o.type = 'sine'; o.frequency.value = 2900; l.frequency.value = 38; lg.gain.value = 140; l.connect(lg); lg.connect(o.frequency);
+      env(g, tt, .01, .12, k === 2 ? .35 : .12); o.connect(g); g.connect(musicBus); o.start(tt); o.stop(tt + .5); l.start(tt); l.stop(tt + .5); }
+  }
+  function schedStep(t) {
+    const s8 = step % 8, bar = Math.floor(step / 8) % 8, s16 = step % 16, s64 = step % 64;
+    // surdo: tlumený na 1, otevřený na 2 (akcent)
+    if (s8 === 0) surdo(t, .35); if (s8 === 4) surdo(t, .7);
+    // ganzá (shaker)
+    noise(t, .04, s8 % 2 ? .16 : .07, 'highpass', 7000, musicBus);
+    // caixa
+    if ([2,3,6,7].includes(s8)) noise(t, .07, .1, 'bandpass', 2200, musicBus, .8);
+    // tamborim
+    if (TAMB[s16]) osc('triangle', 1250, t, .05, .16, musicBus);
+    // agogô
+    if (AGO[s16]) { const f = AGO[s16] === 2 ? 1560 : 1170; osc('square', f, t, .12, .05, musicBus); osc('sine', f * 2.01, t, .09, .05, musicBus); }
+    // basa
+    const root = BASS[bar];
+    if (s8 === 0) osc('triangle', mtof(root - 12), t, .25, .5, musicBus, .01);
+    if (s8 === 3) osc('triangle', mtof(root - 5), t, .12, .35, musicBus, .01);
+    if (s8 === 4) osc('triangle', mtof(root - 12), t, .2, .45, musicBus, .01);
+    if (s8 === 7) osc('triangle', mtof(BASS[(bar + 1) % 8] - 12), t, .12, .35, musicBus, .01);
+    // akordy (cavaquinho)
+    if ([2,5,7].includes(s8)) CH[bar].forEach(m => osc('square', mtof(m), t, .08, .025, musicBus));
+    // melodie každou druhou smyčku, píšťalka na začátku každé čtvrté
+    if (loops % 2 === 1) MEL.forEach(n => { if (n[0] === s64) brass(n[1], t, n[2] * S16 * .9, .09); });
+    if (s64 === 0 && loops % 4 === 0) whistle(t);
+    step++; if (step % 64 === 0) loops++;
+  }
+  function tick() { while (nextT < ctx.currentTime + .15) { schedStep(nextT); nextT += S16; } }
+  function startMusic() { if (!ctx || timer) return; nextT = ctx.currentTime + .1; step = 0; loops = 0; timer = setInterval(tick, 30); }
+  function stopMusic() { clearInterval(timer); timer = null; }
+  const sfx = {
+    click() { if (ctx) osc('square', 900, ctx.currentTime, .03, .08, sfxBus); },
+    spin() { if (!ctx) return; const t = ctx.currentTime; noise(t, .35, .12, 'bandpass', 900, sfxBus, 2); },
+    stop(i) { if (!ctx) return; const t = ctx.currentTime; osc('sine', 140 - i * 10, t, .12, .5, sfxBus); noise(t, .03, .2, 'highpass', 3000, sfxBus); },
+    antic() { if (!ctx) return; const t = ctx.currentTime; for (let i = 0; i < 8; i++) osc('triangle', 600 + i * 90, t + i * .09, .08, .12, sfxBus); },
+    win(big) { if (!ctx) return; const t = ctx.currentTime; const seq = big ? [72,76,79,84,79,84,88] : [72,76,79,84];
+      seq.forEach((m, i) => { osc('triangle', mtof(m), t + i * .09, .22, .25, sfxBus); osc('square', mtof(m + 12), t + i * .09, .1, .04, sfxBus); }); },
+    coin() { if (!ctx) return; const t = ctx.currentTime; osc('square', 1975, t, .05, .06, sfxBus); osc('square', 2637, t + .05, .15, .06, sfxBus); },
+    fanfare() { if (!ctx) return; const t = ctx.currentTime; [[60,0],[64,.12],[67,.24],[72,.36],[67,.6],[72,.72]].forEach(([m, d]) => {
+      [0, 4, 7].forEach(x => osc('sawtooth', mtof(m + x), t + d, .3, .05, sfxBus)); }); whistle(t + 1.0); },
+    cash() { if (!ctx) return; const t = ctx.currentTime; [84,88,91,96].forEach((m, i) => osc('triangle', mtof(m), t + i * .06, .3, .2, sfxBus)); noise(t + .3, .2, .15, 'highpass', 5000, sfxBus); }
+  };
+  return {
+    init, sfx,
+    get music() { return musicOn; }, get sound() { return sfxOn; },
+    setMusic(v) { musicOn = v; store.set('mf_music', v ? '1' : '0'); init(); if (!ctx) return; musicBus.gain.value = v ? .32 : 0; v ? startMusic() : stopMusic(); },
+    setSfx(v) { sfxOn = v; store.set('mf_sfx', v ? '1' : '0'); if (sfxBus) sfxBus.gain.value = v ? .7 : 0; }
+  };
+})();
+
+/* ======================= SYMBOLY ======================= */
+function symHTML(s) {
+  const tag = (s === 'WILD' || s === 'SCATTER') ? `<span class="tag ${s}">${s === 'WILD' ? 'WILD' : 'SCATTER'}</span>` : '';
+  if (IMG[s]) return `<div class="cell" data-s="${s}"><img class="pic" src="${IMG[s]}" alt="" draggable="false">${tag}</div>`;
+  return `<div class="cell" data-s="${s}"><svg class="sym"><use href="#sym-${s}"/></svg></div>`;
+}
+const VIS = ['CHERRY','ORANGE','LEMON','COLA','KNIGHT','DIAMOND','WILD','SCATTER'];
+const randSym = () => { const w = E.WEIGHTS; let t = 0; for (const s of VIS) t += w[s] + 40; let r = Math.random() * t; for (const s of VIS) { r -= w[s] + 40; if (r < 0) return s; } return 'CHERRY'; };
+
+/* ======================= VÁLCE ======================= */
+const Reels = (() => {
+  const el = $('reels'); const reels = [];
+  for (let c = 0; c < 4; c++) {
+    const r = document.createElement('div'); r.className = 'reel';
+    const st = document.createElement('div'); st.className = 'strip'; r.appendChild(st); el.appendChild(r);
+    const cur = [randSym(), randSym(), randSym()]; st.innerHTML = cur.map(symHTML).join('');
+    reels.push({ r, st, cur });
+  }
+  function size() { const w = reels[0].r.clientWidth; document.documentElement.style.setProperty('--cell', Math.max(40, Math.min(w * 1.12, (innerHeight - 330) / 3)) + 'px'); }
+  addEventListener('resize', size); size();
+  function start() {
+    clear();
+    reels.forEach(o => { const a = Array.from({ length: 8 }, randSym); o.st.style.transition = 'none'; o.st.style.transform = '';
+      o.st.innerHTML = a.concat(a).map(symHTML).join(''); o.r.classList.add('spinning'); });
+  }
+  function abort() { reels.forEach(o => { o.r.classList.remove('spinning'); o.st.innerHTML = o.cur.map(symHTML).join(''); }); }
+  async function land(grid, t0) {
+    const cell = reels[0].r.clientHeight / 3;
+    const scatBefore = c => grid.slice(0, c).reduce((n, col) => n + col.filter(x => x === 'SCATTER').length, 0);
+    const minSpin = 420 - (performance.now() - t0);
+    if (minSpin > 0) await sleep(minSpin);
+    for (let c = 0; c < 4; c++) {
+      const o = reels[c];
+      if (c >= 2 && scatBefore(c) >= 2) { o.r.classList.add('antic'); Snd.sfx.antic(); await sleep(850); }
+      else if (c > 0) await sleep(170);
+      const filler = Array.from({ length: 6 }, randSym);
+      o.st.innerHTML = grid[c].concat(filler, [randSym(), randSym(), randSym()]).map(symHTML).join('');
+      o.r.classList.remove('spinning');
+      o.st.style.transition = 'none'; o.st.style.transform = `translateY(${-9 * cell}px)`;
+      void o.st.offsetHeight;
+      o.st.style.transition = 'transform .38s cubic-bezier(.25,.9,.35,1.12)'; o.st.style.transform = 'translateY(0)';
+      o.cur = grid[c].slice();
+      setTimeout(() => { o.st.innerHTML = o.cur.map(symHTML).join(''); o.st.style.transition = 'none'; o.r.classList.remove('antic'); Snd.sfx.stop(c); }, 390);
+    }
+    await sleep(420);
+  }
+  function highlight(cells) { el.classList.add('has-win'); cells.forEach(([c, r]) => { const x = reels[c].st.children[r]; if (x) x.classList.add('win'); }); }
+  function clear() { el.classList.remove('has-win'); el.querySelectorAll('.cell.win').forEach(x => x.classList.remove('win')); }
+  return { start, abort, land, highlight, clear, size };
+})();
+
+/* ======================= EFEKTY ======================= */
+const FX = (() => {
+  const cv = $('fx'), g = cv.getContext('2d'); let parts = [], raf = null;
+  function resize() { cv.width = innerWidth * devicePixelRatio; cv.height = innerHeight * devicePixelRatio; }
+  addEventListener('resize', resize); resize();
+  function coins(n) {
+    for (let i = 0; i < n; i++) parts.push({ x: Math.random() * cv.width, y: -Math.random() * cv.height * .6, vy: (2 + Math.random() * 4) * devicePixelRatio,
+      vx: (Math.random() - .5) * 2, r: (8 + Math.random() * 8) * devicePixelRatio, a: Math.random() * 6, va: .1 + Math.random() * .2,
+      c: Math.random() < .75 ? null : ['#ff2e93', '#00e0c6', '#ff7a00', '#b03cff'][i % 4] });
+    if (!raf) loop();
+  }
+  function loop() {
+    g.clearRect(0, 0, cv.width, cv.height);
+    parts.forEach(p => { p.y += p.vy; p.x += p.vx; p.a += p.va; p.vy += .05;
+      g.save(); g.translate(p.x, p.y); g.scale(Math.abs(Math.cos(p.a)) + .1, 1);
+      if (p.c) { g.fillStyle = p.c; g.fillRect(-p.r * .5, -p.r, p.r, p.r * 2); }
+      else { g.beginPath(); g.arc(0, 0, p.r, 0, 7); g.fillStyle = '#ffc81e'; g.fill(); g.lineWidth = p.r * .2; g.strokeStyle = '#a86b00'; g.stroke();
+        g.fillStyle = '#8a5a00'; g.font = `bold ${p.r}px sans-serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('MF', 0, 1); }
+      g.restore(); });
+    parts = parts.filter(p => p.y < cv.height + 40);
+    raf = parts.length ? requestAnimationFrame(loop) : (g.clearRect(0, 0, cv.width, cv.height), null);
+  }
+  return { coins };
+})();
+// pozadí – jemné konfety
+(() => { const cv = $('confettiBg'), g = cv.getContext('2d'); let P = [];
+  function rs() { cv.width = innerWidth; cv.height = innerHeight; P = Array.from({ length: 40 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, s: 2 + Math.random() * 4, v: .2 + Math.random() * .5, c: ['#ff2e93','#ffd34d','#00e0c6','#ff7a00'][Math.floor(Math.random() * 4)] })); }
+  addEventListener('resize', rs); rs();
+  (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.y += p.v; if (p.y > cv.height) p.y = -5; g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s * 1.6); }); requestAnimationFrame(f); })();
+})();
+
+function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
+function countUp(el, from, to, ms) {
+  return new Promise(res => { const t0 = performance.now();
+    (function f(now) { const k = Math.min(1, (now - t0) / ms); el.textContent = fmt(from + (to - from) * (1 - Math.pow(1 - k, 3))); k < 1 ? requestAnimationFrame(f) : res(); })(t0); });
+}
+function overlay(title, amount, sub, ms, pink) {
+  return new Promise(async res => {
+    const o = $('overlay'); $('ovT').textContent = title; $('ovT').className = 't' + (pink ? ' pink' : ''); $('ovS').textContent = sub || '';
+    $('ovA').textContent = ''; o.classList.add('on');
+    let done = false; const fin = () => { if (done) return; done = true; o.classList.remove('on'); o.onclick = null; res(); };
+    o.onclick = fin;
+    if (amount != null) countUp($('ovA'), 0, amount, Math.min(ms - 600, 2500)).then(() => { $('ovA').textContent = fmt(amount) + ' MF'; });
+    setTimeout(fin, ms);
+  });
+}
+
+/* ======================= STAV HRY ======================= */
+let token = store.get('mf_token');
+let S = { state: null, bet: +(store.get('mf_bet') || 50), busy: false, shownBal: 0, auto: null };
+if (!BETS.includes(S.bet)) S.bet = 50;
+
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('on', s.id === id)); if (id === 'game') requestAnimationFrame(Reels.size); }
+
+function setBal(v, anim) {
+  const b = $('bal');
+  if (anim && v > S.shownBal) { countUp(b, S.shownBal, v, 700); b.classList.remove('up'); void b.offsetWidth; b.classList.add('up'); }
+  else b.textContent = fmt(v);
+  S.shownBal = v;
+}
+function pragueSecondsToMidnight() {
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Prague', hour: '2-digit', minute: '2-digit', second: '2-digit', hourCycle: 'h23' }).formatToParts(new Date());
+  const v = k => +p.find(x => x.type === k).value; return 86400 - (v('hour') * 3600 + v('minute') * 60 + v('second'));
+}
+function renderUI() {
+  const st = S.state; if (!st) return;
+  $('pIcon').textContent = st.icon; $('pNick').textContent = st.nickname;
+  const free = st.fs_remaining > 0;
+  $('machine').classList.toggle('fs', free);
+  $('fsbar').textContent = `FREE SPINS · zbývá ${st.fs_remaining} · výhra ${fmt(st.fs_feature_win)} MF`;
+  const sb = $('spinBtn'); sb.classList.toggle('free', free); sb.textContent = free ? 'FREE' : 'SPIN';
+  $('betV').textContent = free ? st.fs_bet : S.bet;
+  $('betDn').disabled = $('betUp').disabled = free;
+  renderDotace();
+}
+function renderDotace() {
+  const st = S.state; if (!st) return; const d = $('dotBtn');
+  if (st.dotace_available) { d.classList.remove('off'); d.innerHTML = 'DOTACE<br>+1000 MF'; }
+  else { const s = pragueSecondsToMidnight(); d.classList.add('off'); d.innerHTML = `Další dotace<br>za ${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min`; }
+}
+setInterval(() => { if (S.state && !S.state.dotace_available && pragueSecondsToMidnight() > 86340) refreshState(); else renderDotace(); }, 30000);
+
+async function refreshState() {
+  try { S.state = await rpc('mf_state', { p_token: token }); setBal(S.state.balance); renderUI(); }
+  catch (e) { if (e.message === 'NEPRIHLASEN') logout(true); }
+}
+
+/* ======================= OTÁČKA ======================= */
+async function doSpin() {
+  if (S.busy || !S.state) return;
+  clearTimeout(S.auto); S.auto = null;
+  const st = S.state, free = st.fs_remaining > 0, bet = free ? st.fs_bet : S.bet;
+  Snd.init();
+  if (!free && st.balance < bet) {
+    toast(st.dotace_available ? 'Málo MF – vyzvedni si dnešní DOTACI! 💰' : (st.balance >= 10 ? 'Na tuhle sázku nemáš dost MF – sniž sázku.' : 'Došly ti MF. Nová dotace bude po půlnoci. 🌙'));
+    return;
+  }
+  S.busy = true; $('spinBtn').disabled = true;
+  $('winbar').innerHTML = free ? '<div class="info">🎉 Free spin…</div>' : '<div class="info">Točí se…</div>';
+  if (!free) setBal(st.balance - bet);
+  Snd.sfx.spin(); Reels.start(); const t0 = performance.now();
+  let r;
+  try { r = await rpc('mf_spin', { p_token: token, p_bet: bet }); }
+  catch (e) { Reels.abort(); setBal(st.balance); S.busy = false; $('spinBtn').disabled = false; $('winbar').innerHTML = '';
+    if (e.message === 'NEPRIHLASEN') return logout(true); toast(errText(e)); return; }
+  await Reels.land(r.grid, t0);
+  S.state = r.state;
+  await present(r);
+  S.busy = false; $('spinBtn').disabled = false;
+  renderUI();
+  if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, r.win > 0 ? 1100 : 450);
+}
+
+async function present(r) {
+  const bet = r.bet, wb = $('winbar');
+  if (r.scatters >= 3 || (r.free && r.scatters > 0)) {
+    const cells = []; r.grid.forEach((col, c) => col.forEach((s, i) => { if (s === 'SCATTER') cells.push([c, i]); }));
+    Reels.highlight(cells);
+  }
+  if (r.win > 0) {
+    r.wins.forEach(w => Reels.highlight(w.cells));
+    const desc = r.wins.map(w => `${NAMES[w.symbol]} ×${w.length}${w.ways > 1 ? ' (' + w.ways + '×)' : ''}`).join(' · ');
+    wb.innerHTML = `<div class="amt">+${fmt(r.win)} MF</div><div class="info">${desc}</div>`;
+    const x = r.win / bet;
+    if (x >= 10) {
+      Snd.sfx.fanfare(); FX.coins(x >= 50 ? 160 : x >= 25 ? 110 : 70);
+      await overlay(x >= 50 ? 'SUPER\nMEGA WIN' : x >= 25 ? 'MEGA WIN' : 'BIG WIN', r.win, r.free ? 'Free spin' : '', 3800);
+    } else { Snd.sfx.win(x >= 3); if (x >= 3) FX.coins(25); else Snd.sfx.coin(); }
+    setBal(r.state.balance, true);
+  } else {
+    wb.innerHTML = r.free ? '<div class="info">Free spin bez výhry</div>' : '<div class="info">Zkus to znovu! 🎲</div>';
+    setBal(r.state.balance);
+  }
+  if (r.free_spins_won > 0 && !r.free) {
+    Snd.sfx.fanfare(); FX.coins(60);
+    await overlay('FREE SPINS!', null, `${r.free_spins_won} otáček zdarma za ${fmt(bet)} MF · každý další SCATTER = +3`, 3000, true);
+  } else if (r.free_spins_won > 0 && r.free) {
+    toast(`+${r.free_spins_won} free spinů! 🎉`); Snd.sfx.cash();
+  }
+  if (r.free && r.state.fs_remaining === 0) {
+    await sleep(600);
+    Snd.sfx.fanfare(); if (r.state.fs_feature_win > 0) FX.coins(80);
+    await overlay('KONEC FREE SPINŮ', r.state.fs_feature_win, 'Celková výhra z free spinů', 3500, true);
+  }
+}
+
+/* ======================= DOTACE ======================= */
+$('dotBtn').onclick = async () => {
+  Snd.init();
+  if (!S.state || !S.state.dotace_available || S.busy) { if (S.state && !S.state.dotace_available) toast('Dnešní dotaci už máš. Další po půlnoci. 🌙'); return; }
+  try { const old = S.state.balance; S.state = await rpc('mf_dotace', { p_token: token }); S.shownBal = old; setBal(S.state.balance, true);
+    Snd.sfx.cash(); FX.coins(50); toast('+1000 MF připsáno! 💃'); renderUI(); }
+  catch (e) { toast(errText(e)); refreshState(); }
+};
+
+/* ======================= SÁZKA ======================= */
+function changeBet(d) { if (S.busy) return; const i = Math.max(0, Math.min(BETS.length - 1, BETS.indexOf(S.bet) + d)); S.bet = BETS[i]; store.set('mf_bet', S.bet); Snd.init(); Snd.sfx.click(); renderUI(); }
+$('betDn').onclick = () => changeBet(-1); $('betUp').onclick = () => changeBet(1);
+$('spinBtn').onclick = doSpin;
+document.addEventListener('keydown', e => { if (e.code === 'Space' && $('game').classList.contains('on')) { e.preventDefault(); doSpin(); } });
+
+/* ======================= PANELY ======================= */
+document.querySelectorAll('[data-sheet]').forEach(b => b.onclick = () => openSheet(b.dataset.sheet));
+document.querySelectorAll('.sheet').forEach(s => { s.onclick = e => { if (e.target === s || e.target.classList.contains('close')) s.classList.remove('on'); }; });
+async function openSheet(id) {
+  Snd.init(); Snd.sfx.click(); $(id).classList.add('on');
+  if (id === 'sStats') {
+    await refreshState(); const st = S.state; if (!st) return;
+    $('statsBody').innerHTML = [
+      ['Aktuální kredit', fmt(st.balance) + ' MF'],
+      ['Dobito celkem (dotace + bonus)', fmt(st.total_deposit) + ' MF'],
+      ['Čistá bilance', `<span class="${st.net >= 0 ? 'pos' : 'neg'}">${st.net >= 0 ? '+' : ''}${fmt(st.net)} MF</span>`],
+      ['Největší výhra', fmt(st.biggest_win) + ' MF'],
+      ['Počet otáček', fmt(st.spins)]
+    ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('') +
+      `<div class="hint">Čistá bilance = kredit − vše, co ti bylo dobito.<br>Plus = automat ti dal víc, než sis dobil.</div>`;
+  }
+  if (id === 'sLb') {
+    $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
+    try { const l = await rpc('mf_leaderboard', { p_token: token });
+      $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${x.icon}</span><span class="n">${esc(x.nickname)}</span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
+        : '<div class="hint">Zatím nikdo nic nevyhrál. Buď první! 🎉</div>'; }
+    catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
+  }
+  if (id === 'sSet') renderSettings();
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+function renderPaytable() {
+  const rows = ['DIAMOND','KNIGHT','COLA','CHERRY','ORANGE','LEMON'].map(s =>
+    `<tr><td><div class="mini">${symHTML(s)}</div>${esc(NAMES[s])}</td><td>×${E.PAYS[s][0]}</td><td>×${E.PAYS[s][1]}</td></tr>`).join('');
+  $('payBody').innerHTML = `
+    <table class="pay"><tr><th></th><th>3 sloupce</th><th>4 sloupce</th></tr>${rows}
+    <tr><td><div class="mini">${symHTML('WILD')}</div>${esc(NAMES.WILD)}</td><td colspan="2" style="font-size:12px">nahrazuje vše kromě scatteru<br>3+ WILDy samy = ×5 / ×10</td></tr>
+    <tr><td><div class="mini">${symHTML('SCATTER')}</div>${esc(NAMES.SCATTER)}</td><td colspan="2" style="font-size:12px">3× = 10 free spinů<br>4× = 15 free spinů</td></tr></table>
+    <ul class="rules">
+      <li>4 válce × 3 řady. Vyhrává stejný symbol ve sloupcích <b>zleva</b>, aspoň ve 3 po sobě (1. a 2. sloupec vždy).</li>
+      <li>Každá kombinace se počítá zvlášť – např. 1 + 2 + 1 stejné symboly = 2 výherní kombinace.</li>
+      <li>Násobek se počítá ze <b>sázky na kombinaci = sázka ÷ 5</b> (při sázce 50 MF je to 10 MF; 3× Kostyuk = 50 MF).</li>
+      <li>SCATTER platí kdekoli. Ve free spinech každý SCATTER přidá <b>+3 otáčky</b> (max. 100 na jedno kolo). Free spiny se točí samy za původní sázku.</li>
+      <li>Návratnost automatu je ≈ 94 % (jako ve skutečném kasinu).</li>
+      <li>Registrace: 500 MF. Každý den po půlnoci si můžeš vyzvednout DOTACI 1000 MF.</li>
+    </ul>`;
+}
+
+/* ======================= NASTAVENÍ / NOTIFIKACE ======================= */
+function renderSettings() {
+  $('swMusic').classList.toggle('on', Snd.music); $('swSfx').classList.toggle('on', Snd.sound);
+  $('swPush').classList.toggle('on', store.get('mf_push') === '1' && typeof Notification !== 'undefined' && Notification.permission === 'granted');
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let h = 'Pošleme ti připomínku dopoledne, pokud si ještě nevyzvedneš dotaci.';
+  if (DEMO || !CFG.VAPID_PUBLIC_KEY) h = 'Notifikace zatím nejsou na serveru nastavené.';
+  else if (ios && !standalone) h = 'Na iPhonu fungují upozornění jen po přidání aplikace na plochu (Sdílet → Přidat na plochu).';
+  $('pushHint').textContent = h;
+}
+$('swMusic').onclick = () => { Snd.setMusic(!Snd.music); renderSettings(); };
+$('swSfx').onclick = () => { Snd.setSfx(!Snd.sound); renderSettings(); };
+$('swPush').onclick = async () => {
+  if (store.get('mf_push') === '1') { store.set('mf_push', '0'); renderSettings(); toast('Upozornění vypnuta.');
+    try { const reg = await navigator.serviceWorker.ready; const sub = await reg.pushManager.getSubscription(); if (sub) await sub.unsubscribe(); } catch (e) {} return; }
+  if (DEMO || !CFG.VAPID_PUBLIC_KEY) return toast('Notifikace nejsou nastavené na serveru.');
+  if (!('serviceWorker' in navigator) || !('PushManager' in window)) return toast('Tento prohlížeč upozornění nepodporuje. Na iPhonu přidej aplikaci na plochu.');
+  try {
+    const perm = await Notification.requestPermission(); if (perm !== 'granted') return toast('Upozornění nejsou povolená.');
+    const reg = await navigator.serviceWorker.ready;
+    const key = Uint8Array.from(atob(CFG.VAPID_PUBLIC_KEY.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - CFG.VAPID_PUBLIC_KEY.length % 4) % 4)), c => c.charCodeAt(0));
+    const sub = (await reg.pushManager.getSubscription()) || await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: key });
+    const j = sub.toJSON();
+    await rpc('mf_push_subscribe', { p_token: token, p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth });
+    store.set('mf_push', '1'); toast('Hotovo! Připomeneme ti dotaci. 🔔');
+  } catch (e) { toast('Nepodařilo se zapnout upozornění: ' + (e.message || e)); }
+  renderSettings();
+};
+$('logoutBtn').onclick = () => logout(false);
+async function logout(expired) {
+  clearTimeout(S.auto);
+  if (!expired) { try { await rpc('mf_logout', { p_token: token }); } catch (e) {} }
+  token = null; store.del('mf_token'); S.state = null;
+  document.querySelectorAll('.sheet').forEach(s => s.classList.remove('on'));
+  show('auth'); $('tabLog').click(); if (expired) $('authErr').textContent = ERR.NEPRIHLASEN;
+}
+
+/* ======================= PŘIHLÁŠENÍ ======================= */
+let pickedIcon = ICONS[0];
+$('iconPick').innerHTML = ICONS.map((i, k) => `<button type="button" class="${k ? '' : 'on'}" data-i="${i}">${i}</button>`).join('');
+$('iconPick').onclick = e => { const b = e.target.closest('button'); if (!b) return; pickedIcon = b.dataset.i; $('iconPick').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); };
+$('tabReg').onclick = () => { $('tabReg').classList.add('on'); $('tabLog').classList.remove('on'); $('fReg').style.display = ''; $('fLog').style.display = 'none'; $('authErr').textContent = ''; };
+$('tabLog').onclick = () => { $('tabLog').classList.add('on'); $('tabReg').classList.remove('on'); $('fLog').style.display = ''; $('fReg').style.display = 'none'; $('authErr').textContent = ''; };
+async function enter(fn, args) {
+  $('authErr').textContent = ''; Snd.init();
+  try { const r = await rpc(fn, args); token = r.token; store.set('mf_token', token); S.state = r.state; enterGame(fn === 'mf_register'); }
+  catch (e) { $('authErr').textContent = errText(e); }
+}
+$('fReg').onsubmit = e => { e.preventDefault(); enter('mf_register', { p_code: $('rCode').value, p_nickname: $('rNick').value, p_password: $('rPass').value, p_icon: pickedIcon }); };
+$('fLog').onsubmit = e => { e.preventDefault(); enter('mf_login', { p_nickname: $('lNick').value, p_password: $('lPass').value }); };
+
+function enterGame(isNew) {
+  show('game'); setBal(S.state.balance); renderUI(); renderPaytable();
+  if (isNew) { Snd.sfx.cash(); FX.coins(60); toast(`Vítej, ${S.state.nickname}! Máš 500 MF na start. 🎉`, 3500); }
+  if (S.state.fs_remaining > 0) { toast('Pokračují tvoje free spiny! 🎉'); S.auto = setTimeout(doSpin, 1500); }
+  installHint();
+}
+function installHint() {
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  if (standalone || store.get('mf_inst') === '1' || !/mobi|android|iphone|ipad/i.test(navigator.userAgent)) return;
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $('instText').textContent = ios ? 'V Safari klepni na Sdílet ⬆️ a zvol „Přidat na plochu“.' : 'V menu prohlížeče ⋮ zvol „Přidat na plochu“ / „Instalovat aplikaci“.';
+  $('install').classList.add('on');
+}
+$('instClose').onclick = () => { $('install').classList.remove('on'); store.set('mf_inst', '1'); };
+
+// Hudba se smí spustit až po prvním dotyku
+addEventListener('pointerdown', () => Snd.init(), { once: true });
+
+/* ======================= START ======================= */
+if (DEMO) $('demoTag').style.display = '';
+if ('serviceWorker' in navigator && !DEMO && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => {});
+(async () => {
+  if (token) { try { S.state = await rpc('mf_state', { p_token: token }); return enterGame(false); } catch (e) { if (e.message !== 'NEPRIHLASEN') { show('auth'); $('authErr').textContent = errText(e); return; } store.del('mf_token'); } }
+  show('auth');
+})();
+</script>
+</body>
+</html>
