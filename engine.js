@@ -1,11 +1,11 @@
 /* Herní engine automatu "Markovy franky" – stejná pravidla jsou v supabase/schema.sql */
 (function (root) {
-  const SYMBOLS = ['CHERRY', 'ORANGE', 'LEMON', 'COLA', 'KNIGHT', 'DIAMOND', 'WILD', 'SCATTER'];
-  const REGULAR = ['CHERRY', 'ORANGE', 'LEMON', 'COLA', 'KNIGHT', 'DIAMOND'];
-  // výplata = násobek sázky na kombinaci (sázka / BET_DIVISOR); [3 sloupce, 4 sloupce]
-  const PAYS = { CHERRY: [2, 3], ORANGE: [2, 3], LEMON: [2, 3], COLA: [2, 3], KNIGHT: [3, 6], DIAMOND: [5, 10], WILD: [5, 10] };
-  const WEIGHTS = { CHERRY: 200, ORANGE: 200, LEMON: 200, COLA: 200, KNIGHT: 80, DIAMOND: 50, WILD: 29, SCATTER: 25 }; // RTP ≈ 94 % (simulace 1 mil. otáček)
-  const CFG = { cols: 4, rows: 3, BET_DIVISOR: 5, BETS: [10, 20, 50, 100, 200, 500], FS3: 10, FS4: 15, FS_PER_SCATTER: 3, FS_MAX: 100 };
+  const SYMBOLS = ['CHERRY', 'ORANGE', 'LEMON', 'COLA', 'GRAPE', 'MELON', 'BELL', 'SEVEN', 'KNIGHT', 'DIAMOND', 'WILD', 'SCATTER'];
+  const REGULAR = ['CHERRY', 'ORANGE', 'LEMON', 'COLA', 'GRAPE', 'MELON', 'BELL', 'SEVEN', 'KNIGHT', 'DIAMOND'];
+  // výplata = násobek celé sázky za každou kombinaci; [3 sloupce, 4 sloupce]
+  const PAYS = { CHERRY: [1, 2], ORANGE: [1, 2], LEMON: [1, 2], COLA: [1, 2], GRAPE: [1, 2], MELON: [1, 2], BELL: [1, 2], SEVEN: [1, 2], KNIGHT: [3, 6], DIAMOND: [5, 10], WILD: [5, 10] };
+  const WEIGHTS = { CHERRY: 100, ORANGE: 100, LEMON: 100, COLA: 100, GRAPE: 100, MELON: 100, BELL: 100, SEVEN: 100, KNIGHT: 80, DIAMOND: 35, WILD: 27, SCATTER: 20 }; // RTP ≈ 94 %
+  const CFG = { cols: 4, rows: 3, BET_DIVISOR: 1, BETS: [10, 20, 30, 40, 50, 60, 80, 100, 200, 500, 1000], FS3: 10, FS4: 15, FS_PER_SCATTER: 3, FS_MAX: 100 };
 
   function setWeights(w) { Object.assign(WEIGHTS, w); }
 

@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
-<script src="config.js"></script>
-<script src="engine.js"></script>
+<script src="config.js?v=4"></script>
+<script src="engine.js?v=4"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -158,6 +158,13 @@ table.pay .mini .cell{height:40px;--cell:40px}
 .rules{font-size:13px;line-height:1.5;opacity:.9}
 .rules li{margin-bottom:4px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:12px 4px;border-bottom:1px solid rgba(255,255,255,.1);gap:10px}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.kpi{background:rgba(0,0,0,.3);border:1px solid rgba(255,211,77,.3);border-radius:12px;padding:10px}
+.kpi small{display:block;font-size:12px;opacity:.75}.kpi b{font-family:var(--display);font-size:20px;white-space:nowrap}
+.adm h3{font-family:var(--display);color:var(--gold);font-size:16px;margin:16px 0 8px}
+.tbl{overflow-x:auto}.tbl table{width:100%;border-collapse:collapse;font-size:13px;white-space:nowrap}
+.tbl th,.tbl td{padding:7px 6px;border-bottom:1px solid rgba(255,255,255,.1);text-align:right}
+.tbl th{font-weight:400;opacity:.7;font-size:12px}.tbl td:first-child,.tbl th:first-child{text-align:left}
 .sw{width:52px;height:30px;border-radius:15px;background:rgba(255,255,255,.2);position:relative;flex:none}
 .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
 .sw.on{background:var(--green)}.sw.on::after{left:25px}
@@ -195,6 +202,9 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <linearGradient id="gGemA" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e6ffff"/><stop offset="1" stop-color="#3fd3ff"/></linearGradient>
   <linearGradient id="gGemB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7ae6ff"/><stop offset="1" stop-color="#0a6fd1"/></linearGradient>
   <linearGradient id="gGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a8"/><stop offset=".5" stop-color="#ffc81e"/><stop offset="1" stop-color="#a86b00"/></linearGradient>
+  <radialGradient id="gGrape" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#e0a6ff"/><stop offset=".5" stop-color="#8e2bd6"/><stop offset="1" stop-color="#3a0a5e"/></radialGradient>
+  <linearGradient id="gMelon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6b7d"/><stop offset="1" stop-color="#e01e3c"/></linearGradient>
+  <linearGradient id="gSeven" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a95"/><stop offset=".5" stop-color="#e8132e"/><stop offset="1" stop-color="#8a0018"/></linearGradient>
   <radialGradient id="gStar" cx="50%" cy="50%" r="55%"><stop offset="0" stop-color="#fff07a"/><stop offset=".45" stop-color="#ff7a00"/><stop offset="1" stop-color="#ff2e93"/></radialGradient>
  </defs>
  <symbol id="sym-CHERRY" viewBox="0 0 100 100">
@@ -245,6 +255,32 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <path d="M10 46 C10 32 30 28 50 38 C70 28 90 32 90 46 C90 60 74 66 62 60 C56 57 53 56 50 56 C47 56 44 57 38 60 C26 66 10 60 10 46Z" fill="url(#gGold)" stroke="#6b3d00" stroke-width="2.5"/>
   <ellipse cx="32" cy="47" rx="9" ry="6" fill="#2a0646"/><ellipse cx="68" cy="47" rx="9" ry="6" fill="#2a0646"/>
   <text x="50" y="91" font-family="Bungee,Impact,sans-serif" font-size="22" fill="url(#gGold)" stroke="#5b0f86" stroke-width="2" paint-order="stroke" text-anchor="middle">WILD</text>
+ </symbol>
+ <symbol id="sym-GRAPE" viewBox="0 0 100 100">
+  <path d="M50 8 C50 16 50 18 52 24" stroke="#5a3a10" stroke-width="4" fill="none" stroke-linecap="round"/>
+  <path d="M52 16 C62 6 78 8 84 16 C72 22 60 22 52 16Z" fill="#46b81f" stroke="#2f7a12" stroke-width="2"/>
+  <g fill="url(#gGrape)" stroke="#3a0a5e" stroke-width="1.5">
+   <circle cx="32" cy="34" r="11"/><circle cx="52" cy="32" r="11"/><circle cx="72" cy="34" r="11"/>
+   <circle cx="40" cy="52" r="11"/><circle cx="62" cy="52" r="11"/><circle cx="28" cy="52" r="0"/>
+   <circle cx="50" cy="70" r="11"/><circle cx="30" cy="68" r="0"/><circle cx="50" cy="86" r="9"/></g>
+  <g fill="#fff" opacity=".55"><circle cx="28" cy="30" r="3"/><circle cx="48" cy="28" r="3"/><circle cx="36" cy="48" r="3"/><circle cx="46" cy="66" r="3"/></g>
+ </symbol>
+ <symbol id="sym-MELON" viewBox="0 0 100 100">
+  <path d="M8 40 A42 42 0 0 0 92 40 Z" fill="#2f9e2f" stroke="#145214" stroke-width="2.5"/>
+  <path d="M14 40 A36 36 0 0 0 86 40 Z" fill="#f4ffe8"/>
+  <path d="M18 40 A32 32 0 0 0 82 40 Z" fill="url(#gMelon)"/>
+  <g fill="#1a1a1a"><ellipse cx="34" cy="52" rx="2.2" ry="3.5"/><ellipse cx="50" cy="60" rx="2.2" ry="3.5"/><ellipse cx="66" cy="52" rx="2.2" ry="3.5"/><ellipse cx="42" cy="47" rx="2" ry="3"/><ellipse cx="58" cy="47" rx="2" ry="3"/></g>
+ </symbol>
+ <symbol id="sym-BELL" viewBox="0 0 100 100">
+  <circle cx="50" cy="12" r="6" fill="url(#gGold)" stroke="#6b3d00" stroke-width="2"/>
+  <path d="M50 16 C30 16 24 34 24 52 C24 64 18 70 12 76 H88 C82 70 76 64 76 52 C76 34 70 16 50 16Z" fill="url(#gGold)" stroke="#6b3d00" stroke-width="2.5"/>
+  <rect x="10" y="74" width="80" height="8" rx="4" fill="#e0a100" stroke="#6b3d00" stroke-width="2"/>
+  <circle cx="50" cy="88" r="7" fill="url(#gGold)" stroke="#6b3d00" stroke-width="2"/>
+  <path d="M36 30 C32 40 32 52 32 62" stroke="#fff" stroke-width="4" opacity=".6" fill="none" stroke-linecap="round"/>
+ </symbol>
+ <symbol id="sym-SEVEN" viewBox="0 0 100 100">
+  <path d="M18 14 H84 V28 C66 46 56 66 52 90 H30 C34 66 46 46 60 32 H32 V40 H18Z" fill="url(#gSeven)" stroke="#5a000c" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M24 20 H76" stroke="#fff" stroke-width="3" opacity=".5" stroke-linecap="round"/>
  </symbol>
  <symbol id="sym-SCATTER" viewBox="0 0 100 100">
   <polygon points="50,4 59,30 86,22 70,44 94,58 66,62 70,90 50,72 30,90 34,62 6,58 30,44 14,22 41,30" fill="url(#gStar)" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
@@ -317,9 +353,13 @@ table.pay .mini .cell{height:40px;--cell:40px}
   <div class="row"><span>🔊 Zvuky</span><button class="sw" id="swSfx"></button></div>
   <div class="row"><span>🔔 Upozornění na denní dotaci</span><button class="sw" id="swPush"></button></div>
   <div class="hint" id="pushHint"></div>
-  <button class="btn" id="logoutBtn" style="margin-top:20px">Odhlásit</button>
+  <button class="btn gold" id="adminBtn" style="margin-top:20px">📈 Statistiky správce</button>
+  <button class="btn" id="logoutBtn" style="margin-top:12px">Odhlásit</button>
 </div></div>
 
+<div class="sheet" id="sAdmin"><div class="card" style="width:min(98vw,720px)"><button class="close">✕</button><h2>Statistiky správce</h2>
+  <form id="admForm" style="display:none"><label>Kód správce</label><input id="admCode" autocomplete="off"><button class="btn gold" type="submit">Zobrazit</button></form>
+  <div id="admBody"></div></div></div>
 <div class="overlay" id="overlay"><div class="t" id="ovT"></div><div class="a" id="ovA"></div><div class="s" id="ovS"></div></div>
 <canvas id="fx"></canvas>
 <div class="toast" id="toast"></div>
@@ -333,7 +373,7 @@ const E = window.SlotEngine;
 const BETS = E.CFG.BETS;
 const ICONS = ['💃','🕺','🦜','🎭','🥁','🎺','🌴','🍹','🦩','🐯','👑','🎲','🃏','🌞','🔥','🍀'];
 const IMG = CFG.SYMBOL_IMAGES || {};
-const NAMES = Object.assign({SCATTER:'SCATTER',WILD:'WILD',DIAMOND:'Diamant',KNIGHT:'Sabalenka',COLA:'Cola',CHERRY:'Třešně',ORANGE:'Pomeranč',LEMON:'Citron'}, CFG.SYMBOL_NAMES || {});
+const NAMES = Object.assign({SCATTER:'SCATTER',WILD:'WILD',DIAMOND:'Diamant',KNIGHT:'Sabalenka',COLA:'Cola',CHERRY:'Třešně',ORANGE:'Pomeranč',LEMON:'Citron',GRAPE:'Hrozny',MELON:'Meloun',BELL:'Zvonek',SEVEN:'Sedmička'}, CFG.SYMBOL_NAMES || {});
 const $ = id => document.getElementById(id);
 const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}}, del(k){try{localStorage.removeItem(k)}catch(e){}} };
 const fmt = n => Math.round(n).toLocaleString('cs-CZ');
@@ -343,7 +383,7 @@ const ERR = {
   SPATNY_KOD:'Neplatný registrační kód.', JMENO_DELKA:'Herní jméno musí mít 3–16 znaků.', HESLO_KRATKE:'Heslo musí mít aspoň 4 znaky.',
   JMENO_OBSAZENO:'Tohle herní jméno už někdo má.', SPATNE_PRIHLASENI:'Špatné jméno nebo heslo.', NEPRIHLASEN:'Přihlášení vypršelo, přihlas se znovu.',
   DOTACE_UZ_DNES:'Dnešní dotaci už máš. Další po půlnoci.', MALO_KREDITU:'Na tuhle sázku nemáš dost MF.', SPATNA_SAZKA:'Neplatná sázka.',
-  IKONA:'Vyber si ikonku.', SIT:'Server neodpovídá. Zkontroluj připojení a zkus to znovu.'
+  IKONA:'Vyber si ikonku.', SPATNY_ADMIN_KOD:'Špatný kód správce.', SIT:'Server neodpovídá. Zkontroluj připojení a zkus to znovu.'
 };
 const errText = e => ERR[e && e.message] || ('Chyba: ' + (e && e.message || e));
 
@@ -389,12 +429,13 @@ const Demo = (() => {
       if (free) {
         fsWon = Math.min(r.scatters * 3, Math.max(0, 100 - p.fs_awarded));
         p.fs_remaining += fsWon - 1; p.fs_awarded += fsWon; p.fs_feature_win += r.win; p.balance += r.win;
-        if (p.fs_remaining === 0) { p.fs_bet = 0; p.fs_awarded = 0; }
+        if (p.fs_remaining === 0) { p.fs_bet = 0; p.fs_awarded = 0; p.biggest_win = Math.max(p.biggest_win, p.fs_feature_win); }
       } else {
         fsWon = r.scatters >= 4 ? 15 : r.scatters === 3 ? 10 : 0;
-        p.balance += r.win - bet; p.fs_remaining = fsWon; p.fs_bet = fsWon ? bet : 0; p.fs_awarded = fsWon; p.fs_feature_win = 0;
+        p.balance += r.win - bet; p.fs_remaining = fsWon; p.fs_bet = fsWon ? bet : 0; p.fs_awarded = fsWon; p.fs_feature_win = fsWon ? r.win : 0;
+        if (!fsWon) p.biggest_win = Math.max(p.biggest_win, r.win);
       }
-      p.spins++; p.biggest_win = Math.max(p.biggest_win, r.win);
+      p.spins++;
       return { grid: r.grid, win: r.win, wins: r.wins, scatters: r.scatters, bet, free, free_spins_won: fsWon, state: state() };
     },
     mf_leaderboard() {
@@ -512,8 +553,8 @@ function symHTML(s) {
   if (IMG[s]) return `<div class="cell" data-s="${s}"><img class="pic" src="${IMG[s]}" alt="" draggable="false">${tag}</div>`;
   return `<div class="cell" data-s="${s}"><svg class="sym"><use href="#sym-${s}"/></svg></div>`;
 }
-const VIS = ['CHERRY','ORANGE','LEMON','COLA','KNIGHT','DIAMOND','WILD','SCATTER'];
-const randSym = () => { const w = E.WEIGHTS; let t = 0; for (const s of VIS) t += w[s] + 40; let r = Math.random() * t; for (const s of VIS) { r -= w[s] + 40; if (r < 0) return s; } return 'CHERRY'; };
+const VIS = E.SYMBOLS;
+const randSym = () => { const w = E.WEIGHTS; let t = 0; for (const s of VIS) t += w[s] + 20; let r = Math.random() * t; for (const s of VIS) { r -= w[s] + 20; if (r < 0) return s; } return 'CHERRY'; };
 
 /* ======================= VÁLCE ======================= */
 const Reels = (() => {
@@ -646,7 +687,8 @@ async function refreshState() {
 
 /* ======================= OTÁČKA ======================= */
 async function doSpin() {
-  if (S.busy || !S.state) return;
+  if (S.busy) { S.skip = true; return; }
+  if (!S.state) return;
   clearTimeout(S.auto); S.auto = null;
   const st = S.state, free = st.fs_remaining > 0, bet = free ? st.fs_bet : S.bet;
   Snd.init();
@@ -654,7 +696,7 @@ async function doSpin() {
     toast(st.dotace_available ? 'Málo MF – vyzvedni si dnešní DOTACI! 💰' : (st.balance >= 10 ? 'Na tuhle sázku nemáš dost MF – sniž sázku.' : 'Došly ti MF. Nová dotace bude po půlnoci. 🌙'));
     return;
   }
-  S.busy = true; $('spinBtn').disabled = true;
+  S.busy = true;
   $('winbar').innerHTML = free ? '<div class="info">🎉 Free spin…</div>' : '<div class="info">Točí se…</div>';
   if (!free) setBal(st.balance - bet);
   Snd.sfx.spin(); Reels.start(); const t0 = performance.now();
@@ -665,9 +707,26 @@ async function doSpin() {
   await Reels.land(r.grid, t0);
   S.state = r.state;
   await present(r);
-  S.busy = false; $('spinBtn').disabled = false;
+  S.busy = false;
   renderUI();
   if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, r.win > 0 ? 1100 : 450);
+}
+
+// rozloží výhry na jednotlivé kombinace (jeden symbol v každém sloupci)
+function splitCombos(r) {
+  const out = [], bet = r.bet;
+  for (const w of r.wins) {
+    const mult = E.PAYS[w.symbol][w.length - 3], amount = mult * bet;
+    const cols = [];
+    for (let c = 0; c < w.length; c++) cols.push(w.cells.filter(x => x[0] === c));
+    let paths = [[]];
+    for (const col of cols) { const n = []; for (const p of paths) for (const cell of col) n.push(p.concat([cell])); paths = n; }
+    if (w.symbol !== 'WILD') paths = paths.filter(p => p.some(([c, rr]) => r.grid[c][rr] !== 'WILD'));
+    const label = `${w.length}× ${NAMES[w.symbol]} = ${mult}× sázka`;
+    if (paths.length > 12) out.push({ cells: w.cells, amount: w.amount, label: `${NAMES[w.symbol]} × ${paths.length} kombinací` });
+    else paths.forEach(p => out.push({ cells: p, amount, label }));
+  }
+  return out;
 }
 
 async function present(r) {
@@ -677,9 +736,21 @@ async function present(r) {
     Reels.highlight(cells);
   }
   if (r.win > 0) {
-    r.wins.forEach(w => Reels.highlight(w.cells));
-    const desc = r.wins.map(w => `${NAMES[w.symbol]} ×${w.length}${w.ways > 1 ? ' (' + w.ways + '×)' : ''}`).join(' · ');
-    wb.innerHTML = `<div class="amt">+${fmt(r.win)} MF</div><div class="info">${desc}</div>`;
+    // postupně: každá výherní kombinace zvlášť
+    const combos = splitCombos(r);
+    const step = r.free ? 650 : 900;
+    let run = 0; S.skip = false;
+    if (combos.length > 1 || !r.free) {
+      for (let i = 0; i < combos.length && !S.skip; i++) {
+        const c = combos[i]; run += c.amount;
+        Reels.clear(); Reels.highlight(c.cells);
+        wb.innerHTML = `<div class="amt">+${fmt(c.amount)} MF</div><div class="info">${i + 1}/${combos.length} · ${esc(c.label)} · celkem ${fmt(run)} MF</div>`;
+        Snd.sfx.coin();
+        await sleep(step);
+      }
+    }
+    Reels.clear(); r.wins.forEach(w => Reels.highlight(w.cells));
+    wb.innerHTML = `<div class="amt">+${fmt(r.win)} MF</div><div class="info">${combos.length} ${combos.length === 1 ? 'výherní kombinace' : combos.length < 5 ? 'výherní kombinace' : 'výherních kombinací'}${r.free ? ' · free spin' : ''}</div>`;
     const x = r.win / bet;
     if (x >= 10) {
       Snd.sfx.fanfare(); FX.coins(x >= 50 ? 160 : x >= 25 ? 110 : 70);
@@ -699,7 +770,7 @@ async function present(r) {
   if (r.free && r.state.fs_remaining === 0) {
     await sleep(600);
     Snd.sfx.fanfare(); if (r.state.fs_feature_win > 0) FX.coins(80);
-    await overlay('KONEC FREE SPINŮ', r.state.fs_feature_win, 'Celková výhra z free spinů', 3500, true);
+    await overlay('KONEC FREE SPINŮ', r.state.fs_feature_win, 'Celková výhra kola (počítá se jako jedna výhra)', 3500, true);
   }
 }
 
@@ -746,17 +817,17 @@ async function openSheet(id) {
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
 function renderPaytable() {
-  const rows = ['DIAMOND','KNIGHT','COLA','CHERRY','ORANGE','LEMON'].map(s =>
+  const rows = ['DIAMOND','KNIGHT','SEVEN','BELL','COLA','CHERRY','ORANGE','LEMON','GRAPE','MELON'].map(s =>
     `<tr><td><div class="mini">${symHTML(s)}</div>${esc(NAMES[s])}</td><td>×${E.PAYS[s][0]}</td><td>×${E.PAYS[s][1]}</td></tr>`).join('');
   $('payBody').innerHTML = `
-    <table class="pay"><tr><th></th><th>3 sloupce</th><th>4 sloupce</th></tr>${rows}
+    <table class="pay"><tr><th></th><th>3 sloupce</th><th>4 sloupce</th></tr><tr><td colspan="3" style="font-size:12px;opacity:.8;text-align:center;display:table-cell">násobek tvé sázky za každou kombinaci</td></tr>${rows}
     <tr><td><div class="mini">${symHTML('WILD')}</div>${esc(NAMES.WILD)}</td><td colspan="2" style="font-size:12px">nahrazuje vše kromě scatteru<br>3+ WILDy samy = ×5 / ×10</td></tr>
     <tr><td><div class="mini">${symHTML('SCATTER')}</div>${esc(NAMES.SCATTER)}</td><td colspan="2" style="font-size:12px">3× = 10 free spinů<br>4× = 15 free spinů</td></tr></table>
     <ul class="rules">
       <li>4 válce × 3 řady. Vyhrává stejný symbol ve sloupcích <b>zleva</b>, aspoň ve 3 po sobě (1. a 2. sloupec vždy).</li>
       <li>Každá kombinace se počítá zvlášť – např. 1 + 2 + 1 stejné symboly = 2 výherní kombinace.</li>
-      <li>Násobek se počítá ze <b>sázky na kombinaci = sázka ÷ 5</b> (při sázce 50 MF je to 10 MF; 3× Kostyuk = 50 MF).</li>
-      <li>SCATTER platí kdekoli. Ve free spinech každý SCATTER přidá <b>+3 otáčky</b> (max. 100 na jedno kolo). Free spiny se točí samy za původní sázku.</li>
+      <li>Výhra = <b>násobek tvé sázky</b>. Při sázce 20 MF: 3 pomeranče = 20 MF, 4 pomeranče = 40 MF, 3× Kostyuk = 100 MF.</li><li>Výherní kombinace se ukazují postupně. Klepnutím na SPIN je přeskočíš.</li>
+      <li>SCATTER platí kdekoli. Ve free spinech každý SCATTER přidá <b>+3 otáčky</b> (max. 100 na jedno kolo). Free spiny se točí samy za původní sázku. <b>Celé kolo free spinů se počítá jako jedna výhra</b> (i do žebříčku).</li>
       <li>Návratnost automatu je ≈ 94 % (jako ve skutečném kasinu).</li>
       <li>Registrace: 500 MF. Každý den po půlnoci si můžeš vyzvednout DOTACI 1000 MF.</li>
     </ul>`;
@@ -791,6 +862,45 @@ $('swPush').onclick = async () => {
   renderSettings();
 };
 $('logoutBtn').onclick = () => logout(false);
+
+/* ======================= STATISTIKY SPRÁVCE ======================= */
+$('adminBtn').onclick = () => { $('sSet').classList.remove('on'); $('sAdmin').classList.add('on'); loadAdmin(); };
+$('admForm').onsubmit = e => { e.preventDefault(); store.set('mf_admin', $('admCode').value.trim()); loadAdmin(); };
+const sgn = n => `<span class="${n >= 0 ? 'pos' : 'neg'}">${n > 0 ? '+' : ''}${fmt(n)}</span>`;
+const ago = t => { if (!t) return '–'; const m = Math.round((Date.now() - new Date(t)) / 60000);
+  return m < 2 ? 'teď' : m < 60 ? `před ${m} min` : m < 1440 ? `před ${Math.round(m / 60)} h` : `před ${Math.round(m / 1440)} d`; };
+async function loadAdmin() {
+  const code = store.get('mf_admin');
+  if (!code) { $('admForm').style.display = ''; $('admBody').innerHTML = ''; return; }
+  $('admForm').style.display = 'none'; $('admBody').innerHTML = '<div class="hint">Načítám…</div>';
+  let d;
+  try { d = DEMO ? demoAdmin() : await rpc('mf_admin_stats', { p_code: code }); }
+  catch (e) { if (e.message === 'SPATNY_ADMIN_KOD') { store.del('mf_admin'); $('admForm').style.display = ''; $('admBody').innerHTML = '<div class="err">Špatný kód správce.</div>'; }
+    else $('admBody').innerHTML = `<div class="err">${errText(e)}</div>`; return; }
+  const T = d.totals, house = T.bet - T.won, rtp = T.bet ? (T.won / T.bet * 100).toFixed(1) : '–';
+  const kp = [['Hráčů celkem', fmt(T.players)], ['Hrálo dnes / za 7 dní', `${fmt(T.active_today)} / ${fmt(T.active_7d)}`],
+    ['Otáček celkem', fmt(T.spins)], ['Návratnost (skutečná)', rtp + ' %'],
+    ['Vsazeno celkem', fmt(T.bet) + ' MF'], ['Vyhráno celkem', fmt(T.won) + ' MF'],
+    ['Zisk automatu', sgn(house) + ' MF'], ['Rozdáno (bonusy + dotace)', fmt(T.deposit) + ' MF'],
+    ['MF u hráčů celkem', fmt(T.balance) + ' MF'], ['Hráči celkem v plusu/minusu', sgn(T.balance - T.deposit) + ' MF']];
+  const rows = d.players.map(p => `<tr><td>${esc(p.icon)} ${esc(p.nickname)}</td><td>${fmt(p.balance)}</td><td>${sgn(p.net)}</td><td>${fmt(p.bet)}</td><td>${fmt(p.won)}</td>
+    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
+  const days = d.days.map(x => `<tr><td>${new Date(x.day + 'T12:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' })}</td>
+    <td>${fmt(x.players)}</td><td>${fmt(x.spins)}</td><td>${fmt(x.bet)}</td><td>${fmt(x.won)}</td><td>${sgn(x.won - x.bet)}</td><td>${fmt(x.deposit)}</td></tr>`).join('');
+  $('admBody').innerHTML = `<div class="adm">
+    <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
+    <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − vše dobité (plus = vydělal na automatu). Seřazeno od nejlepšího.</div>
+    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="10">Zatím žádní hráči</td></tr>'}</table></div>
+    <h3>Posledních 14 dní</h3>
+    <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th></tr>${days || '<tr><td colspan="7">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
+    <button class="btn" id="admOut" style="margin-top:16px">Zapomenout kód správce na tomto zařízení</button></div>`;
+  $('admOut').onclick = () => { store.del('mf_admin'); loadAdmin(); };
+}
+function demoAdmin() {
+  const st = S.state || { nickname: 'Demo', icon: '🎲', balance: 500, total_deposit: 500, spins: 0, biggest_win: 0 };
+  return { totals: { players: 1, active_today: 1, active_7d: 1, spins: st.spins, bet: 0, won: 0, deposit: st.total_deposit, balance: st.balance },
+    days: [], players: [{ nickname: st.nickname, icon: st.icon, balance: st.balance, net: st.balance - st.total_deposit, bet: 0, won: 0, spins: st.spins, biggest: st.biggest_win, deposit: st.total_deposit, last_seen: new Date().toISOString() }] };
+}
 async function logout(expired) {
   clearTimeout(S.auto);
   if (!expired) { try { await rpc('mf_logout', { p_token: token }); } catch (e) {} }
