@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&display=swap">
-<script src="config.js?v=7"></script>
-<script src="engine.js?v=7"></script>
+<script src="config.js?v=8"></script>
+<script src="engine.js?v=8"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -679,7 +679,9 @@ const FX = (() => {
 (() => { const cv = $('confettiBg'), g = cv.getContext('2d'); let P = [];
   function rs() { cv.width = innerWidth; cv.height = innerHeight; P = Array.from({ length: 40 }, () => ({ x: Math.random() * cv.width, y: Math.random() * cv.height, s: 2 + Math.random() * 4, v: .2 + Math.random() * .5, c: ['#ff2e93','#ffd34d','#00e0c6','#ff7a00'][Math.floor(Math.random() * 4)] })); }
   addEventListener('resize', rs); rs();
-  (function f() { g.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { p.y += p.v; if (p.y > cv.height) p.y = -5; g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s * 1.6); }); requestAnimationFrame(f); })();
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches; let last = 0;
+  (function f(t) { requestAnimationFrame(f); if (document.hidden || t - last < 50) return; last = t;
+    g.clearRect(0, 0, cv.width, cv.height); P.forEach(p => { if (!still) { p.y += p.v * 3; if (p.y > cv.height) p.y = -5; } g.fillStyle = p.c; g.fillRect(p.x, p.y, p.s, p.s * 1.6); }); })(0);
 })();
 
 function toast(msg, ms = 2600) { const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('on'), ms); }
@@ -762,7 +764,7 @@ async function doSpin() {
   await present(r);
   S.busy = false;
   renderUI();
-  if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, r.win > 0 ? 1100 : 450);
+  if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, r.win > 0 ? 1500 : 1000);
 }
 
 // rozloží výhry na jednotlivé kombinace (jeden symbol v každém sloupci)
@@ -791,7 +793,7 @@ async function present(r) {
   if (r.win > 0) {
     // postupně: každá výherní kombinace zvlášť
     const combos = splitCombos(r);
-    const step = r.free ? 650 : 900;
+    const step = r.free ? 850 : 900;
     let run = 0; S.skip = false;
     if (combos.length > 1 || !r.free) {
       for (let i = 0; i < combos.length && !S.skip; i++) {
@@ -862,7 +864,7 @@ async function openSheet(id) {
   if (id === 'sLb') {
     $('lbBody').innerHTML = '<div class="hint">Načítám…</div>';
     try { const l = await rpc('mf_leaderboard', { p_token: token });
-      $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${x.icon}</span><span class="n">${esc(x.nickname)}</span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
+      $('lbBody').innerHTML = l.length ? l.map((x, i) => `<div class="lb ${S.state && x.nickname === S.state.nickname ? 'me' : ''}"><span class="r">${i + 1}.</span><span style="font-size:22px">${esc(x.icon)}</span><span class="n">${esc(x.nickname)}</span><span class="w">${fmt(x.win)} MF</span></div>`).join('')
         : '<div class="hint">Zatím nikdo nic nevyhrál. Buď první! 🎉</div>'; }
     catch (e) { $('lbBody').innerHTML = `<div class="err">${errText(e)}</div>`; }
   }
@@ -957,7 +959,7 @@ $('advGrid').onclick = async e => {
     await overlay(`🎁 ${d}. prosinec`, null, parts.join(' + ') + (r.prize.fs ? ' · točí se za 20 MF' : ''), 3200, true);
     refreshAdvent();
     S.busy = false;
-    if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, 400);
+    if (S.state.fs_remaining > 0) S.auto = setTimeout(doSpin, 800);
   } catch (err) { S.busy = false; toast(errText(err)); loadAdvent(); }
 };
 
