@@ -14,8 +14,8 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Rubik:wght@400;700&family=VT323&family=Rye&display=swap">
-<script src="config.js?v=13"></script>
-<script src="engine.js?v=13"></script>
+<script src="config.js?v=15"></script>
+<script src="engine.js?v=15"></script>
 <style>
 :root{
   --gold:#ffd34d; --gold2:#e0a100; --gold3:#8a5a00; --pink:#ff2e93; --hot:#ff5ab4; --purple:#2a0646;
@@ -271,6 +271,22 @@ table.pay .mini .cell{height:40px;--cell:40px}
 .win-a .in{background:radial-gradient(circle,#fff7d6,#ffd34d);color:#5a2a00;border:2px solid var(--gold);font-size:13px}
 .win-a .in em{font-style:normal;font-size:22px}
 .win-a.open .door{transform:rotateY(-100deg);opacity:0;transition:transform .7s cubic-bezier(.3,.8,.3,1),opacity .25s .45s;pointer-events:none}
+.sheet .close{position:sticky;z-index:3;background:#4a1470;box-shadow:0 0 0 3px rgba(42,6,70,.9)}
+.hero{border-radius:16px;padding:14px;text-align:center;margin-bottom:10px;border:2px solid var(--gold);background:rgba(0,0,0,.35)}
+.hero small{display:block;font-size:12px;letter-spacing:2px;opacity:.8}
+.hero b{display:block;font-family:var(--display);font-size:34px;margin:4px 0;white-space:nowrap}
+.hero.up b{color:var(--green)}.hero.down b{color:var(--red)}
+.hero span{font-size:12px;opacity:.8}
+.pcard{background:rgba(0,0,0,.28);border:1px solid rgba(255,211,77,.25);border-radius:14px;padding:8px 10px;margin-bottom:10px}
+.pcard .stat{padding:6px 2px;font-size:14px;gap:10px}.pcard .stat span{opacity:.85}
+.phead{display:flex;align-items:center;gap:8px;padding:2px 0 6px;border-bottom:1px solid rgba(255,211,77,.25)}
+.phead .pic{font-size:22px}.phead b{flex:1;font-size:16px}.phead small{font-size:12px;opacity:.7;white-space:nowrap}
+.pgames{margin-top:6px;font-size:13px}
+.pgames div{display:grid;grid-template-columns:1.1fr 1fr 1fr 1.1fr;gap:4px;padding:4px 2px;border-top:1px solid rgba(255,255,255,.08)}
+.pgames div:first-child{font-size:11px;opacity:.65;border-top:0}
+.pgames span:not(:first-child){text-align:right;white-space:nowrap}
+.sh{font-family:var(--display);color:var(--gold);font-size:15px;margin:14px 0 4px}
+.stat span{min-width:0}
 .kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:14px}
 .kpi{background:rgba(0,0,0,.3);border:1px solid rgba(255,211,77,.3);border-radius:12px;padding:10px}
 .kpi small{display:block;font-size:12px;opacity:.75}.kpi b{font-family:var(--display);font-size:20px;white-space:nowrap}
@@ -737,6 +753,7 @@ const Demo = (() => {
       return l.sort((a, b) => b.win - a.win).slice(0, 10);
     },
     mf_push_subscribe() { return null; },
+    mf_my_bests() { need(); return { samba: p.biggest_win, gerard: p.gbest || 0, fruit: 0 }; },
     mf_g_spin(a) { need(); const bet = a.p_bet; if (!BETS.includes(bet)) throw new Error('SPATNA_SAZKA'); if (p.balance < bet) throw new Error('MALO_KREDITU');
       const G = E.G; const jp = Math.random() < bet / G.JP_DIV; const r = G.spin(Math.random, bet, jp); let jw = 0;
       if (jp) { jw = Math.round(demoJp.amount + bet * G.JP_SHARE); Object.assign(demoJp, { amount: G.JP_SEED, hits: demoJp.hits + 1, last_nick: p.nickname, last_amount: jw, last_at: new Date().toISOString() }); }
@@ -1141,14 +1158,18 @@ async function openSheet(id) {
   Snd.init(); Snd.sfx.click(); $(id).classList.add('on');
   if (id === 'sStats') {
     await refreshState(); const st = S.state; if (!st) return;
+    let B = { samba: st.biggest_win, gerard: 0, fruit: 0 };
+    try { B = await rpc('mf_my_bests', { p_token: token }); } catch (e) {}
     $('statsBody').innerHTML = [
       ['Aktuální kredit', fmt(st.balance) + ' MF'],
       ['Dobito celkem (denní dotace)', fmt(st.total_deposit) + ' MF'],
       ['Bonusy celkem (registrace + kalendář)', fmt(st.total_bonus || 0) + ' MF'],
       ['Čistá bilance', `<span class="${st.net >= 0 ? 'pos' : 'neg'}">${st.net >= 0 ? '+' : ''}${fmt(st.net)} MF</span>`],
-      ['Největší výhra', fmt(st.biggest_win) + ' MF'],
-      ['Počet otáček', fmt(st.spins)]
+      ['Počet otáček (všechny hry)', fmt(st.spins)]
     ].map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`).join('') +
+      `<h3 class="sh">🏆 Nejvyšší výhra</h3>` +
+      [['💃 Marta of Gold', B.samba], ['🍒 WILD GAEL', B.fruit], ['🎰 Gerard 777', B.gerard]]
+        .map(([a, b]) => `<div class="stat"><span>${a}</span><b>${b ? fmt(b) + ' MF' : '–'}</b></div>`).join('') +
       `<div class="hint">Čistá bilance = kredit − dobito celkem (bonusy se nepočítají jako vklad).<br>Plus = máš víc, než sis dobil. Mínus = tolik bys prohrál.</div>`;
   }
   if (id === 'sLb') loadTop();
@@ -1571,26 +1592,44 @@ async function loadAdmin() {
   try { d = DEMO ? demoAdmin() : await rpc('mf_admin_stats', { p_code: code }); }
   catch (e) { if (e.message === 'SPATNY_ADMIN_KOD') { store.del('mf_admin'); $('admForm').style.display = ''; $('admBody').innerHTML = '<div class="err">Špatný kód správce.</div>'; }
     else $('admBody').innerHTML = `<div class="err">${errText(e)}</div>`; return; }
-  const T = d.totals, house = T.bet - T.won, rtp = T.bet ? (T.won / T.bet * 100).toFixed(1) : '–';
-  const kp = [['Hráčů celkem', fmt(T.players)], ['Hrálo dnes / za 7 dní', `${fmt(T.active_today)} / ${fmt(T.active_7d)}`],
-    ['Otáček celkem', fmt(T.spins)], ['Návratnost (skutečná)', rtp + ' %'],
-    ['Vsazeno celkem', fmt(T.bet) + ' MF'], ['Vyhráno celkem', fmt(T.won) + ' MF'],
-    ['Zisk automatu', sgn(house) + ' MF'], ['Dobito (dotace)', fmt(T.deposit) + ' MF'], ['Bonusy (registrace + kalendář)', fmt(T.bonus || 0) + ' MF'],
-    ['Jackpot Gerard 777 teď', d.jackpot ? fmt(d.jackpot.amount) + ' MF' : '–'], ['Jackpotů padlo', d.jackpot ? fmt(d.jackpot.hits) + (d.jackpot.last_nick ? ' (naposledy ' + esc(d.jackpot.last_nick) + ')' : '') : '–'],
-    ['Marta of Gold: vsazeno / návrat.', (() => { const b = T.bet - (T.g_bet || 0) - (T.f_bet || 0), w = T.won - (T.g_won || 0) - (T.f_won || 0); return `${fmt(b)} MF / ${b ? Math.round(w / b * 100) : '–'} %`; })()],
-    ['WILD GAEL: vsazeno / návrat.', `${fmt(T.f_bet || 0)} MF / ${T.f_bet ? Math.round(T.f_won / T.f_bet * 100) : '–'} %`],
-    ['Gerard 777: vsazeno / návrat.', `${fmt(T.g_bet || 0)} MF / ${T.g_bet ? Math.round(T.g_won / T.g_bet * 100) : '–'} %`],
-    ['MF u hráčů celkem', fmt(T.balance) + ' MF'], ['Hráči celkem v plusu/minusu', sgn(T.balance - T.deposit) + ' MF']];
-  const rows = d.players.map(p => `<tr><td>${esc(p.icon)} ${esc(p.nickname)}</td><td>${fmt(p.balance)}</td><td>${sgn(p.net)}</td><td>${fmt(p.bet)}</td><td>${fmt(p.won)}</td>
-    <td>${p.bet ? (p.won / p.bet * 100).toFixed(0) + ' %' : '–'}</td><td>${gamesCell(p)}</td><td>${fmt(p.spins)}</td><td>${fmt(p.biggest)}</td><td>${fmt(p.deposit)}</td><td>${fmt(p.bonus || 0)}</td><td>${ago(p.last_seen)}</td></tr>`).join('');
-  const days = d.days.map(x => `<tr><td>${new Date(x.day + 'T12:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' })}</td>
-    <td>${fmt(x.players)}</td><td>${fmt(x.spins)}</td><td>${fmt(x.bet)}</td><td>${fmt(x.won)}</td><td>${sgn(x.won - x.bet)}</td><td>${fmt(x.deposit)}</td><td>${fmt(x.bonus || 0)}</td></tr>`).join('');
+  const T = d.totals;
+  const profit = T.deposit - T.balance;
+  const rt = (w, b) => b ? Math.round(w / b * 100) + ' %' : '–';
+  const row = (a, b) => `<div class="stat"><span>${a}</span><b>${b}</b></div>`;
+  const sBet = T.bet - (T.g_bet || 0) - (T.f_bet || 0), sWon = T.won - (T.g_won || 0) - (T.f_won || 0);
+  const games = [['💃 Marta of Gold', sBet, sWon], ['🍒 WILD GAEL', T.f_bet || 0, T.f_won || 0], ['🎰 Gerard 777', T.g_bet || 0, T.g_won || 0]];
+  const pl = d.players.map(p => {
+    const gb = p.g_bet || 0, gw = p.g_won || 0, fb = p.f_bet || 0, fw = p.f_won || 0, sb = p.bet - gb - fb, sw = p.won - gw - fw;
+    const share = x => p.bet ? Math.round(x / p.bet * 100) + ' %' : '–';
+    return `<div class="pcard">
+      <div class="phead"><span class="pic">${esc(p.icon)}</span><b>${esc(p.nickname)}</b><small>${ago(p.last_seen)}</small></div>
+      ${row('Kredit', fmt(p.balance) + ' MF')}${row('Dobito (dotace)', fmt(p.deposit) + ' MF')}${row('Bonusy', fmt(p.bonus || 0) + ' MF')}
+      ${row('Bilance hráče', sgn(p.net) + ' MF')}${row('Vsadil / vyhrál', `${fmt(p.bet)} / ${fmt(p.won)} MF`)}${row('Návratnost / otáček', `${rt(p.won, p.bet)} · ${fmt(p.spins)}`)}
+      <div class="pgames">
+        <div><span>Hra</span><span>Podíl sázek</span><span>Návrat.</span><span>Max výhra</span></div>
+        <div><span>Marta</span><span>${share(sb)}</span><span>${rt(sw, sb)}</span><span>${fmt(p.biggest || 0)}</span></div>
+        <div><span>Gael</span><span>${share(fb)}</span><span>${rt(fw, fb)}</span><span>${fmt(p.f_best || 0)}</span></div>
+        <div><span>Gerard</span><span>${share(gb)}</span><span>${rt(gw, gb)}</span><span>${fmt(p.g_best || 0)}</span></div>
+      </div></div>`; }).join('');
+  const days = d.days.map(x => `<div class="pcard day"><div class="phead"><b>${new Date(x.day + 'T12:00').toLocaleDateString('cs-CZ', { weekday: 'short', day: 'numeric', month: 'numeric' })}</b><small>${fmt(x.players)} hráčů · ${fmt(x.spins)} otáček</small></div>
+      ${row('Vsazeno / vyhráno', `${fmt(x.bet)} / ${fmt(x.won)} MF`)}${row('Dobito / bonusy', `${fmt(x.deposit)} / ${fmt(x.bonus || 0)} MF`)}</div>`).join('');
   $('admBody').innerHTML = `<div class="adm">
-    <div class="kpis">${kp.map(([a, b]) => `<div class="kpi"><small>${a}</small><b>${b}</b></div>`).join('')}</div>
-    <h3>Hráči</h3><div class="hint" style="text-align:left;margin:0 0 6px">Bilance = kredit − dobito (dotace). Bonusy se jako vklad nepočítají. Seřazeno od nejlepšího.</div>
-    <div class="tbl"><table><tr><th>Hráč</th><th>Kredit</th><th>Bilance</th><th>Vsadil</th><th>Vyhrál</th><th>Návrat.</th><th>Marta · Gerard · Gael (podíl sázek, návrat.)</th><th>Otáček</th><th>Max výhra</th><th>Dobito</th><th>Bonusy</th><th>Naposledy</th></tr>${rows || '<tr><td colspan="12">Zatím žádní hráči</td></tr>'}</table></div>
+    <div class="hero ${profit >= 0 ? 'up' : 'down'}"><small>ZISK CASINA</small><b>${profit > 0 ? '+' : ''}${fmt(profit)} MF</b>
+      <span>dobito celkem ${fmt(T.deposit)} MF − na kontech hráčů ${fmt(T.balance)} MF</span></div>
+    <div class="hint" style="margin:-4px 0 6px">Dobito = jen denní dotace (bez bonusů). Plus = hráči prohráli víc, než si dobili.</div>
+    <h3>Přehled</h3>
+    ${row('Hráčů celkem', fmt(T.players))}${row('Hrálo dnes / za 7 dní', `${fmt(T.active_today)} / ${fmt(T.active_7d)}`)}
+    ${row('Dobito celkem (dotace)', fmt(T.deposit) + ' MF')}${row('MF na kontech hráčů', fmt(T.balance) + ' MF')}
+    ${row('Bonusy rozdané (registrace, kalendář, uvítací)', fmt(T.bonus || 0) + ' MF')}
+    ${row('Otáček celkem', fmt(T.spins))}${row('Vsazeno / vyhráno', `${fmt(T.bet)} / ${fmt(T.won)} MF`)}${row('Návratnost všech her', rt(T.won, T.bet))}
+    <h3>Hry</h3>
+    ${games.map(([n, b, w]) => row(n, `${fmt(b)} MF · ${rt(w, b)}`)).join('')}
+    <div class="hint" style="margin:2px 0 0">vsazeno · skutečná návratnost</div>
+    ${d.jackpot ? row('🎰 Jackpot teď', fmt(d.jackpot.amount) + ' MF') + row('Jackpotů padlo', fmt(d.jackpot.hits) + (d.jackpot.last_nick ? ' · naposledy ' + esc(d.jackpot.last_nick) : '')) : ''}
+    <h3>Hráči</h3><div class="hint" style="margin:0 0 6px">Bilance hráče = kredit − dobito. Seřazeno od nejlepšího.</div>
+    ${pl || '<div class="hint">Zatím žádní hráči</div>'}
     <h3>Posledních 14 dní</h3>
-    <div class="tbl"><table><tr><th>Den</th><th>Hráčů</th><th>Otáček</th><th>Vsazeno</th><th>Vyhráno</th><th>Hráči ±</th><th>Dobito</th><th>Bonusy</th></tr>${days || '<tr><td colspan="8">Historie se sbírá od nasazení statistik</td></tr>'}</table></div>
+    ${days || '<div class="hint">Historie se sbírá od nasazení statistik</div>'}
     <button class="btn" id="admOut" style="margin-top:16px">Zapomenout kód správce na tomto zařízení</button></div>`;
   $('admOut').onclick = () => { store.del('mf_admin'); loadAdmin(); };
 }
